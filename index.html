@@ -2,11 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>twinEnglish | Entenda inglês sem depender da tradução</title>
-<meta name="description" content="twinEnglish: gêmeos professores de inglês, licenciados pela UFBA, com mais de 7 anos ensinando. Aprenda o inglês que você realmente vai usar.">
+<meta name="description" content="Aulas de inglês online e ao vivo com Alex e Cristian, gêmeos professores licenciados pela UFBA, com mais de 7 anos ensinando.">
 <meta property="og:title" content="twinEnglish | Gêmeos professores de inglês">
-<meta property="og:description" content="Entenda inglês sem depender da tradução. Licenciados UFBA, +7 anos ensinando.">
+<meta property="og:description" content="Aulas de inglês online e ao vivo. Licenciados UFBA, +7 anos ensinando.">
 <meta property="og:image" content="assets/alex-zurique.jpg">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="assets/alex-bigben.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0A0F1C;      /* azul-marinho do perfil */
@@ -58,13 +58,6 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
 section{position:relative}
 .pad{padding:110px 0}
 
-/* faixa topo */
-.topbar{background:var(--ink);color:#fff;font-size:.82rem;overflow:hidden;white-space:nowrap}
-.marquee{display:inline-flex;gap:48px;padding:10px 0;animation:mq 38s linear infinite}
-.marquee span{display:inline-flex;align-items:center;gap:48px;opacity:.9}
-.marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
-.marquee span:nth-child(even)::after{background:var(--blue)}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
@@ -164,20 +157,6 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 .prose p strong{color:var(--ink)}
 @media(max-width:900px){.two{grid-template-columns:1fr;gap:50px}.stack{height:420px;max-width:460px;width:100%;margin:0 auto}}
 
-/* foco / donut */
-.focus{background:var(--paper)}
-.donut-wrap{position:relative;max-width:460px;margin:0 auto}
-.donut-wrap svg{width:100%;height:auto;transform:rotate(-90deg)}
-.donut-wrap circle{fill:none;stroke-width:46}
-.donut-wrap .arc{stroke-dasharray:0 691;transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1) .2s}
-.in .arc{stroke-dasharray:var(--d) 691}
-.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.donut-center b{display:block;font-size:2.6rem;line-height:1}
-.donut-center span{font-size:.85rem;color:var(--muted)}
-.legend{display:grid;gap:10px;margin-top:26px}
-.legend div{display:flex;align-items:center;gap:12px;background:var(--black);color:#fff;border-radius:12px;padding:11px 16px;font-size:.9rem}
-.legend i{width:12px;height:12px;border-radius:4px;flex:none}
-
 /* aprender */
 .learn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:50px 0 46px}
 .learn{background:var(--black);color:#fff;border-radius:18px;padding:32px 24px;transition:transform .25s}
@@ -189,18 +168,6 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 .learn p{color:var(--muted-dk);font-size:.92rem}
 @media(max-width:900px){.learn-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.learn-grid{grid-template-columns:1fr}}
-
-/* módulos */
-.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
-.mod{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--black);color:#fff}
-.mod img{width:100%;height:100%;object-fit:cover;transition:transform .6s;opacity:.85}
-.mod:hover img{transform:scale(1.06)}
-.mod .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,10,12,.96) 88%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-align:center}
-.mod h3{font-size:1.25rem;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.25)}
-.mod small{letter-spacing:.32em;font-size:.72rem;color:var(--muted-dk);font-weight:600}
-.mod .lv{z-index:2;position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px}
-@media(max-width:900px){.mods{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.mods{grid-template-columns:1fr}.mod{aspect-ratio:1/1}}
 
 /* fluente */
 .feat{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:56px}
@@ -218,20 +185,6 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 
 /* oferta */
 .offer{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.devices{position:relative;height:440px}
-.laptop{position:absolute;left:0;top:20px;width:82%}
-.laptop .scr{background:#111;border-radius:14px 14px 0 0;padding:10px;box-shadow:var(--shadow)}
-.laptop .scr .in{border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#fff;position:relative}
-.laptop .base{height:14px;background:linear-gradient(#d7dbe1,#b7bcc4);border-radius:0 0 14px 14px;margin:0 -5%;}
-.mini{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(180deg,#F7F8FA,#E9ECF1)}
-.mini .t{padding:9% 0 0 10%;display:flex;flex-direction:column;gap:6px}
-.mini .t i{display:block;height:9px;border-radius:4px;background:var(--ink)}
-.mini .t i.s{height:5px;background:#B9C0CC}
-.mini .t u{display:block;width:44%;height:12px;border-radius:9px;background:var(--red);margin-top:8px}
-.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.phone{position:absolute;right:4%;bottom:0;width:30%;aspect-ratio:9/19;background:#111;border-radius:30px;padding:8px;box-shadow:var(--shadow)}
-.phone .in{width:100%;height:100%;border-radius:23px;overflow:hidden;background:#000}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .price{background:var(--black);color:#fff;border-radius:24px;padding:46px 40px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .price::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--red);filter:blur(100px);opacity:.35;top:-120px;right:-100px}
 .price::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--blue);filter:blur(100px);opacity:.22;bottom:-130px;left:-100px}
@@ -362,6 +315,61 @@ footer a:hover{color:#fff}
 .wa svg{width:30px;height:30px;fill:#fff}
 .wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:ping 2.4s infinite;z-index:-1}
 @keyframes ping{70%,100%{transform:scale(1.6);opacity:0}}
+
+
+/* ===== refinamento visual ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overflow-x:clip}
+body{overflow-x:clip}
+h1,h2{letter-spacing:-.035em}
+.h2{font-size:clamp(2rem,3.8vw,3.1rem)}
+/* palavras de destaque em serifa itálica */
+h1 .t-blue,h1 .t-red,h2 .t-blue,h2 .t-red{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.1em;line-height:.9}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;margin-bottom:14px}
+.pill{padding:6px 16px 6px 6px}
+.pill em.live{display:inline-flex;align-items:center;gap:6px;background:var(--red)}
+.pill em.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:live 1.6s infinite}
+@keyframes live{50%{opacity:.25}}
+.btn{letter-spacing:-.01em}
+.btn-line{border-color:rgba(10,15,28,.18);background:#fff}
+.btn-line:hover{background:var(--ink);border-color:var(--ink)}
+
+/* cabeçalho de seção em duas colunas */
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:46px}
+.sec-head .h2{margin-bottom:0}
+@media(max-width:900px){.sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:30px}}
+
+/* passos */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 28px 32px;box-shadow:0 1px 0 rgba(10,15,28,.04),0 20px 40px -30px rgba(10,15,28,.35)}
+.step .n{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:3.4rem;line-height:1;color:var(--red);margin-bottom:22px}
+.step:nth-child(2) .n{color:var(--blue-dk)}
+.step:nth-child(3) .n{color:var(--ink)}
+.step h3{font-size:1.2rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* diferenciais */
+.fbox{border:1px solid var(--line);box-shadow:0 20px 40px -32px rgba(10,15,28,.4)}
+.fbox:hover{box-shadow:0 30px 50px -30px rgba(10,15,28,.45);transform:translateY(-3px)}
+.fbox .k{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);background:rgba(217,83,79,.09);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.fbox:nth-child(2) .k{color:var(--blue-dk);background:rgba(44,125,176,.1)}
+.fbox:nth-child(3) .k{color:var(--ink);background:rgba(10,15,28,.07)}
+
+/* valores */
+.offer-pic{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:var(--black);transform:rotate(-1.5deg)}
+.offer-pic img{width:100%;height:auto}
+.focus{background:var(--paper)}
+.offer-pic figcaption{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(10,15,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:999px}
+.offer-pic .dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:live 1.6s infinite}
+.incl{list-style:none;display:grid;gap:12px;margin:26px 0 30px;text-align:left}
+.incl li{display:flex;align-items:center;gap:12px;font-size:.95rem;color:#E6E9EF}
+.incl svg{width:22px;height:22px;flex:none;padding:4px;border-radius:50%;background:rgba(124,196,236,.15);color:var(--blue)}
+@media(max-width:900px){.offer-pic{transform:none;max-width:560px;width:100%;margin:0 auto}}
+@media(max-width:760px){
+  .steps>.step{flex-basis:82%}
+  .step{padding:26px 22px}
+  .step .n{font-size:2.8rem;margin-bottom:16px}
+  .offer-pic{border-radius:20px}
+}
 
 /* revelar ao rolar */
 /* ===== movimento estilo Apple: blur + fade + leve escala ===== */
@@ -497,7 +505,7 @@ body.lock .mbar{transform:translateY(160%)!important}
 
 /* seções fora da tela só renderizam quando chegam perto */
 @supports (content-visibility:auto){
-  #faq,#conteudo,.pad.center{content-visibility:auto;contain-intrinsic-size:auto 900px}
+  #faq,.pad.center{content-visibility:auto;contain-intrinsic-size:auto 900px}
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w,img.lz,.sheet a.l{opacity:1!important;transform:none!important;filter:none!important}}
@@ -515,39 +523,32 @@ body.lock .mbar{transform:translateY(160%)!important}
   <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
 </svg>
 
-<div class="topbar" aria-hidden="true">
-  <div class="marquee">
-    <span>Gêmeos professores de inglês</span><span>Licenciados pela UFBA</span><span>+7 anos ensinando</span><span>Do básico ao avançado</span><span>Tradução e pronúncia em tudo</span><span>Inglês do mundo real</span>
-    <span>Gêmeos professores de inglês</span><span>Licenciados pela UFBA</span><span>+7 anos ensinando</span><span>Do básico ao avançado</span><span>Tradução e pronúncia em tudo</span><span>Inglês do mundo real</span>
-  </div>
-</div>
-
 <header id="hdr">
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="twinEnglish, início"><span class="ring"></span><span><i>twin</i><b>English</b></span></a>
     <ul class="menu" id="menu">
       <li><a href="#metodo">Método</a></li>
-      <li><a href="#conteudo">Conteúdo</a></li>
+      <li><a href="#aulas">Como funciona</a></li>
       <li><a href="#sobre">Quem somos</a></li>
       <li><a href="#alunos">Alunos</a></li>
-      <li><a href="#planos">Planos</a></li>
+      <li><a href="#planos">Valores</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
-    <a class="btn btn-red btn-sm wa-link" href="#">Quero falar inglês</a>
+    <a class="btn btn-red btn-sm wa-link" href="#">Agendar aula</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <nav class="sheet" id="sheet" aria-hidden="true">
   <a class="l" style="--i:0" href="#metodo">Método</a>
-  <a class="l" style="--i:1" href="#conteudo">Conteúdo</a>
+  <a class="l" style="--i:1" href="#aulas">Como funciona</a>
   <a class="l" style="--i:2" href="#sobre">Quem somos</a>
   <a class="l" style="--i:3" href="#alunos">Alunos</a>
-  <a class="l" style="--i:4" href="#planos">Planos</a>
+  <a class="l" style="--i:4" href="#planos">Valores</a>
   <a class="l" style="--i:5" href="#faq">Dúvidas</a>
-  <a class="btn btn-red wa-link" href="#">Eu quero falar inglês</a>
+  <a class="btn btn-red wa-link" href="#">Quero ter aulas</a>
 </nav>
-<div class="mbar" id="mbar"><div><b>Fale com a gente</b>Valores no WhatsApp</div><a class="btn wa-link" href="#"><svg><use href="#i-wa"/></svg> Conversar</a></div>
+<div class="mbar" id="mbar"><div><b>Aulas ao vivo</b>Valores no WhatsApp</div><a class="btn wa-link" href="#"><svg><use href="#i-wa"/></svg> Conversar</a></div>
 
 <main id="top">
 
@@ -555,12 +556,12 @@ body.lock .mbar{transform:translateY(160%)!important}
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="pill rv"><em>🇬🇧</em> Gêmeos professores de inglês</div>
-      <h1 class="rv d1">Entenda inglês <span class="t-blue">sem depender</span> da <span class="u t-red">tradução.<svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 12C70 4 160 3 297 9" fill="none" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
-      <p class="lead rv d2">Aprenda o inglês que realmente se usa no dia a dia, em viagens, no trabalho e nas séries, com dois professores gêmeos licenciados pela UFBA e mais de 7 anos de sala de aula.</p>
+      <div class="pill rv"><em class="live">Ao vivo</em> Aulas de inglês online</div>
+      <h1 class="rv d1">Entenda inglês <span class="t-blue">sem depender</span> da <span class="t-red">tradução.</span></h1>
+      <p class="lead rv d2">Aulas ao vivo, por videochamada, com Alex e Cristian: irmãos gêmeos, professores licenciados pela UFBA e com mais de 7 anos de sala de aula.</p>
       <div class="cta-row rv d3">
-        <a class="btn btn-red wa-link" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-line" href="#metodo">Conhecer o método</a>
+        <a class="btn btn-red wa-link" href="#">Quero ter aulas <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#aulas">Como funcionam as aulas</a>
       </div>
       <div class="trust rv d3">
         <div class="faces">
@@ -573,10 +574,9 @@ body.lock .mbar{transform:translateY(160%)!important}
     </div>
 
     <div class="hero-art rv d2">
-      <div class="frame f-main"><img src="assets/alex-bigben.jpg" alt="Alex, professor da twinEnglish, em Londres"><span class="loc">Alex · 📍 Londres</span></div>
-      <div class="frame f-small"><img src="assets/cristian-lucerna.jpg" alt="Cristian, professor da twinEnglish, em Lucerna"><span class="loc">Cristian · 📍 Lucerna</span></div>
+      <div class="frame f-main"><img src="assets/alex-bigben.jpg" alt="Alex, professor da twinEnglish, em Londres"><span class="loc">Alex · Londres</span></div>
+      <div class="frame f-small"><img src="assets/cristian-lucerna.jpg" alt="Cristian, professor da twinEnglish, em Lucerna"><span class="loc">Cristian · Lucerna</span></div>
       <div class="chip c1"><span class="ic" style="background:rgba(124,196,236,.18);color:var(--blue-dk)"><svg><use href="#i-check"/></svg></span><span>Licenciados UFBA<small>Universidade Federal da Bahia</small></span></div>
-      <div class="chip c2"><span class="ic" style="background:rgba(217,83,79,.14);color:var(--red)">🎧</span><span>Tradução + pronúncia<small>em todo conteúdo</small></span></div>
       <div class="chip c3"><span class="ring" style="width:34px;height:34px"></span><span>+7 anos<small>ensinando inglês</small></span></div>
     </div>
   </div>
@@ -603,47 +603,36 @@ body.lock .mbar{transform:translateY(160%)!important}
   <div class="wrap two">
     <div class="stack rv">
       <div class="bg"></div>
-      <div class="card s1"><img src="assets/post5.jpg" alt="Vídeo de aula: nível básico"></div>
-      <div class="card s2"><img src="assets/post2.jpg" alt="Vídeo de aula: sinônimos em inglês"></div>
-      <div class="card s3"><img src="assets/post9.jpg" alt="Vídeo de aula: preposições"></div>
-      <div class="big-x">Chega de decoreba ✕</div>
+      <div class="card s1"><img src="assets/post5.jpg" alt="Post da twinEnglish no Instagram"></div>
+      <div class="card s2"><img src="assets/post2.jpg" alt="Post da twinEnglish sobre sinônimos"></div>
+      <div class="card s3"><img src="assets/post9.jpg" alt="Post da twinEnglish sobre preposições"></div>
     </div>
     <div class="prose rv d1">
       <div class="eyebrow">A culpa não é sua</div>
       <h2 class="h2">Você não aprendeu porque te ensinaram <span class="t-red">do jeito errado.</span></h2>
       <p>Talvez você tenha se frustrado com aulas chatas, cheias de regra de gramática, pouca prática e muita teoria. Esse é o caminho mais lento possível.</p>
       <p>Métodos antigos e engessados acabam criando um bloqueio: você até entende no papel, mas <strong>trava na hora de ouvir e de falar.</strong></p>
-      <p>Aqui é diferente. A gente começa pelo que você <strong>escuta e usa de verdade</strong>: frases reais, situações do dia a dia, com tradução e pronúncia explicadas passo a passo.</p>
+      <p>Nas nossas aulas, o foco é o inglês que você <strong>escuta e usa de verdade</strong>: frases reais, situações do dia a dia, muito ouvir e muito falar.</p>
     </div>
   </div>
 </section>
 
-<!-- FOCO -->
-<section class="pad focus">
+<!-- COMO FUNCIONA -->
+<section class="pad focus" id="aulas">
   <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
-  <div class="wrap two">
-    <div class="rv">
-      <div class="eyebrow">Foque no essencial</div>
-      <h2 class="h2">Você não precisa saber <span class="t-blue">todas</span> as palavras para se comunicar.</h2>
-      <p class="lead" style="margin-bottom:16px">Um nativo conhece dezenas de milhares de palavras, mas no dia a dia usa uma parte pequena delas, repetidas o tempo todo.</p>
-      <p class="lead" style="margin-bottom:34px">É nessa parte que a gente foca: o vocabulário que mais aparece nas conversas, nas séries e nas viagens. Assim você entende mais, em muito menos tempo.</p>
-      <a class="btn btn-red wa-link" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="rv d1">
-      <div class="donut-wrap">
-        <svg viewBox="0 0 300 300" aria-hidden="true">
-          <circle cx="150" cy="150" r="110" stroke="#131313"/>
-          <circle class="arc" cx="150" cy="150" r="110" stroke="#2C7DB0" style="--d:207"/>
-          <circle class="arc" cx="150" cy="150" r="110" stroke="#D9534F" style="--d:290" stroke-dashoffset="-214"/>
-        </svg>
-        <div class="donut-center"><div><b>80/20</b><span>pouco vocabulário,<br>muita conversa</span></div></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv">Como funciona</div>
+        <h2 class="h2 rv d1">Aulas de inglês, <span class="t-blue">do seu jeito.</span></h2>
       </div>
-      <div class="legend">
-        <div><i style="background:#D9534F"></i>Palavras mais usadas: a base das conversas do dia a dia</div>
-        <div><i style="background:#2C7DB0"></i>Vocabulário do cotidiano: viagens, trabalho, séries</div>
-        <div><i style="background:#555"></i>Vocabulário raro: você aprende com o tempo</div>
-      </div>
+      <p class="lead rv d2">Nada de plataforma gravada. Você tem aula ao vivo com quem ensina inglês há mais de 7 anos.</p>
     </div>
+    <ol class="steps snap">
+      <li class="step rv"><span class="n">01</span><h3>Você chama no WhatsApp</h3><p>Conta o seu objetivo e em que ponto está com o inglês. Sem compromisso.</p></li>
+      <li class="step rv d1"><span class="n">02</span><h3>A gente combina tudo</h3><p>Formato, horários e valores são acertados direto com a gente, sem intermediário.</p></li>
+      <li class="step rv d2"><span class="n">03</span><h3>Aula ao vivo, online</h3><p>Por videochamada, de onde você estiver, com professor de verdade do outro lado.</p></li>
+    </ol>
   </div>
   <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
 </section>
@@ -651,36 +640,16 @@ body.lock .mbar{transform:translateY(160%)!important}
 <!-- O QUE VAI APRENDER -->
 <section class="pad center">
   <div class="wrap">
-    <div class="eyebrow rv">O que você vai aprender</div>
-    <h2 class="h2 rv d1">Do primeiro "Hello" à conversa <span class="t-red">sem travar</span></h2>
-    <p class="lead rv d2" style="max-width:620px;margin:0 auto">E por que não começar agora e, daqui a alguns meses, estar entendendo muita coisa em inglês?</p>
+    <div class="eyebrow rv">Nas aulas</div>
+    <h2 class="h2 rv d1">Do primeiro "Hello" à conversa <span class="t-red">sem travar.</span></h2>
     <div class="learn-grid snap" style="text-align:left">
-      <div class="learn rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Listening de verdade</h3><p>Treine o ouvido com textos e vídeos reais até entender sem precisar da legenda.</p></div>
-      <div class="learn rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Fala e pronúncia</h3><p>Monte frases desde as primeiras aulas e destrave a fala com correção de pronúncia.</p></div>
-      <div class="learn rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div><h3>Vocabulário útil</h3><p>Expressões, sinônimos e falsos cognatos: as palavras que mais aparecem no dia a dia.</p></div>
-      <div class="learn rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Confiança no mundo real</h3><p>Use o inglês para viajar, crescer na carreira e se comunicar com qualquer pessoa.</p></div>
+      <div class="learn rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Listening</h3><p>Treinar o ouvido para entender o inglês falado, sem depender da legenda.</p></div>
+      <div class="learn rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Conversação</h3><p>Falar desde cedo, perder o medo e ganhar confiança na pronúncia.</p></div>
+      <div class="learn rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div><h3>Vocabulário útil</h3><p>Expressões, sinônimos e falsos cognatos que aparecem no dia a dia.</p></div>
+      <div class="learn rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Inglês do mundo real</h3><p>Para viajar, trabalhar e se comunicar com gente de qualquer lugar.</p></div>
     </div>
-    <a class="btn btn-red wa-link rv" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-red wa-link rv" href="#">Quero ter aulas <svg><use href="#i-arrow"/></svg></a>
   </div>
-</section>
-
-<!-- CONTEÚDO / MÓDULOS -->
-<section class="pad focus" id="conteudo">
-  <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
-  <div class="wrap center">
-    <div class="eyebrow rv">Conteúdo</div>
-    <h2 class="h2 rv d1">Temas que você vai dominar</h2>
-    <p class="lead rv d2" style="max-width:600px;margin:0 auto">Os mesmos temas que fazem sucesso no nosso Instagram, aprofundados nas aulas.</p>
-    <div class="mods snap">
-      <div class="mod rv"><span class="lv">Lvl. Básico</span><img src="assets/post5.jpg" alt=""><div class="ov"><h3>Listening sem tradução</h3><small>MÓDULO 01</small></div></div>
-      <div class="mod rv d1"><span class="lv">Todos os níveis</span><img src="assets/post2.jpg" alt=""><div class="ov"><h3>Sinônimos e vocabulário</h3><small>MÓDULO 02</small></div></div>
-      <div class="mod rv d2"><span class="lv">Todos os níveis</span><img src="assets/post8.jpg" alt=""><div class="ov"><h3>Falsos cognatos</h3><small>MÓDULO 03</small></div></div>
-      <div class="mod rv"><span class="lv">Lvl. Básico</span><img src="assets/post6.jpg" alt=""><div class="ov"><h3>This, That e pronomes</h3><small>MÓDULO 04</small></div></div>
-      <div class="mod rv d1"><span class="lv">Intermediário</span><img src="assets/post9.jpg" alt=""><div class="ov"><h3>Prepositions</h3><small>MÓDULO 05</small></div></div>
-      <div class="mod rv d2"><span class="lv">Lvl. Avançado</span><img src="assets/post1.jpg" alt=""><div class="ov"><h3>Expressões do dia a dia</h3><small>MÓDULO 06</small></div></div>
-    </div>
-  </div>
-  <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
 </section>
 
 <!-- FLUENTE -->
@@ -693,9 +662,9 @@ body.lock .mbar{transform:translateY(160%)!important}
     </div>
     <div class="feat">
       <div class="col">
-        <div class="fbox rv"><h3>Monte frases desde as primeiras aulas</h3><p>Nada de passar meses no "verbo to be". Você começa a construir frases e a usar o inglês desde o começo.</p></div>
-        <div class="fbox rv d1"><h3>Aprenda mesmo começando do zero</h3><p>Conteúdo do nível básico ao avançado. Não importa de onde você parte: a gente te encontra no seu nível.</p></div>
-        <div class="fbox rv d2"><h3>Dois professores, um objetivo</h3><p>Como somos gêmeos, você tem dois olhares sobre o seu progresso, com a mesma metodologia e o mesmo cuidado.</p></div>
+        <div class="fbox rv"><span class="k">Ao vivo</span><h3>Aulas por videochamada</h3><p>Aula de verdade, com conversa e correção na hora, de onde você estiver.</p></div>
+        <div class="fbox rv d1"><span class="k">UFBA</span><h3>Professores licenciados</h3><p>Formação pela Universidade Federal da Bahia e anos de turmas no PROFICI, o programa de idiomas da UFBA.</p></div>
+        <div class="fbox rv d2"><span class="k">+7 anos</span><h3>Experiência em sala de aula</h3><p>Mais de sete anos ensinando inglês, no presencial e no online.</p></div>
       </div>
       <div class="fbox tall rv d1">
         <h3>Inglês testado no mundo real</h3>
@@ -706,27 +675,24 @@ body.lock .mbar{transform:translateY(160%)!important}
   </div>
 </section>
 
-<!-- OFERTA -->
+<!-- VALORES -->
 <section class="pad focus" id="planos">
   <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
   <div class="wrap offer">
-    <div class="devices rv">
-      <div class="laptop">
-        <div class="scr"><div class="in"><div class="mini"><div class="t"><i style="width:80%"></i><i style="width:62%"></i><i class="s" style="width:76%"></i><i class="s" style="width:66%"></i><u></u></div><img src="assets/alex-zurique.jpg" alt=""></div></div></div>
-        <div class="base"></div>
-      </div>
-      <div class="phone"><div class="in"><img src="assets/post3.jpg" alt=""></div></div>
-    </div>
+    <figure class="offer-pic rv">
+      <img src="assets/alunos/aula-roberto.jpg" alt="Aula online da twinEnglish">
+      <figcaption><span class="dot"></span>Aula ao vivo</figcaption>
+    </figure>
     <div class="price rv d1">
       <h2>E quanto custa?</h2>
-      <p>Escolha o formato ideal para você. Valores e horários pelo WhatsApp.</p>
-      <div class="plans">
-        <a class="plan wa-link" data-msg="Tenho interesse em aulas particulares" href="#"><div><b>Aulas particulares</b><br><span>100% focadas em você</span></div><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <a class="plan hot wa-link" data-msg="Tenho interesse nas aulas de conversação" href="#"><div><b>Conversação</b><br><span>Perca o medo de falar</span></div><span class="tag">Mais procurado</span></a>
-        <a class="plan wa-link" data-msg="Tenho interesse nas turmas em grupo" href="#"><div><b>Turmas em grupo</b><br><span>Aprenda junto, por nível</span></div><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
-      </div>
-      <a class="btn btn-red wa-link" href="#"><svg style="fill:#fff"><use href="#i-wa"/></svg> Consultar valores</a>
-      <p class="note">Sem compromisso</p>
+      <p>Os valores dependem do formato e da frequência das aulas. A gente te passa tudo pelo WhatsApp, sem enrolação.</p>
+      <ul class="incl">
+        <li><svg><use href="#i-check"/></svg>Aulas ao vivo, online</li>
+        <li><svg><use href="#i-check"/></svg>Com Alex e Cristian, licenciados pela UFBA</li>
+        <li><svg><use href="#i-check"/></svg>Horários combinados direto com a gente</li>
+      </ul>
+      <a class="btn btn-red wa-link" data-msg="Quero saber os valores e horários das aulas" href="#"><svg style="fill:#fff"><use href="#i-wa"/></svg> Consultar valores e horários</a>
+      <p class="note">Resposta direto com os professores</p>
     </div>
   </div>
   <svg class="tear bottom" style="--tf:#131313;--tb:#3a3a3f"><use href="#tear"/></svg>
@@ -834,11 +800,11 @@ body.lock .mbar{transform:translateY(160%)!important}
     <div class="eyebrow rv">Dúvidas</div>
     <h2 class="h2 rv d1">Perguntas frequentes</h2>
     <div class="faq" style="text-align:left">
-      <details class="rv"><summary>Vou conseguir destravar minha fala?</summary><p>Esse é o foco. As aulas priorizam ouvir e falar desde o começo, com frases reais e correção de pronúncia, para você ganhar confiança aos poucos.</p></details>
-      <details class="rv"><summary>Não sei nada de inglês. É para mim?</summary><p>Sim. Trabalhamos do nível básico ao avançado. A gente entende o seu ponto de partida e monta o caminho a partir dele.</p></details>
-      <details class="rv"><summary>Para quais níveis vocês ensinam?</summary><p>Básico, intermediário e avançado. Fale com a gente no WhatsApp para descobrir o formato ideal para o seu nível.</p></details>
+      <details class="rv"><summary>Como são as aulas?</summary><p>Ao vivo e online, por videochamada. Formato, frequência e horários a gente combina com você pelo WhatsApp.</p></details>
       <details class="rv"><summary>Quem dá as aulas?</summary><p>Nós mesmos: os gêmeos Alex e Cristian, professores licenciados pela UFBA, com mais de 7 anos de experiência.</p></details>
-      <details class="rv"><summary>Quais são os valores e horários?</summary><p>Depende do formato (particular, conversação ou grupo). Mande uma mensagem no WhatsApp e enviamos todas as opções.</p></details>
+      <details class="rv"><summary>Serve para o meu nível?</summary><p>Conte no WhatsApp em que ponto você está e o que quer alcançar. A gente responde com sinceridade se as aulas fazem sentido para você agora.</p></details>
+      <details class="rv"><summary>Preciso morar em Salvador?</summary><p>Não. As aulas são online, então dá para estudar de qualquer cidade.</p></details>
+      <details class="rv"><summary>Quais são os valores e horários?</summary><p>Mandamos tudo pelo WhatsApp, junto com os horários disponíveis.</p></details>
     </div>
   </div>
   <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
@@ -850,7 +816,7 @@ body.lock .mbar{transform:translateY(160%)!important}
     <div class="final rv">
       <div class="eyebrow" style="color:var(--blue)">Comece hoje</div>
       <h2>Pronto para <span class="t-blue">entender</span> e <span class="t-red">falar</span> inglês?</h2>
-      <p>Mande um "Hello" no WhatsApp e descubra o melhor caminho para você.</p>
+      <p>Mande um "Hello" no WhatsApp e combine sua primeira aula com a gente.</p>
       <a class="btn btn-red wa-link" href="#"><svg style="fill:#fff"><use href="#i-wa"/></svg> Falar com a twinEnglish</a>
     </div>
   </div>
@@ -862,12 +828,12 @@ body.lock .mbar{transform:translateY(160%)!important}
     <div class="foot">
       <div>
         <a href="#top" class="logo"><span class="ring"></span><span><i style="color:var(--blue)">twin</i><b>English</b></span></a>
-        <p style="margin-top:16px;max-width:320px">Gêmeos professores de inglês. Licenciados UFBA, +7 anos ensinando.</p>
+        <p style="margin-top:16px;max-width:320px">Aulas de inglês online com os gêmeos Alex e Cristian. Licenciados UFBA, +7 anos ensinando.</p>
       </div>
-      <div><h4>Navegação</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#conteudo">Conteúdo</a></li><li><a href="#sobre">Quem somos</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
+      <div><h4>Navegação</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#aulas">Como funciona</a></li><li><a href="#sobre">Quem somos</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a class="wa-link" href="#">WhatsApp</a></li><li><a href="https://instagram.com/twenglish_" target="_blank" rel="noopener">Instagram @twenglish_</a></li><li><a href="https://www.threads.net/@twenglish_" target="_blank" rel="noopener">Threads @twenglish_</a></li></ul></div>
     </div>
-    <div class="copy"><span>© <span id="yr">2026</span> twinEnglish. Todos os direitos reservados.</span><span>Feito com 💙❤️ em Salvador</span></div>
+    <div class="copy"><span>© <span id="yr">2026</span> twinEnglish. Todos os direitos reservados.</span><span>Aulas de inglês online</span></div>
   </div>
 </footer>
 
@@ -882,6 +848,11 @@ document.querySelectorAll('.wa-link').forEach(a=>{
   a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   a.target = '_blank'; a.rel = 'noopener';
 });
+
+// sem zoom: bloqueia pinça e toque duplo (iOS ignora user-scalable=no)
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<300&&!e.target.closest('a,button,summary'))e.preventDefault();lastTap=n},{passive:false});
 
 // header com sombra ao rolar
 const hdr = document.getElementById('hdr');
