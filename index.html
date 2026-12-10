@@ -2,13 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>twinEnglish | Entenda inglês sem depender da tradução</title>
 <meta name="description" content="twinEnglish: gêmeos professores de inglês, licenciados pela UFBA, com mais de 7 anos ensinando. Aprenda o inglês que você realmente vai usar.">
 <meta property="og:title" content="twinEnglish | Gêmeos professores de inglês">
 <meta property="og:description" content="Entenda inglês sem depender da tradução. Licenciados UFBA, +7 anos ensinando.">
 <meta property="og:image" content="assets/alex-zurique.jpg">
-<meta name="theme-color" content="#0A0F1C">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" as="image" href="assets/alex-bigben.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -81,9 +84,7 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 .burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:6px auto;transition:.3s}
 @media(max-width:900px){
-  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:#fff;padding:10px 24px 24px;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;z-index:-1;top:var(--hb,76px)}
-  .menu.open{transform:none;opacity:1;visibility:visible}
-  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu{display:none}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -336,10 +337,143 @@ footer a:hover{color:#fff}
 @keyframes ping{70%,100%{transform:scale(1.6);opacity:0}}
 
 /* revelar ao rolar */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ===== movimento estilo Apple: blur + fade + leve escala ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+.rv{opacity:0;transform:translateY(34px) scale(.985);filter:blur(14px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:blur(0)}
+.d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
+
+/* título do hero palavra por palavra */
+.w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.35em);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i)*70ms + 120ms)}
+h1.in .w{opacity:1;filter:blur(0);transform:none}
+
+/* imagens entram desfocadas e ficam nítidas ao carregar */
+img.lz{filter:blur(18px);transform:scale(1.04);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
+img.lz.ok{filter:none;transform:none}
+
+/* toque com resposta (botões e cards) */
+.btn,.plan,.who-card,.learn,.mod,.gal a,.person .ph{-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.96)!important;transition-duration:.08s}
+.plan:active,.mod:active,.learn:active,.who-card:active{transform:scale(.98)}
+
+/* header de vidro */
+header{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+
+/* menu do celular: folha de vidro em tela cheia */
+.burger span{transform-origin:center}
+.burger.x span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(246,248,251,.72);-webkit-backdrop-filter:saturate(1.8) blur(28px);backdrop-filter:saturate(1.8) blur(28px);padding:calc(var(--hb,110px) + 24px) 28px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.sheet.open{opacity:1;visibility:visible}
+.sheet a.l{font-size:2rem;font-weight:800;letter-spacing:-.03em;padding:10px 0;opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity .6s var(--ease),filter .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.sheet.open a.l{opacity:1;filter:none;transform:none}
+.sheet .btn{margin-top:auto;width:100%;opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease) .3s,transform .6s var(--ease) .3s}
+.sheet.open .btn{opacity:1;transform:none}
+body.lock{overflow:hidden}
+body.lock .mbar{transform:translateY(160%)!important}
+.f-main .loc{left:auto;right:16px;top:16px;bottom:auto}
+
+/* barra fixa de ação no celular */
+.mbar{display:none}
+@media(max-width:760px){
+  .mbar{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;padding:10px 10px 10px 18px;border-radius:22px;background:rgba(19,19,19,.78);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);color:#fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .6s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar div{flex:1;font-size:.82rem;line-height:1.3}
+  .mbar b{display:block;font-size:.95rem}
+  .mbar .btn{padding:12px 18px;font-size:.9rem;background:#25D366;box-shadow:none}
+  .mbar .btn svg{fill:#fff}
+  .wa{display:none}
+  footer{padding-bottom:110px}
+}
+
+/* ===== celular ===== */
+@media(max-width:760px){
+  body{font-size:15.5px}
+  .wrap{padding:0 20px}
+  .pad{padding:72px 0}
+  .nav{height:62px}
+  .logo{font-size:1.2rem}.ring{width:30px;height:30px}.ring::after{width:21px;height:21px}
+  .topbar{font-size:.74rem}.marquee{padding:8px 0;gap:30px}.marquee span{gap:30px}
+  .h2{font-size:1.85rem}
+  .lead{font-size:1rem}
+  .eyebrow{font-size:.7rem;letter-spacing:.18em}
+  .tear{height:24px}
+
+  .hero{padding:34px 0 90px}
+  .hero .wrap{gap:36px}
+  .pill{font-size:.78rem;margin-bottom:18px}
+  .hero h1{font-size:2.55rem;margin-bottom:18px}
+  .hero p.lead{font-size:1.02rem;margin-bottom:26px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn{width:100%}
+  .trust{margin-top:26px;font-size:.84rem}
+  .hero-art{height:440px}
+  .f-main{width:82%;height:400px;right:0}
+  .f-small{width:50%;height:230px;border-width:4px}
+  .chip{padding:9px 12px;font-size:.76rem;border-radius:13px}
+  .chip .ic{width:30px;height:30px;border-radius:9px}
+  .chip small{font-size:.68rem}
+  .c1{top:18px;left:0}.c3{bottom:14px;right:8px}
+
+  /* carrosséis com snap (deslizar com o dedo) */
+  .snap{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-20px!important;margin-right:-20px!important;padding:4px 20px 10px!important;scroll-padding:0 20px}
+  .snap::-webkit-scrollbar{display:none}
+  .snap>*{flex:0 0 80%;scroll-snap-align:start}
+  .swipe{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .swipe i{width:6px;height:6px;border-radius:99px;background:#C9CFD8;transition:width .4s var(--ease),background .4s}
+  .swipe i.on{width:20px;background:var(--red)}
+  .dark .swipe i{background:#3a3a3f}.dark .swipe i.on{background:var(--blue)}
+
+  .who{margin-top:-46px}
+  .who-box{padding:30px 20px 24px;border-radius:22px}
+  .who-box h2{font-size:1.4rem;margin-bottom:20px}
+  .who-card{text-align:left;padding:22px 18px}
+  .who-card .check{margin:0 0 12px}
+
+  .two{gap:40px}
+  .stack{height:360px}
+  .donut-wrap{max-width:300px}
+  .donut-wrap circle{stroke-width:42}
+  .legend div{font-size:.84rem}
+
+  .learn-grid{margin:34px 0 30px}
+  .learn{padding:26px 22px}
+  .mods{margin-top:34px}
+  .mods .mod{aspect-ratio:4/5}
+  .feat{margin-top:36px}
+  .fbox{padding:22px}
+  .fbox.tall .pic{height:200px}
+
+  .devices{height:260px}
+  .price{padding:34px 22px;border-radius:22px}
+  .price h2{font-size:1.6rem}
+
+  .dark{padding:96px 0}
+  .about-h{font-size:1.9rem}
+  .duo>.person{flex-basis:88%}
+  .person .ph{height:400px}
+  .duo .person:first-child .ph img{object-position:45% 88%!important}
+  .thumbs div{height:96px}
+  .dark .nums{margin-top:36px}
+  .nums b{font-size:1.8rem}
+
+  .gal{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:30px}
+  .gal a{border-radius:10px}
+  .faq{margin-top:30px}
+  .faq summary{padding:16px 18px;font-size:.95rem}
+  .faq details p{padding:0 18px 18px}
+  .final{padding:56px 22px;border-radius:24px}
+  .final .btn{width:100%}
+  footer{margin-top:72px}
+}
+
+/* seções fora da tela só renderizam quando chegam perto */
+@supports (content-visibility:auto){
+  #faq,#conteudo,.pad.center{content-visibility:auto;contain-intrinsic-size:auto 900px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w,img.lz,.sheet a.l{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -375,6 +509,16 @@ footer a:hover{color:#fff}
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <a class="l" style="--i:0" href="#metodo">Método</a>
+  <a class="l" style="--i:1" href="#conteudo">Conteúdo</a>
+  <a class="l" style="--i:2" href="#sobre">Quem somos</a>
+  <a class="l" style="--i:3" href="#planos">Planos</a>
+  <a class="l" style="--i:4" href="#faq">Dúvidas</a>
+  <a class="btn btn-red wa-link" href="#">Eu quero falar inglês</a>
+</nav>
+<div class="mbar" id="mbar"><div><b>Fale com a gente</b>Valores no WhatsApp</div><a class="btn wa-link" href="#"><svg><use href="#i-wa"/></svg> Conversar</a></div>
 
 <main id="top">
 
@@ -415,7 +559,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="who-box rv">
       <h2>Para quem é a twinEnglish?</h2>
-      <div class="who-grid">
+      <div class="who-grid snap">
         <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Já fez vários cursos e ainda não consegue entender quando escuta.</div>
         <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Trava na hora de falar, mesmo sabendo as palavras.</div>
         <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Acha que não nasceu com o "dom" para idiomas.</div>
@@ -481,7 +625,7 @@ footer a:hover{color:#fff}
     <div class="eyebrow rv">O que você vai aprender</div>
     <h2 class="h2 rv d1">Do primeiro "Hello" à conversa <span class="t-red">sem travar</span></h2>
     <p class="lead rv d2" style="max-width:620px;margin:0 auto">E por que não começar agora e, daqui a alguns meses, estar entendendo muita coisa em inglês?</p>
-    <div class="learn-grid" style="text-align:left">
+    <div class="learn-grid snap" style="text-align:left">
       <div class="learn rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Listening de verdade</h3><p>Treine o ouvido com textos e vídeos reais até entender sem precisar da legenda.</p></div>
       <div class="learn rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Fala e pronúncia</h3><p>Monte frases desde as primeiras aulas e destrave a fala com correção de pronúncia.</p></div>
       <div class="learn rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div><h3>Vocabulário útil</h3><p>Expressões, sinônimos e falsos cognatos: as palavras que mais aparecem no dia a dia.</p></div>
@@ -498,7 +642,7 @@ footer a:hover{color:#fff}
     <div class="eyebrow rv">Conteúdo</div>
     <h2 class="h2 rv d1">Temas que você vai dominar</h2>
     <p class="lead rv d2" style="max-width:600px;margin:0 auto">Os mesmos temas que fazem sucesso no nosso Instagram, aprofundados nas aulas.</p>
-    <div class="mods">
+    <div class="mods snap">
       <div class="mod rv"><span class="lv">Lvl. Básico</span><img src="assets/post5.jpg" alt=""><div class="ov"><h3>Listening sem tradução</h3><small>MÓDULO 01</small></div></div>
       <div class="mod rv d1"><span class="lv">Todos os níveis</span><img src="assets/post2.jpg" alt=""><div class="ov"><h3>Sinônimos e vocabulário</h3><small>MÓDULO 02</small></div></div>
       <div class="mod rv d2"><span class="lv">Todos os níveis</span><img src="assets/post8.jpg" alt=""><div class="ov"><h3>Falsos cognatos</h3><small>MÓDULO 03</small></div></div>
@@ -567,7 +711,7 @@ footer a:hover{color:#fff}
       <h2 class="about-h">Twins por trás da <span class="t-blue">twin</span><span class="t-red">English</span>?</h2>
       <p class="lead">Somos irmãos gêmeos, professores de inglês licenciados pela Universidade Federal da Bahia, e ensinamos há mais de 7 anos. Dois professores, a mesma missão: fazer você entender e falar inglês de verdade.</p>
     </div>
-    <div class="duo">
+    <div class="duo snap">
       <article class="person rv">
         <a class="ph" href="https://instagram.com/monteiralex_" target="_blank" rel="noopener">
           <img src="assets/alex-piccadilly.jpg" alt="Alex em Piccadilly Circus, Londres" style="object-position:50% 55%">
@@ -676,24 +820,85 @@ document.querySelectorAll('.wa-link').forEach(a=>{
 
 // header com sombra ao rolar
 const hdr = document.getElementById('hdr');
-addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
 
-// menu mobile
-const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-burger.onclick = ()=>{menu.style.setProperty('--hb',hdr.getBoundingClientRect().bottom+'px');const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
-menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+// menu mobile (folha de vidro)
+const burger=document.getElementById('burger'), sheet=document.getElementById('sheet');
+const setMenu=o=>{sheet.classList.toggle('open',o);burger.classList.toggle('x',o);document.body.classList.toggle('lock',o);burger.setAttribute('aria-expanded',o);sheet.setAttribute('aria-hidden',!o);sheet.style.setProperty('--hb',hdr.getBoundingClientRect().bottom+'px')};
+burger.onclick=()=>setMenu(!sheet.classList.contains('open'));
+sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 
-// revelar ao rolar + donut + contadores
-const io = new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting) return;
-  const el=e.target; el.classList.add('in'); io.unobserve(el);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(max-width:760px)');
+
+// título do hero: palavra por palavra
+const h1=document.querySelector('.hero h1'); let wi=0;
+(function split(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}
+      const s=document.createElement('span');s.className='w';s.style.setProperty('--i',wi++);s.textContent=p;f.append(s)});
+    c.replaceWith(f)}
+  else if(c.nodeType===1&&c.tagName!=='svg')split(c)})})(h1);
+h1.classList.remove('rv');
+requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('in')));
+
+// imagens: lazy + blur-up
+document.querySelectorAll('img').forEach((im,i)=>{
+  const hero=im.closest('.hero');
+  if(!hero){im.loading='lazy'}
+  im.decoding='async';
+  if(reduce)return;
+  im.classList.add('lz');
+  const ok=()=>im.classList.add('ok');
+  im.complete&&im.naturalWidth?ok():im.addEventListener('load',ok,{once:true});
+});
+
+// revelar ao rolar; nos carrosséis do celular, revela o grupo todo
+const reveal=el=>{
+  el.classList.add('in');
   el.querySelectorAll('[data-count]').forEach(b=>{
-    const n=+b.dataset.count, pre=b.dataset.pre||'', suf=b.dataset.suf||''; let t0;
+    const n=+b.dataset.count,pre=b.dataset.pre||'',suf=b.dataset.suf||'';let t0;
     const step=t=>{t0??=t;const p=Math.min((t-t0)/1400,1);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};
     requestAnimationFrame(step);
   });
-}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+};
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  if(e.target.classList.contains('snap')&&mobile.matches){
+    [...e.target.children].forEach((c,i)=>{c.style.transitionDelay=(i*90)+'ms';reveal(c)});
+  } else reveal(e.target);
+}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>{
+  if(mobile.matches&&el.parentElement.classList.contains('snap'))return;
+  io.observe(el);
+});
+if(mobile.matches)document.querySelectorAll('.snap').forEach(s=>io.observe(s));
+
+// indicadores (bolinhas) dos carrosséis
+document.querySelectorAll('.snap').forEach(s=>{
+  const n=s.children.length,d=document.createElement('div');d.className='swipe';
+  for(let i=0;i<n;i++)d.append(document.createElement('i'));
+  s.after(d);
+  const upd=()=>{const w=s.children[0].getBoundingClientRect().width+12;const k=Math.round(s.scrollLeft/w);[...d.children].forEach((x,i)=>x.classList.toggle('on',i===Math.min(k,n-1)))};
+  s.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+});
+
+// rolagem: header, barra do celular e parallax suave do hero
+const mbar=document.getElementById('mbar'), heroEl=document.querySelector('.hero'),
+      fMain=document.querySelector('.f-main'), fSmall=document.querySelector('.f-small'), heroTxt=document.querySelector('.hero .wrap>div');
+let ticking=false;
+const onScroll=()=>{ticking=false;
+  const y=scrollY, h=heroEl.offsetHeight;
+  hdr.classList.toggle('scrolled',y>10);
+  mbar.classList.toggle('show',y>h*.6 && innerHeight+y<document.body.scrollHeight-260);
+  if(reduce||y>h)return;
+  const p=y/h;
+  fMain.style.translate='0 '+(y*-.06)+'px';
+  fSmall.style.translate='0 '+(y*.1)+'px';
+  heroTxt.style.opacity=1-p*.9;
+  heroTxt.style.filter=p>.05?'blur('+(p*8).toFixed(1)+'px)':'';
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
