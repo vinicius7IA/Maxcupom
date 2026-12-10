@@ -550,6 +550,22 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 h1,h2,h3,.kick,.stop .lab b{font-family:"Nunito","Plus Jakarta Sans",sans-serif;font-weight:900}
 h1{letter-spacing:-.02em}
 body.dark .card{border-color:var(--line)}
+
+/* login com os gêmeos */
+.lgn{position:relative}
+.lgn{padding-top:0!important;overflow:hidden}
+.lg-hero{position:relative;margin:0 -22px;height:min(40vh,360px);overflow:hidden;flex:none}
+.lg-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;animation:lgz 1.2s var(--ease) both}
+.lg-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.lgn .ob-top{position:absolute;top:calc(var(--st) + 10px);left:14px;right:14px;z-index:2}
+.lgn .ob-top .ib{background:rgba(255,255,255,.85);border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15);color:#0B1220}
+.lg-bub{position:absolute;z-index:1;background:#fff;color:#0B1220;font-weight:800;font-size:.85rem;padding:7px 12px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.12);animation:pop .5s var(--ease) both}
+.lg-bub.b1{left:14px;top:calc(var(--st) + 64px);color:var(--red);animation-delay:.5s}
+.lg-bub.b2{right:14px;top:calc(var(--st) + 100px);color:#1287C4;animation-delay:.8s}
+.lgn .ob-q{margin-top:-30px;position:relative;z-index:1}
+.lg-logo{margin-bottom:12px}
+@keyframes lgz{from{transform:scale(1.08);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:960px){.lg-hero{margin:0 -34px;height:340px}.lg-hero::after{background:linear-gradient(transparent,var(--surface))}}
 </style>
 </head>
 <body>
@@ -933,9 +949,10 @@ function tourWallet(){return `<div class="twal"><div class="wl-top">${LOGO(18)}<
 function confetti(){const c=document.createElement('div');c.className='confetti';for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(['#D9534F','#7CC4EC','#F2B42C','#FF9F1C','#2C7DB0']);e.style.animationDuration=(1.5+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),3800)}
 
 /* ============ entrar ============ */
-function renderLogin(){applyTheme();app.innerHTML=`<div class="ob-wrap ob-fw"><div class="ob">
+function renderLogin(){applyTheme();scrollTo(0,0);app.innerHTML=`<div class="ob-wrap ob-fw"><div class="ob lgn">
+  <div class="lg-hero"><img src="gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="lg-bub b1">Hello again!</span><span class="lg-bub b2">Let's study?</span></div>
   <div class="ob-top"><button class="ib" id="lb" aria-label="Voltar">${ic('left',22)}</button><span style="flex:1"></span>${themeBtn()}</div>
-  <div class="ob-q"><div style="margin-bottom:22px">${LOGO(34)}</div><h2>Bem-vindo de volta</h2><p>Entre com o e-mail e a senha da sua conta.</p>
+  <div class="ob-q"><div class="lg-logo">${LOGO(30)}</div><h2>Bem-vindo de volta</h2><p>Entre com o e-mail e a senha da sua conta.</p>
    <label class="l">E-mail</label><input class="field" id="le" type="email" inputmode="email" autocomplete="email" placeholder="voce@gmail.com">
    <label class="l">Senha</label><input class="field" id="lp" type="password" autocomplete="current-password" placeholder="Sua senha">
    <button class="link" id="lf" style="text-align:right;margin-top:10px">Esqueci minha senha</button>
