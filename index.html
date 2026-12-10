@@ -286,7 +286,9 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 .who-tag b{display:block;font-size:1.35rem;line-height:1.1}
 .who-tag small{color:#D5DAE3;font-size:.85rem}
 .av{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-weight:800}
-.av.a{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)} .av.c{color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.av{width:60px;height:60px;padding:3px;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;transform:scale(1.1);border:2px solid #131313}
+.av.a{background:conic-gradient(var(--blue),#B8E2F8,var(--blue))} .av.c{background:conic-gradient(var(--red),#F4A3A0,var(--red))}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .thumbs div{position:relative;height:150px;border-radius:12px;overflow:hidden}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -715,7 +717,7 @@ body.lock .mbar{transform:translateY(160%)!important}
       <article class="person rv">
         <a class="ph" href="https://instagram.com/monteiralex_" target="_blank" rel="noopener">
           <img src="assets/alex-piccadilly.jpg" alt="Alex em Piccadilly Circus, Londres" style="object-position:50% 55%">
-          <div class="who-tag"><span class="av a">A</span><div><b>Alex</b><small>@monteiralex_</small></div></div>
+          <div class="who-tag"><span class="av a"><img src="assets/perfil-alex.jpg" alt="Foto de perfil do Alex no Instagram"></span><div><b>Alex</b><small>@monteiralex_</small></div></div>
         </a>
         <div class="thumbs">
           <div><img src="assets/alex-paris.jpg" alt="Alex em Paris" style="object-position:50% 85%"><span class="loc">Paris</span></div>
@@ -726,7 +728,7 @@ body.lock .mbar{transform:translateY(160%)!important}
       <article class="person rv d1">
         <a class="ph" href="https://instagram.com/cristianstrondus" target="_blank" rel="noopener">
           <img src="assets/cristian-grimsel.jpg" alt="Cristian no Grimsel Pass, Suíça" style="object-position:70% 55%">
-          <div class="who-tag"><span class="av c">C</span><div><b>Cristian</b><small>@cristianstrondus</small></div></div>
+          <div class="who-tag"><span class="av c"><img src="assets/perfil-cristian.jpg" alt="Foto de perfil do Cristian no Instagram"></span><div><b>Cristian</b><small>@cristianstrondus</small></div></div>
         </a>
         <div class="thumbs">
           <div><img src="assets/cristian-lucerna2.jpg" alt="Cristian em Lucerna" style="object-position:45% 50%"><span class="loc">Lucerna</span></div>
