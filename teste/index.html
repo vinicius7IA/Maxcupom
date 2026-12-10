@@ -660,6 +660,20 @@ body.dark .card{border-color:var(--line)}
 .ob-welcome .wl-copy{margin-top:18px}
 .ob-welcome .ob-actions{padding-bottom:calc(64px + var(--sb))}
 @media(min-width:960px){.wl-photo{margin:0 -34px;height:380px;border-radius:0 0 28px 28px}.ob-welcome .ob-actions{padding-bottom:0}}
+/* foto sem corte: degradê para o fundo (claro ou escuro) */
+.wl-photo{border-radius:0!important;box-shadow:none!important}
+.wl-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg));pointer-events:none;z-index:1}
+.wl-photo .bub.b2{bottom:96px}.wl-photo .bub.b3{bottom:auto;top:calc(var(--st) + 160px)}
+.lg-hero::after{height:40%!important;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg))!important}
+.lgn .ob-q{border-radius:0!important;box-shadow:none!important;background:transparent!important;margin-top:-56px!important}
+@media(min-width:960px){.wl-photo::after,.lg-hero::after{background:linear-gradient(to bottom,transparent,var(--surface))!important}.lgn .ob-q{margin-top:0!important}.lg-hero::after{display:none}}
+
+.twave i.p{background:#1CB0F6}
+.twave.playing i{animation-play-state:running}
+.tm1{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.tm1.in{transform:scale(1)}
+.tcmt{opacity:.35;transition:opacity .4s,transform .4s;transform:translateY(6px)}.tcmt.in{opacity:1;transform:none}
+.tplay{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:#1CB0F6;color:#fff;font-weight:800;font-size:.82rem;box-shadow:0 3px 0 #1287C4;z-index:2}
+.tplay:active{transform:translate(-50%,2px);box-shadow:0 1px 0 #1287C4}
 </style>
 </head>
 <body>
@@ -1128,9 +1142,9 @@ function bindOnb(st){
   document.querySelectorAll('.pick').forEach(p=>p.onclick=e=>{const b=e.target.closest('.pk');if(!b)return;SND.pop();vib(8);const k=p.dataset.k;OB[k]=k==='goal'?+b.dataset.v:b.dataset.v;
     p.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x===b));c.disabled=false});
   if(st==='welcome'){[...document.querySelectorAll('.bub')].forEach((b,i)=>setTimeout(()=>{b.classList.add('in');SND.pop()},700+i*450))}
-  if(st==='tour'){const t=$('#tour');const upd=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==OB.slide){OB.slide=i;SND.tap()}document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#tnext').textContent=i<2?'Próximo':'Continuar'};
+  if(st==='tour'){const t=$('#tour');const upd=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==OB.slide){OB.slide=i;SND.tap();if(i===1)playWave()}document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#tnext').textContent=i<2?'Próximo':'Continuar'};
     t.scrollLeft=OB.slide*t.clientWidth;t.onscroll=()=>{clearTimeout(t._t);t._t=setTimeout(upd,60)};
-    $('#tnext').onclick=()=>{if(OB.slide<2){OB.slide++;SND.next();t.scrollTo({left:OB.slide*t.clientWidth,behavior:'smooth'})}else obGo(1)}}
+    $('#tnext').onclick=()=>{if(OB.slide<2){OB.slide++;SND.next();t.scrollTo({left:OB.slide*t.clientWidth,behavior:'smooth'});if(OB.slide===1)setTimeout(playWave,450)}else obGo(1)};$('#tplay').onclick=()=>{SND.tap();playWave()}}
   if(st==='avatar'){const st_=$('#avst');const redraw=()=>{st_.innerHTML=avSVG(OB.av);st_.classList.remove('bump');void st_.offsetWidth;st_.classList.add('bump')};
     $('#avwho').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;const first=!OB.av.who;OB.av.who=w;if(first)OB.av.hair=avDefault(w).hair;
       SND.pop();vib(8);$('#avwho').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));c.disabled=false;c.textContent='Continuar';redraw();$('#avopts').innerHTML=avOpts()};
@@ -1152,7 +1166,14 @@ function bindOnb(st){
   if(c&&!c.onclick)c.onclick=()=>obGo(1)}
 function tourMap(){const pins=[[12,40,'New York'],[30,22,'London'],[48,40,'Dublin'],[68,20,'Toronto'],[88,36,'Sydney'],[74,62,'Boston'],[50,74,'Nashville'],[24,66,'Los Angeles']];const cols=['#FF6B4A','#1CB0F6','#9B6BFF','#FF9F1C','#FF4B8B','#3D7BFF','#E040C8','#14B5C8'];
   return `<svg viewBox="0 2 100 80" class="tmap"><path class="tpath" d="M12 40C20 28 24 22 30 22S42 42 48 40 62 18 68 20 84 26 88 36 82 60 74 62 58 76 50 74 30 72 24 66" fill="none" stroke="currentColor" stroke-width="1.2"/>${pins.map(([x,y,n],i)=>`<g transform="translate(${x} ${y})"><g class="tp" style="--d:${.15+i*.14}s"><path d="M0 0c-4.2-5.2-6.4-8-6.4-11.2a6.4 6.4 0 0112.8 0c0 3.2-2.2 6-6.4 11.2z" fill="${cols[i]}" stroke="#fff" stroke-width="1.2"/><circle cy="-11.2" r="2.4" fill="#fff"/><text y="6.8" text-anchor="middle" font-size="4.6" font-weight="800" fill="currentColor" style="font-family:Nunito,sans-serif">${n}</text></g></g>`).join('')}</svg>`}
-function tourWave(){const b=Array.from({length:34},(_,i)=>.25+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*.75);return `<div class="twave">${b.map((v,i)=>`<i style="height:${v*100}%;--d:${i*.02}s" class="${i<20?'p':''}"></i>`).join('')}<span class="tm1" style="left:28%">1</span><span class="tm1" style="left:64%">2</span></div><div class="tcmt"><b>0:04</b> Ótimo! Só cuidado com o som do “th”.</div>`}
+function tourWave(){const b=Array.from({length:34},(_,i)=>.25+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*.75);return `<div class="twave" id="twave">${b.map((v,i)=>`<i style="height:${v*100}%;--d:${i*.02}s"></i>`).join('')}<span class="tm1" style="left:28%">1</span><span class="tm1" style="left:64%">2</span></div><button class="tplay" id="tplay" aria-label="Ouvir">${ic('vol',20,2.2)} Ouvir exemplo</button><div class="tcmt"><b>0:04</b> Ótimo! Só cuidado com o som do “th”.</div>`}
+/* toca a frase e preenche a onda; marcações aparecem com som */
+let _twT=[];function playWave(){const w=$('#twave');if(!w)return;_twT.forEach(clearTimeout);_twT=[];const bars=[...w.querySelectorAll('i')],mk=[...w.querySelectorAll('.tm1')];
+  bars.forEach(b=>b.classList.remove('p'));mk.forEach(m=>m.classList.remove('in'));w.classList.add('playing');document.querySelector('.tcmt')?.classList.remove('in');
+  speak("I think that's a great idea. Thank you!");const dur=2600;
+  bars.forEach((b,i)=>_twT.push(setTimeout(()=>b.classList.add('p'),i/bars.length*dur)));
+  mk.forEach((m,i)=>_twT.push(setTimeout(()=>{m.classList.add('in');SND.pop()},[.28,.64][i]*dur+120)));
+  _twT.push(setTimeout(()=>{w.classList.remove('playing');document.querySelector('.tcmt')?.classList.add('in');SND.ok()},dur+300))}
 function tourWallet(){const a={...avDefault('nb'),hair:'h_curly',shirt:'s_twin',head:'a_cap'};return `<div class="tavw"><div class="tav">${avSVG(a)}</div>${['a_cap','a_sun','s_hoodie'].map((id,i)=>`<span class="tit t${i}">${avSVG(avWith({...avDefault('nb'),bg:'b_sky'},id),{cls:'avsvg'})}<b>${money(item(id).cost)}</b></span>`).join('')}</div>`}
 function confetti(){const c=document.createElement('div');c.className='confetti';for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(['#D9534F','#7CC4EC','#F2B42C','#FF9F1C','#2C7DB0']);e.style.animationDuration=(1.5+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),3800)}
 
