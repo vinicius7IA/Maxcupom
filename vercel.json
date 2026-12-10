@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/teste", "destination": "/teste/", "permanent": false },
+    { "source": "/app", "destination": "/teste/", "permanent": false },
+    { "source": "/app/", "destination": "/teste/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/teste/(.*)\\.webp", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
+    { "source": "/teste/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
