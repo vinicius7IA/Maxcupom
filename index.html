@@ -509,6 +509,17 @@ body.lock .mbar{transform:translateY(160%)!important}
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w,img.lz,.sheet a.l{opacity:1!important;transform:none!important;filter:none!important}}
+/* celular: nada flutuando ao rolar, animações leves */
+@media(max-width:760px){
+  .chip{animation:none!important}
+  .f-main,.f-small{translate:none!important}
+  .hero .wrap>div{opacity:1!important;filter:none!important}
+  .rv{filter:none!important;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{transform:none}
+  img.lz{filter:none;transform:none;opacity:0;transition:opacity .6s ease}
+  img.lz.ok{opacity:1}
+  .wa::before{animation:none}
+}
 </style>
 </head>
 <body>
@@ -852,7 +863,6 @@ document.querySelectorAll('.wa-link').forEach(a=>{
 // sem zoom: bloqueia pinça e toque duplo (iOS ignora user-scalable=no)
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<300&&!e.target.closest('a,button,summary'))e.preventDefault();lastTap=n},{passive:false});
 
 // header com sombra ao rolar
 const hdr = document.getElementById('hdr');
@@ -926,7 +936,7 @@ const onScroll=()=>{ticking=false;
   const y=scrollY, h=heroEl.offsetHeight;
   hdr.classList.toggle('scrolled',y>10);
   mbar.classList.toggle('show',y>h*.6 && innerHeight+y<document.body.scrollHeight-260);
-  if(reduce||y>h)return;
+  if(reduce||mobile.matches||y>h)return;
   const p=y/h;
   fMain.style.translate='0 '+(y*-.06)+'px';
   fSmall.style.translate='0 '+(y*.1)+'px';
