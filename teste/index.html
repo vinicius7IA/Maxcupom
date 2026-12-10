@@ -646,6 +646,7 @@ body.dark .card{border-color:var(--line)}
 .exb small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;margin-top:2px}
 .exb>b,.exb>small{flex:1}
 .exb{flex-wrap:wrap}.exb b{flex:1 1 calc(100% - 60px)}.exb small{flex-basis:100%;padding-left:56px;margin-top:-6px}
+.exav img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 4px 0 var(--line);animation:exbob 3s ease-in-out infinite;display:block}
 </style>
 </head>
 <body>
@@ -1333,7 +1334,7 @@ const EXLINE={choice:['Qual você acha?','Vai na intuição!','Essa é tranquila
   speak:['Agora é sua vez de falar!','Fale sem medo!'],trans:['Escreva em inglês!','Você consegue!'],write:['Capricha no texto!','A gente corrige depois.'],clip:['Ouça o trecho!']};
 function exArt(st){const n=P.pos%2?'Cristian':'Alex';const u=P.l.unit||skills().find(s=>s.lessons.includes(P.l))||{color:'#1CB0F6',icon:'book'};const icn=ICONS[P.l.icon]?P.l.icon:u.icon;
   const lines=EXLINE[st.t]||['Vamos lá!'];const line=lines[(P.pos+P.total)%lines.length];
-  return `<div class="exart" style="--uc:${u.color}"><div class="exav">${avSVG(TEACH[n])}<span>${n}</span></div><div class="exb"><span class="exi">${ic(icn,26,2)}</span><b>${line}</b><small>${esc(P.l.title)}</small></div></div>`}
+  return `<div class="exart" style="--uc:${u.color}"><div class="exav"><img src="gemeos-rosto.webp" alt="Alex e Cristian"><span>Alex e Cristian</span></div><div class="exb"><span class="exi">${ic(icn,26,2)}</span><b>${line}</b><small>${esc(P.l.title)}</small></div></div>`}
 /* ============ aulas: marcar, remarcar, cancelar ============ */
 const TOPICS=['Conversação','Gramática','Viagem','Trabalho','Prova / certificado','Outro'];
 const PROFS=['Alex','Cristian','Qualquer um'];
