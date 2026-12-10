@@ -647,6 +647,19 @@ body.dark .card{border-color:var(--line)}
 .exb>b,.exb>small{flex:1}
 .exb{flex-wrap:wrap}.exb b{flex:1 1 calc(100% - 60px)}.exb small{flex-basis:100%;padding-left:56px;margin-top:-6px}
 .exav img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:0 4px 0 var(--line);animation:exbob 3s ease-in-out infinite;display:block}
+
+/* boas-vindas com a foto dos professores */
+.ob-welcome{padding-top:0!important;overflow:hidden}
+.ob-welcome .ob-thm{position:absolute;top:calc(var(--st) + 10px);right:14px;z-index:3}
+.wl-photo{max-width:none;margin:0 -22px;width:auto;height:min(46vh,430px);overflow:hidden;border-radius:0 0 32px 32px;box-shadow:0 10px 30px -16px rgba(0,0,0,.4)}
+.wl-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;animation:lgz 1.2s var(--ease) both}
+.wl-photo .bub{z-index:2}
+.wl-photo .bub.b1{left:16px;top:calc(var(--st) + 60px)}
+.wl-photo .bub.b2{right:16px;top:auto;bottom:70px;left:auto}
+.wl-photo .bub.b3{left:18px;top:auto;bottom:26px}
+.ob-welcome .wl-copy{margin-top:18px}
+.ob-welcome .ob-actions{padding-bottom:calc(64px + var(--sb))}
+@media(min-width:960px){.wl-photo{margin:0 -34px;height:380px;border-radius:0 0 28px 28px}.ob-welcome .ob-actions{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -1056,7 +1069,7 @@ function obGo(d){const n=OB.i+d;if(n<0)return;OB.i=n;d>0?SND.next():SND.back();r
 function obTop(){const p=OB.i-1,t=OB_STEPS.length-2;return `<div class="ob-top"><button class="ib" data-ob="-1" aria-label="Voltar">${ic('left',22)}</button><div class="ob-bar"><i style="width:${Math.max(4,p/t*100)}%"></i></div><span class="ob-n">${p}/${t}</span></div>`}
 function renderOnb(dir=1){applyTheme();const st=OB_STEPS[OB.i];const anim=dir>0?'ob-fw':'ob-bk';let h='';
   if(st==='welcome'){h=`<div class="ob ob-welcome"><div class="ob-thm">${themeBtn()}</div>
-    <div class="wl-art">${skyline({city:'twin',color:'#2C7DB0'},.6)}<span class="bub b1">Hello!</span><span class="bub b2">Nice to meet you</span><span class="bub b3">Let’s go!</span></div>
+    <div class="wl-art wl-photo"><img src="gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="bub b1">Hello!</span><span class="bub b2">Nice to meet you</span><span class="bub b3">Let’s go!</span></div>
     <div class="wl-copy">${LOGO(34)}<h1>Seu inglês, <span class="serif">todo dia.</span></h1><p>Lições curtas, aulas ao vivo e correção de verdade com o Alex e o Cristian.</p></div>
     <div class="ob-actions"><button class="b b-red" data-ob="1">Começar agora</button><button class="b b-ghost" data-login>Já tenho conta</button><button class="link" data-profin>Sou professor</button></div></div>`}
   else if(st==='tour'){const sl=[['map','Viaje por 8 cidades','Cada cidade treina uma habilidade: fala, escuta, leitura, escrita, vocabulário, gramática, música e filmes.',tourMap()],
