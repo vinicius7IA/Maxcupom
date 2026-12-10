@@ -3,258 +3,664 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>twinEnglish | Gêmeos professores de inglês</title>
-<meta name="description" content="Aprenda inglês com os gêmeos professores da twinEnglish. Licenciados pela UFBA, +7 anos de experiência. Aulas com foco em entender e falar de verdade.">
+<title>twinEnglish | Entenda inglês sem depender da tradução</title>
+<meta name="description" content="twinEnglish: gêmeos professores de inglês, licenciados pela UFBA, com mais de 7 anos ensinando. Aprenda o inglês que você realmente vai usar.">
+<meta property="og:title" content="twinEnglish | Gêmeos professores de inglês">
+<meta property="og:description" content="Entenda inglês sem depender da tradução. Licenciados UFBA, +7 anos ensinando.">
+<meta property="og:image" content="assets/alex-zurique.jpg">
+<meta name="theme-color" content="#0A0F1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0A0F1C;
-    --bg2:#101830;
-    --card:#141D36;
-    --blue:#7CC4EC;
-    --red:#D9534F;
-    --text:#F2F5FA;
-    --muted:#9AA6BF;
-    --radius:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{line-height:1.15}
-  .serif{font-family:Georgia,"Times New Roman",serif}
-  .blue{color:var(--blue)} .red{color:var(--red)}
+:root{
+  --ink:#0A0F1C;      /* azul-marinho do perfil */
+  --black:#131313;
+  --red:#D9534F;      /* vermelho do anel */
+  --red-dk:#B9403C;
+  --blue:#7CC4EC;     /* azul do anel */
+  --blue-dk:#2C7DB0;  /* azul para texto em fundo claro */
+  --paper:#F3F5F8;
+  --line:#E3E7ED;
+  --muted:#5B6576;
+  --muted-dk:#A3ADBF;
+  --r:18px;
+  --shadow:0 24px 60px -24px rgba(10,15,28,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.narrow{max-width:860px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.t-blue{color:var(--blue-dk)} .t-red{color:var(--red)}
+.dark .t-blue{color:var(--blue)}
 
-  /* header */
-  header{position:sticky;top:0;z-index:20;background:rgba(10,15,28,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-weight:700;font-size:1.4rem}
-  .logo-ring{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--blue) 0 50%,var(--red) 50% 100%);display:grid;place-items:center}
-  .logo-ring::after{content:"";width:24px;height:24px;border-radius:50%;background:var(--bg)}
-  .logo span.t{color:var(--blue)} .logo span.e{color:var(--red)}
-  nav ul{display:flex;gap:26px;list-style:none;font-size:.95rem;color:var(--muted)}
-  nav ul a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;border:0;cursor:pointer;transition:.2s;font-size:1rem}
-  .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px var(--red)}
-  .btn-red:hover{transform:translateY(-2px);filter:brightness(1.08)}
-  .btn-ghost{border:2px solid var(--blue);color:var(--blue);background:transparent}
-  .btn-ghost:hover{background:var(--blue);color:var(--bg)}
-  .btn-sm{padding:10px 20px;font-size:.9rem}
-  @media(max-width:760px){nav ul{display:none}}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:1rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px -12px rgba(217,83,79,.8)}
+.btn-red:hover{background:var(--red-dk);transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(217,83,79,.9)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:11px 22px;font-size:.9rem}
+.btn svg{width:18px;height:18px}
 
-  /* hero */
-  .hero{padding:90px 0 70px;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--blue);opacity:.12;filter:blur(90px);top:-120px;left:-120px}
-  .hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--red);opacity:.14;filter:blur(90px);bottom:-160px;right:-100px}
-  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
-  .tag{display:inline-block;padding:7px 16px;border-radius:999px;background:rgba(124,196,236,.12);color:var(--blue);font-size:.85rem;font-weight:600;margin-bottom:22px;border:1px solid rgba(124,196,236,.3)}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.7rem);margin-bottom:22px}
-  .hero p.lead{color:var(--muted);font-size:1.15rem;max-width:540px;margin-bottom:34px}
-  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:34px;text-align:center}
-  .big-ring{width:170px;height:170px;margin:0 auto 20px;border-radius:50%;background:conic-gradient(var(--blue) 0 50%,var(--red) 50% 100%);display:grid;place-items:center}
-  .big-ring div{width:150px;height:150px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:Georgia,serif;font-size:2.6rem;font-weight:700}
-  .hero-card h3{font-family:Georgia,serif;font-size:1.5rem}
-  .hero-card p{color:var(--muted);font-size:.95rem;margin-top:6px}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.center{text-align:center}
+.center .eyebrow::after{content:"";width:26px;height:2px;background:currentColor}
+.h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:18px}
+.lead{color:var(--muted);font-size:1.08rem}
+.dark .lead{color:var(--muted-dk)}
+section{position:relative}
+.pad{padding:110px 0}
 
-  /* sections */
-  section{padding:80px 0}
-  .alt{background:var(--bg2)}
-  .eyebrow{color:var(--red);font-weight:700;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;margin-bottom:12px}
-  .title{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:16px}
-  .sub{color:var(--muted);max-width:620px;margin-bottom:46px}
+/* faixa topo */
+.topbar{background:var(--ink);color:#fff;font-size:.82rem;overflow:hidden;white-space:nowrap}
+.marquee{display:inline-flex;gap:48px;padding:10px 0;animation:mq 38s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:48px;opacity:.9}
+.marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.marquee span:nth-child(even)::after{background:var(--blue)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  /* prova */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px}
-  .stat{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:28px 18px;text-align:center}
-  .stat b{display:block;font-size:2.3rem;font-family:Georgia,serif}
-  .stat:nth-child(odd) b{color:var(--blue)} .stat:nth-child(even) b{color:var(--red)}
-  .stat span{color:var(--muted);font-size:.9rem}
-  .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .proof{background:var(--card);border-radius:var(--radius);padding:28px;border-top:4px solid var(--blue)}
-  .proof:nth-child(2){border-color:var(--red)}
-  .proof h3{margin-bottom:8px;font-size:1.15rem}
-  .proof p{color:var(--muted);font-size:.95rem}
-  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.proofs{grid-template-columns:1fr}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,28,.3)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.ring{width:36px;height:36px;border-radius:50%;background:conic-gradient(from 180deg,var(--blue) 0 50%,var(--red) 50% 100%);display:grid;place-items:center;flex:none}
+.ring::after{content:"";width:26px;height:26px;border-radius:50%;background:#fff}
+.logo b{color:var(--red);font-weight:800}
+.logo i{font-style:normal;color:var(--blue-dk)}
+.menu{display:flex;gap:34px;list-style:none;font-size:.94rem;font-weight:500;color:var(--muted)}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--red);transition:width .25s}
+.menu a:hover{color:var(--ink)} .menu a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:6px auto;transition:.3s}
+@media(max-width:900px){
+  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:#fff;padding:10px 24px 24px;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;z-index:-1;top:var(--hb,76px)}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 
-  /* sobre */
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-  .twins{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .twin{background:var(--card);border-radius:var(--radius);padding:28px 18px;text-align:center;border:2px solid var(--blue)}
-  .twin:last-child{border-color:var(--red)}
-  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:2.4rem;font-weight:700;font-family:Georgia,serif;background:var(--bg)}
-  .twin:first-child .avatar{color:var(--blue);box-shadow:0 0 0 3px var(--blue)}
-  .twin:last-child .avatar{color:var(--red);box-shadow:0 0 0 3px var(--red)}
-  .twin small{color:var(--muted);display:block}
-  .about ul{list-style:none;margin-top:20px}
-  .about li{padding:8px 0 8px 34px;position:relative}
-  .about li::before{content:"✓";position:absolute;left:0;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:.8rem;top:10px}
-  .about p{color:var(--muted)}
-  @media(max-width:860px){.about{grid-template-columns:1fr}}
+/* rasgo de papel */
+.tear{position:absolute;left:0;width:100%;height:42px;pointer-events:none;z-index:2}
+.tear.bottom{bottom:-1px}
+.tear.top{top:-1px;transform:scaleY(-1)}
+.tear .tb{fill:var(--tb,#D8DDE4)} .tear .tf{fill:var(--tf,#fff)}
 
-  /* método */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .step{background:var(--card);border-radius:var(--radius);padding:30px;position:relative}
-  .step .n{font-family:Georgia,serif;font-size:3rem;font-weight:700;line-height:1;margin-bottom:10px;color:var(--blue)}
-  .step:nth-child(2) .n{color:var(--red)}
-  .step p{color:var(--muted);font-size:.95rem;margin-top:6px}
-  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 78% 30%,#fff 0,transparent 60%),linear-gradient(180deg,#F7F8FA,#E9ECF1);padding:70px 0 130px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(10,15,28,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(10,15,28,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 8px;font-size:.85rem;font-weight:600;box-shadow:0 6px 20px -12px rgba(10,15,28,.3);margin-bottom:26px}
+.pill em{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-size:.75rem}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin-bottom:24px}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:0;bottom:-10px;width:100%;height:16px}
+.hero p.lead{max-width:520px;margin-bottom:36px;font-size:1.12rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.trust{display:flex;align-items:center;gap:16px;margin-top:40px;font-size:.9rem;color:var(--muted)}
+.faces{display:flex}
+.faces img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid #F1F3F6;margin-left:-12px}
+.faces img:first-child{margin-left:0}
+.trust b{color:var(--ink)}
+.stars{color:#F2A93B;letter-spacing:2px;font-size:.85rem}
 
-  /* planos */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .plan{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:34px 28px;display:flex;flex-direction:column}
-  .plan.hot{border:2px solid var(--red);transform:translateY(-8px);position:relative}
-  .plan.hot::before{content:"Mais procurado";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--red);padding:4px 16px;border-radius:999px;font-size:.78rem;font-weight:700}
-  .plan h3{font-size:1.3rem;margin-bottom:6px}
-  .plan .for{color:var(--blue);font-size:.9rem;margin-bottom:18px}
-  .plan ul{list-style:none;flex:1;margin-bottom:24px}
-  .plan li{padding:6px 0;color:var(--muted);font-size:.95rem}
-  .plan li::before{content:"• ";color:var(--red);font-weight:800}
-  .plan .btn{justify-content:center}
-  @media(max-width:860px){.plans{grid-template-columns:1fr}.plan.hot{transform:none}}
+.hero-art{position:relative;height:600px}
+.frame{position:absolute;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:#ddd}
+.frame img{width:100%;height:100%;object-fit:cover}
+.f-main{right:20px;top:0;width:78%;height:560px;transform:rotate(1.5deg)}
+.f-main img{object-position:50% 65%}
+.f-small{left:0;bottom:10px;width:44%;height:250px;transform:rotate(-4deg);border:6px solid #fff}
+.f-small img{object-position:50% 70%}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -18px rgba(10,15,28,.45);display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:600;z-index:3}
+.chip small{display:block;color:var(--muted);font-weight:500;font-size:.76rem}
+.chip .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chip .ic svg{width:20px;height:20px}
+.c1{top:46px;left:6%;animation:float 6s ease-in-out infinite}
+.c2{top:300px;right:-6px;animation:float 7s ease-in-out infinite .8s}
+.c3{bottom:40px;right:40px;background:var(--ink);color:#fff;animation:float 6.5s ease-in-out infinite .4s}
+.c3 small{color:var(--muted-dk)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.loc{position:absolute;left:16px;bottom:16px;background:rgba(10,15,28,.7);backdrop-filter:blur(6px);color:#fff;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{height:520px;max-width:520px;width:100%;margin:0 auto}
+  .f-main{height:480px}
+}
+@media(max-width:520px){
+  .hero-art{height:430px}.f-main{height:400px;width:86%;right:0}.f-small{height:180px}
+  .c2{display:none}
+}
 
-  /* cta */
-  .final{text-align:center;background:linear-gradient(135deg,rgba(124,196,236,.16),rgba(217,83,79,.18));border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:64px 28px}
-  .final p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+/* para quem */
+.who{margin-top:-60px;z-index:5;padding-bottom:20px}
+.who-box{background:var(--black);color:#fff;border-radius:24px;padding:46px 40px 40px;box-shadow:var(--shadow)}
+.who-box h2{text-align:center;font-size:1.7rem;margin-bottom:32px}
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.who-card{background:#1C1C1F;border:1px solid #2A2A2F;border-radius:16px;padding:26px 20px;text-align:center;font-size:.95rem;color:#D7DBE3;transition:transform .25s,border-color .25s}
+.who-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.check{width:40px;height:40px;border-radius:50%;margin:0 auto 14px;border:1.5px solid var(--blue);display:grid;place-items:center;color:var(--blue)}
+.check svg{width:18px;height:18px}
+@media(max-width:900px){.who-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.who-grid{grid-template-columns:1fr}.who-box{padding:34px 20px}}
 
-  footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.9rem}
-  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-  .foot a:hover{color:var(--blue)}
-  .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;background:var(--red);color:#fff;border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+/* culpa */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.stack{position:relative;height:500px}
+.stack .card{position:absolute;width:56%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff}
+.stack .card img{width:100%;height:100%;object-fit:cover}
+.stack .s1{left:0;top:40px;transform:rotate(-7deg)}
+.stack .s2{left:22%;top:0;z-index:2;transform:rotate(2deg)}
+.stack .s3{right:0;top:70px;transform:rotate(9deg)}
+.stack .bg{position:absolute;inset:60px 30px 0 30px;background:var(--black);border-radius:28px}
+.big-x{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;font-size:.92rem;box-shadow:0 14px 30px -10px rgba(217,83,79,.8);white-space:nowrap}
+.prose p{color:var(--muted);margin-bottom:16px}
+.prose p strong{color:var(--ink)}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:50px}.stack{height:420px;max-width:460px;width:100%;margin:0 auto}}
+
+/* foco / donut */
+.focus{background:var(--paper)}
+.donut-wrap{position:relative;max-width:460px;margin:0 auto}
+.donut-wrap svg{width:100%;height:auto;transform:rotate(-90deg)}
+.donut-wrap circle{fill:none;stroke-width:46}
+.donut-wrap .arc{stroke-dasharray:0 691;transition:stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.in .arc{stroke-dasharray:var(--d) 691}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut-center b{display:block;font-size:2.6rem;line-height:1}
+.donut-center span{font-size:.85rem;color:var(--muted)}
+.legend{display:grid;gap:10px;margin-top:26px}
+.legend div{display:flex;align-items:center;gap:12px;background:var(--black);color:#fff;border-radius:12px;padding:11px 16px;font-size:.9rem}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+
+/* aprender */
+.learn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:50px 0 46px}
+.learn{background:var(--black);color:#fff;border-radius:18px;padding:32px 24px;transition:transform .25s}
+.learn:hover{transform:translateY(-6px)}
+.learn .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;background:rgba(124,196,236,.12);color:var(--blue)}
+.learn:nth-child(even) .ico{background:rgba(217,83,79,.14);color:#F07A76}
+.learn .ico svg{width:26px;height:26px}
+.learn h3{font-size:1.1rem;margin-bottom:8px}
+.learn p{color:var(--muted-dk);font-size:.92rem}
+@media(max-width:900px){.learn-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.learn-grid{grid-template-columns:1fr}}
+
+/* módulos */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.mod{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--black);color:#fff}
+.mod img{width:100%;height:100%;object-fit:cover;transition:transform .6s;opacity:.85}
+.mod:hover img{transform:scale(1.06)}
+.mod .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,10,12,.96) 88%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;text-align:center}
+.mod h3{font-size:1.25rem;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.25)}
+.mod small{letter-spacing:.32em;font-size:.72rem;color:var(--muted-dk);font-weight:600}
+.mod .lv{z-index:2;position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px}
+@media(max-width:900px){.mods{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mods{grid-template-columns:1fr}.mod{aspect-ratio:1/1}}
+
+/* fluente */
+.feat{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:56px}
+.feat .col{display:grid;gap:18px}
+.fbox{border:1.5px solid var(--ink);border-radius:16px;padding:28px 28px;background:#fff;transition:box-shadow .25s,transform .25s}
+.fbox:hover{box-shadow:8px 8px 0 var(--ink);transform:translate(-3px,-3px)}
+.fbox h3{font-size:1.2rem;margin-bottom:8px}
+.fbox p{color:var(--muted);font-size:.95rem}
+.fbox.tall{display:flex;flex-direction:column}
+.fbox.tall .pic{margin-top:auto;border-radius:12px;overflow:hidden;height:220px;margin-top:20px}
+.fbox.tall .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+
+/* oferta */
+.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.devices{position:relative;height:440px}
+.laptop{position:absolute;left:0;top:20px;width:82%}
+.laptop .scr{background:#111;border-radius:14px 14px 0 0;padding:10px;box-shadow:var(--shadow)}
+.laptop .scr .in{border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#fff;position:relative}
+.laptop .base{height:14px;background:linear-gradient(#d7dbe1,#b7bcc4);border-radius:0 0 14px 14px;margin:0 -5%;}
+.mini{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(180deg,#F7F8FA,#E9ECF1)}
+.mini .t{padding:9% 0 0 10%;display:flex;flex-direction:column;gap:6px}
+.mini .t i{display:block;height:9px;border-radius:4px;background:var(--ink)}
+.mini .t i.s{height:5px;background:#B9C0CC}
+.mini .t u{display:block;width:44%;height:12px;border-radius:9px;background:var(--red);margin-top:8px}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.phone{position:absolute;right:4%;bottom:0;width:30%;aspect-ratio:9/19;background:#111;border-radius:30px;padding:8px;box-shadow:var(--shadow)}
+.phone .in{width:100%;height:100%;border-radius:23px;overflow:hidden;background:#000}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.price{background:var(--black);color:#fff;border-radius:24px;padding:46px 40px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--red);filter:blur(100px);opacity:.35;top:-120px;right:-100px}
+.price::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--blue);filter:blur(100px);opacity:.22;bottom:-130px;left:-100px}
+.price>*{position:relative;z-index:1}
+.price h2{font-size:1.9rem;margin-bottom:10px}
+.price p{color:var(--muted-dk)}
+.plans{display:grid;gap:10px;margin:26px 0 28px;text-align:left}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #2C2C31;border-radius:12px;padding:14px 16px;font-size:.93rem;transition:border-color .2s,background .2s}
+.plan:hover{border-color:var(--blue);background:#1A1A1E}
+.plan span{color:var(--muted-dk);font-size:.8rem}
+.plan b{font-weight:700}
+.plan.hot{border-color:var(--red)}
+.plan .tag{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.price .btn{width:100%}
+.price .note{font-size:.8rem;margin-top:14px}
+@media(max-width:900px){.offer{grid-template-columns:1fr}.devices{height:340px;max-width:520px;width:100%;margin:0 auto}}
+
+/* dark / sobre */
+.dark{background:var(--black);color:#fff;padding:150px 0 150px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-pics .p{border-radius:20px;overflow:hidden;position:relative}
+.about-pics .p img{width:100%;height:100%;object-fit:cover}
+.about-pics .p1{grid-row:span 2;height:540px}
+.about-pics .p2,.about-pics .p3{height:262px}
+.about-pics .loc{left:12px;bottom:12px}
+.sub-t{font-size:1.15rem;font-weight:300;color:var(--muted-dk)}
+.about h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:22px}
+.about p{color:var(--muted-dk);margin-bottom:16px}
+.twins-row{display:flex;gap:14px;margin:28px 0 32px;flex-wrap:wrap}
+.tw{display:flex;align-items:center;gap:12px;background:#1C1C1F;border:1px solid #2A2A2F;border-radius:999px;padding:6px 18px 6px 6px;font-size:.9rem;font-weight:600}
+.tw .av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-weight:800}
+.tw:first-child .av{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.tw:last-child .av{color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.tw small{display:block;color:var(--muted-dk);font-weight:500;font-size:.76rem}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid #2A2A2F;padding-top:28px}
+.nums b{display:block;font-size:2.2rem;font-weight:800;line-height:1.1}
+.nums div:nth-child(1) b{color:var(--blue)} .nums div:nth-child(2) b{color:var(--red)}
+.nums span{font-size:.85rem;color:var(--muted-dk)}
+@media(max-width:900px){.about{grid-template-columns:1fr}.about-pics .p1{height:420px}.about-pics .p2,.about-pics .p3{height:202px}}
+
+/* redes */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:46px}
+.gal a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;display:block}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal a::after{content:"";position:absolute;inset:0;background:rgba(10,15,28,0);transition:.3s}
+.gal a:hover img{transform:scale(1.07)} .gal a:hover::after{background:rgba(10,15,28,.25)}
+@media(max-width:900px){.gal{grid-template-columns:repeat(3,1fr)}}
+
+/* faq */
+.faq{max-width:760px;margin:46px auto 0;display:grid;gap:12px}
+.faq details{background:var(--black);color:#fff;border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 24px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:300;color:var(--blue);transition:transform .3s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--red)}
+.faq details p{padding:0 24px 22px;color:var(--muted-dk);font-size:.95rem}
+
+/* cta final */
+.final{background:var(--ink);color:#fff;border-radius:30px;padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.final::before,.final::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px)}
+.final::before{background:var(--blue);opacity:.25;top:-200px;left:-120px}
+.final::after{background:var(--red);opacity:.3;bottom:-220px;right:-120px}
+.final>*{position:relative;z-index:1}
+.final h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:16px}
+.final p{color:var(--muted-dk);max-width:520px;margin:0 auto 34px}
+.final .t-blue{color:var(--blue)}
+
+footer{background:var(--black);color:var(--muted-dk);padding:60px 0 30px;margin-top:110px;font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #2A2A2F}
+footer .logo{color:#fff}
+footer .ring::after{background:var(--black)}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.copy{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:ping 2.4s infinite;z-index:-1}
+@keyframes ping{70%,100%{transform:scale(1.6);opacity:0}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tear" viewBox="0 0 1440 40" preserveAspectRatio="none">
+    <path style="fill:var(--tb,#D8DDE4)" d="M0,40 L0,23.0 L12,32.5 L23,24.2 L36,17.7 L48,26.6 L63,15.9 L72,15.8 L87,27.9 L93,33.6 L110,27.1 L123,17.1 L129,24.6 L134,17.8 L143,14.6 L154,22.8 L170,24.4 L183,24.0 L197,23.1 L205,34.0 L223,30.8 L237,20.3 L245,19.8 L251,29.3 L261,30.9 L271,33.2 L287,14.0 L295,32.2 L306,33.6 L316,15.5 L330,29.6 L338,15.7 L347,33.3 L362,16.4 L370,16.0 L376,29.9 L384,25.2 L394,17.8 L409,16.6 L422,16.3 L433,18.3 L441,33.4 L457,20.1 L473,18.2 L483,31.1 L497,16.0 L515,18.3 L523,29.5 L532,19.9 L538,15.8 L551,18.9 L564,21.4 L574,33.2 L586,25.5 L602,17.7 L609,32.2 L625,19.0 L632,28.8 L649,17.9 L667,31.6 L679,22.4 L686,14.8 L703,18.8 L718,19.1 L733,25.9 L742,17.5 L756,15.4 L764,25.2 L780,26.3 L789,32.3 L797,14.3 L805,22.9 L811,17.5 L821,25.4 L828,21.2 L844,33.6 L858,27.8 L870,16.8 L876,14.4 L893,28.0 L910,14.4 L923,23.6 L938,20.4 L956,15.5 L968,28.7 L985,28.7 L999,29.9 L1016,21.0 L1030,32.0 L1046,22.3 L1061,31.3 L1074,26.5 L1084,25.7 L1097,15.6 L1110,33.9 L1126,28.6 L1136,28.7 L1149,22.8 L1165,15.7 L1180,14.6 L1192,23.6 L1200,28.0 L1212,26.3 L1229,19.1 L1234,20.0 L1248,18.1 L1255,32.1 L1268,22.8 L1285,20.5 L1299,18.0 L1309,30.1 L1326,31.6 L1336,25.7 L1345,16.7 L1357,30.7 L1373,28.2 L1390,19.5 L1397,23.0 L1406,18.3 L1416,26.5 L1428,20.3 L1440,24.0 L1440,40 Z"/>
+    <path style="fill:var(--tf,#fff)" d="M0,40 L0,15.1 L8,22.3 L16,19.8 L27,9.3 L42,8.8 L54,9.5 L62,17.3 L81,10.7 L91,21.8 L112,20.7 L124,29.5 L131,26.9 L142,11.2 L150,14.8 L169,12.0 L184,22.1 L196,20.1 L203,9.3 L212,23.0 L225,14.9 L240,18.0 L251,25.5 L268,13.4 L284,19.6 L304,24.0 L314,29.6 L322,17.2 L340,11.3 L354,8.9 L371,24.8 L386,27.3 L397,23.3 L412,20.8 L426,26.5 L447,18.4 L463,9.3 L481,22.2 L502,26.1 L513,16.5 L530,8.5 L543,11.7 L551,9.3 L569,10.8 L579,16.6 L599,9.8 L612,20.1 L633,26.0 L652,14.1 L665,15.9 L685,29.1 L694,11.9 L703,13.1 L717,21.0 L727,8.1 L740,16.1 L755,29.0 L772,19.3 L788,22.9 L795,27.8 L813,27.2 L832,16.6 L844,10.3 L861,9.4 L868,12.6 L876,15.5 L883,8.0 L891,10.2 L903,8.6 L923,21.5 L932,13.5 L943,16.0 L951,26.7 L973,18.3 L987,9.9 L994,15.5 L1005,26.2 L1013,8.5 L1035,19.6 L1043,19.9 L1049,19.6 L1071,27.0 L1088,13.7 L1100,11.7 L1118,19.7 L1137,15.3 L1146,25.9 L1168,26.8 L1187,26.0 L1205,13.0 L1219,15.8 L1226,8.6 L1236,13.7 L1253,29.0 L1266,28.6 L1288,29.0 L1300,12.9 L1310,12.3 L1319,21.7 L1339,26.5 L1353,22.4 L1372,9.9 L1388,28.0 L1407,24.5 L1420,11.9 L1439,15.3 L1440,18.0 L1440,40 Z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.2.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1-1.6-1.6-3.5-1.6-5.5C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
+</svg>
+
+<div class="topbar" aria-hidden="true">
+  <div class="marquee">
+    <span>Gêmeos professores de inglês</span><span>Licenciados pela UFBA</span><span>+7 anos ensinando</span><span>Do básico ao avançado</span><span>Tradução e pronúncia em tudo</span><span>Inglês do mundo real</span>
+    <span>Gêmeos professores de inglês</span><span>Licenciados pela UFBA</span><span>+7 anos ensinando</span><span>Do básico ao avançado</span><span>Tradução e pronúncia em tudo</span><span>Inglês do mundo real</span>
+  </div>
+</div>
+
+<header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="logo"><div class="logo-ring"></div><div><span class="t">twin</span><span class="e">English</span></div></a>
-    <nav><ul>
-      <li><a href="#prova">Resultados</a></li>
-      <li><a href="#sobre">Sobre</a></li>
+    <a href="#top" class="logo" aria-label="twinEnglish, início"><span class="ring"></span><span><i>twin</i><b>English</b></span></a>
+    <ul class="menu" id="menu">
       <li><a href="#metodo">Método</a></li>
-      <li><a href="#planos">Aulas</a></li>
-    </ul></nav>
-    <a class="btn btn-red btn-sm" href="https://wa.me/5571999293789?text=Hello%21%20Quero%20saber%20mais%20sobre%20as%20aulas%20da%20twinEnglish" target="_blank" rel="noopener">Fale conosco</a>
+      <li><a href="#conteudo">Conteúdo</a></li>
+      <li><a href="#sobre">Quem somos</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-red btn-sm wa-link" href="#">Quero falar inglês</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="tag">🇬🇧 Gêmeos professores de inglês</span>
-        <h1>Entenda e fale inglês <span class="blue">de verdade</span>, <span class="red">sem depender de tradução.</span></h1>
-        <p class="lead">Aulas com dois professores licenciados pela UFBA e mais de 7 anos de experiência. Conteúdo prático, do dia a dia, para você sair do básico e ganhar confiança.</p>
-        <div class="cta">
-          <a class="btn btn-red" href="https://wa.me/5571999293789?text=Hello%21%20Quero%20saber%20mais%20sobre%20as%20aulas%20da%20twinEnglish" target="_blank" rel="noopener">Quero começar agora →</a>
-          <a class="btn btn-ghost" href="#metodo">Conheça o método</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill rv"><em>🇬🇧</em> Gêmeos professores de inglês</div>
+      <h1 class="rv d1">Entenda inglês <span class="t-blue">sem depender</span> da <span class="u t-red">tradução.<svg viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 12C70 4 160 3 297 9" fill="none" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead rv d2">Aprenda o inglês que realmente se usa no dia a dia, em viagens, no trabalho e nas séries, com dois professores gêmeos licenciados pela UFBA e mais de 7 anos de sala de aula.</p>
+      <div class="cta-row rv d3">
+        <a class="btn btn-red wa-link" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#metodo">Conhecer o método</a>
+      </div>
+      <div class="trust rv d3">
+        <div class="faces">
+          <img src="assets/twins.jpg" alt="">
+          <img src="assets/alex-paris.jpg" alt="">
+          <img src="assets/post3.jpg" alt="">
         </div>
-      </div>
-      <div class="hero-card">
-        <div class="big-ring"><div><span class="blue">t</span><span class="red">E</span></div></div>
-        <h3 class="serif">twinEnglish</h3>
-        <p>Dois professores. Uma missão:<br>fazer você entender inglês.</p>
+        <div><b>373+ pessoas</b> já acompanham<br>nosso conteúdo no Instagram</div>
       </div>
     </div>
-  </section>
 
-  <section id="prova" class="alt">
-    <div class="wrap">
-      <div class="eyebrow">Prova de confiança</div>
-      <h2 class="title">Quem ensina faz a diferença</h2>
-      <p class="sub">Formação acadêmica, experiência em sala e uma comunidade que cresce acompanhando nosso conteúdo todos os dias.</p>
-      <div class="stats">
-        <div class="stat"><b>+7</b><span>anos ensinando</span></div>
-        <div class="stat"><b>2</b><span>professores licenciados</span></div>
-        <div class="stat"><b>373+</b><span>seguidores no Instagram</span></div>
-        <div class="stat"><b>UFBA</b><span>formação universitária</span></div>
-      </div>
-      <div class="proofs">
-        <div class="proof"><h3>🎓 Formação sólida</h3><p>Licenciados pela Universidade Federal da Bahia, com base pedagógica para ensinar do jeito certo.</p></div>
-        <div class="proof"><h3>🎧 Foco em compreensão</h3><p>Treinamos o ouvido com textos, vídeos e situações reais, com tradução e pronúncia explicadas.</p></div>
-        <div class="proof"><h3>💬 Conteúdo que você vive</h3><p>Expressões úteis para jogos, séries, trabalho e viagens. Inglês que sai da teoria.</p></div>
+    <div class="hero-art rv d2">
+      <div class="frame f-main"><img src="assets/alex-zurique.jpg" alt="Alex, professor da twinEnglish, em Zurique"><span class="loc">📍 Zurique, Suíça</span></div>
+      <div class="frame f-small"><img src="assets/alex-londres.jpg" alt="Alex na Oxford Street, em Londres"><span class="loc">📍 Londres, UK</span></div>
+      <div class="chip c1"><span class="ic" style="background:rgba(124,196,236,.18);color:var(--blue-dk)"><svg><use href="#i-check"/></svg></span><span>Licenciados UFBA<small>Universidade Federal da Bahia</small></span></div>
+      <div class="chip c2"><span class="ic" style="background:rgba(217,83,79,.14);color:var(--red)">🎧</span><span>Tradução + pronúncia<small>em todo conteúdo</small></span></div>
+      <div class="chip c3"><span class="ring" style="width:34px;height:34px"></span><span>+7 anos<small>ensinando inglês</small></span></div>
+    </div>
+  </div>
+  <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
+</section>
+
+<!-- PARA QUEM -->
+<section class="who">
+  <div class="wrap">
+    <div class="who-box rv">
+      <h2>Para quem é a twinEnglish?</h2>
+      <div class="who-grid">
+        <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Já fez vários cursos e ainda não consegue entender quando escuta.</div>
+        <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Trava na hora de falar, mesmo sabendo as palavras.</div>
+        <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Acha que não nasceu com o "dom" para idiomas.</div>
+        <div class="who-card"><div class="check"><svg><use href="#i-check"/></svg></div>Quer viajar, crescer na carreira ou curtir séries e jogos sem legenda.</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="sobre">
-    <div class="wrap about">
-      <div class="twins">
-        <div class="twin"><div class="avatar">C</div><h3>Cristian</h3><small>@cristianstrondus</small></div>
-        <div class="twin"><div class="avatar">A</div><h3>Alex</h3><small>@monteiralex_</small></div>
+<!-- CULPA -->
+<section class="pad" id="metodo">
+  <div class="wrap two">
+    <div class="stack rv">
+      <div class="bg"></div>
+      <div class="card s1"><img src="assets/post5.jpg" alt="Vídeo de aula: nível básico"></div>
+      <div class="card s2"><img src="assets/post2.jpg" alt="Vídeo de aula: sinônimos em inglês"></div>
+      <div class="card s3"><img src="assets/post9.jpg" alt="Vídeo de aula: preposições"></div>
+      <div class="big-x">Chega de decoreba ✕</div>
+    </div>
+    <div class="prose rv d1">
+      <div class="eyebrow">A culpa não é sua</div>
+      <h2 class="h2">Você não aprendeu porque te ensinaram <span class="t-red">do jeito errado.</span></h2>
+      <p>Talvez você tenha se frustrado com aulas chatas, cheias de regra de gramática, pouca prática e muita teoria. Esse é o caminho mais lento possível.</p>
+      <p>Métodos antigos e engessados acabam criando um bloqueio: você até entende no papel, mas <strong>trava na hora de ouvir e de falar.</strong></p>
+      <p>Aqui é diferente. A gente começa pelo que você <strong>escuta e usa de verdade</strong>: frases reais, situações do dia a dia, com tradução e pronúncia explicadas passo a passo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOCO -->
+<section class="pad focus">
+  <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
+  <div class="wrap two">
+    <div class="rv">
+      <div class="eyebrow">Foque no essencial</div>
+      <h2 class="h2">Você não precisa saber <span class="t-blue">todas</span> as palavras para se comunicar.</h2>
+      <p class="lead" style="margin-bottom:16px">Um nativo conhece dezenas de milhares de palavras, mas no dia a dia usa uma parte pequena delas, repetidas o tempo todo.</p>
+      <p class="lead" style="margin-bottom:34px">É nessa parte que a gente foca: o vocabulário que mais aparece nas conversas, nas séries e nas viagens. Assim você entende mais, em muito menos tempo.</p>
+      <a class="btn btn-red wa-link" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="rv d1">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <circle cx="150" cy="150" r="110" stroke="#131313"/>
+          <circle class="arc" cx="150" cy="150" r="110" stroke="#2C7DB0" style="--d:207"/>
+          <circle class="arc" cx="150" cy="150" r="110" stroke="#D9534F" style="--d:290" stroke-dashoffset="-214"/>
+        </svg>
+        <div class="donut-center"><div><b>80/20</b><span>pouco vocabulário,<br>muita conversa</span></div></div>
       </div>
-      <div>
-        <div class="eyebrow">Sobre nós</div>
-        <h2 class="title">Somos gêmeos e <span class="blue">professores de inglês</span></h2>
-        <p>A twinEnglish nasceu da vontade de mostrar que aprender inglês pode ser leve, prático e acessível. Juntos, somos dois olhares sobre o mesmo objetivo: o seu progresso.</p>
-        <ul>
-          <li>Licenciados pela UFBA</li>
-          <li>Mais de 7 anos de experiência em ensino</li>
-          <li>Aulas para iniciantes até nível avançado</li>
-          <li>Tradução e pronúncia em todo o conteúdo</li>
-        </ul>
+      <div class="legend">
+        <div><i style="background:#D9534F"></i>Palavras mais usadas: a base das conversas do dia a dia</div>
+        <div><i style="background:#2C7DB0"></i>Vocabulário do cotidiano: viagens, trabalho, séries</div>
+        <div><i style="background:#555"></i>Vocabulário raro: você aprende com o tempo</div>
       </div>
     </div>
-  </section>
+  </div>
+  <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
+</section>
 
-  <section id="metodo" class="alt">
-    <div class="wrap">
-      <div class="eyebrow">Nosso método</div>
-      <h2 class="title">Como você aprende com a gente</h2>
-      <p class="sub">Um caminho simples, em três passos, para tirar o inglês do papel.</p>
-      <div class="steps">
-        <div class="step"><div class="n">01</div><h3>Diagnóstico</h3><p>Entendemos seu nível e seu objetivo: trabalho, viagem, estudos ou conversação.</p></div>
-        <div class="step"><div class="n">02</div><h3>Prática guiada</h3><p>Aulas dinâmicas com listening, vocabulário real e correção de pronúncia.</p></div>
-        <div class="step"><div class="n">03</div><h3>Autonomia</h3><p>Você passa a entender sem tradução e a se comunicar com segurança.</p></div>
+<!-- O QUE VAI APRENDER -->
+<section class="pad center">
+  <div class="wrap">
+    <div class="eyebrow rv">O que você vai aprender</div>
+    <h2 class="h2 rv d1">Do primeiro "Hello" à conversa <span class="t-red">sem travar</span></h2>
+    <p class="lead rv d2" style="max-width:620px;margin:0 auto">E por que não começar agora e, daqui a alguns meses, estar entendendo muita coisa em inglês?</p>
+    <div class="learn-grid" style="text-align:left">
+      <div class="learn rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Listening de verdade</h3><p>Treine o ouvido com textos e vídeos reais até entender sem precisar da legenda.</p></div>
+      <div class="learn rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Fala e pronúncia</h3><p>Monte frases desde as primeiras aulas e destrave a fala com correção de pronúncia.</p></div>
+      <div class="learn rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div><h3>Vocabulário útil</h3><p>Expressões, sinônimos e falsos cognatos: as palavras que mais aparecem no dia a dia.</p></div>
+      <div class="learn rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Confiança no mundo real</h3><p>Use o inglês para viajar, crescer na carreira e se comunicar com qualquer pessoa.</p></div>
+    </div>
+    <a class="btn btn-red wa-link rv" href="#">Eu quero falar inglês <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- CONTEÚDO / MÓDULOS -->
+<section class="pad focus" id="conteudo">
+  <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
+  <div class="wrap center">
+    <div class="eyebrow rv">Conteúdo</div>
+    <h2 class="h2 rv d1">Temas que você vai dominar</h2>
+    <p class="lead rv d2" style="max-width:600px;margin:0 auto">Os mesmos temas que fazem sucesso no nosso Instagram, aprofundados nas aulas.</p>
+    <div class="mods">
+      <div class="mod rv"><span class="lv">Lvl. Básico</span><img src="assets/post5.jpg" alt=""><div class="ov"><h3>Listening sem tradução</h3><small>MÓDULO 01</small></div></div>
+      <div class="mod rv d1"><span class="lv">Todos os níveis</span><img src="assets/post2.jpg" alt=""><div class="ov"><h3>Sinônimos e vocabulário</h3><small>MÓDULO 02</small></div></div>
+      <div class="mod rv d2"><span class="lv">Todos os níveis</span><img src="assets/post8.jpg" alt=""><div class="ov"><h3>Falsos cognatos</h3><small>MÓDULO 03</small></div></div>
+      <div class="mod rv"><span class="lv">Lvl. Básico</span><img src="assets/post6.jpg" alt=""><div class="ov"><h3>This, That e pronomes</h3><small>MÓDULO 04</small></div></div>
+      <div class="mod rv d1"><span class="lv">Intermediário</span><img src="assets/post9.jpg" alt=""><div class="ov"><h3>Prepositions</h3><small>MÓDULO 05</small></div></div>
+      <div class="mod rv d2"><span class="lv">Lvl. Avançado</span><img src="assets/post1.jpg" alt=""><div class="ov"><h3>Expressões do dia a dia</h3><small>MÓDULO 06</small></div></div>
+    </div>
+  </div>
+  <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
+</section>
+
+<!-- FLUENTE -->
+<section class="pad">
+  <div class="wrap">
+    <div class="center narrow" style="margin:0 auto">
+      <div class="eyebrow rv">Sem promessas vazias</div>
+      <h2 class="h2 rv d1">Você não precisa ser fluente para <span class="t-blue">falar inglês.</span></h2>
+      <p class="lead rv d2">Fluência leva tempo, e tudo bem. O objetivo é outro: entender a maioria das situações do dia a dia, conversar, viajar e se comunicar. <strong style="color:var(--ink)">Entender e ser entendido.</strong></p>
+    </div>
+    <div class="feat">
+      <div class="col">
+        <div class="fbox rv"><h3>Monte frases desde as primeiras aulas</h3><p>Nada de passar meses no "verbo to be". Você começa a construir frases e a usar o inglês desde o começo.</p></div>
+        <div class="fbox rv d1"><h3>Aprenda mesmo começando do zero</h3><p>Conteúdo do nível básico ao avançado. Não importa de onde você parte: a gente te encontra no seu nível.</p></div>
+        <div class="fbox rv d2"><h3>Dois professores, um objetivo</h3><p>Como somos gêmeos, você tem dois olhares sobre o seu progresso, com a mesma metodologia e o mesmo cuidado.</p></div>
+      </div>
+      <div class="fbox tall rv d1">
+        <h3>Inglês testado no mundo real</h3>
+        <p>O inglês que a gente ensina é o mesmo que usamos fora do Brasil: pedindo comida, pegando metrô, conversando com gente de todo lugar.</p>
+        <div class="pic"><img src="assets/alex-disney.jpg" alt="Alex na Disneyland Paris"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="planos">
-    <div class="wrap">
-      <div class="eyebrow">Aulas</div>
-      <h2 class="title">Escolha seu formato</h2>
-      <p class="sub">Fale com a gente pelo WhatsApp para receber valores e horários.</p>
+<!-- OFERTA -->
+<section class="pad focus" id="planos">
+  <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
+  <div class="wrap offer">
+    <div class="devices rv">
+      <div class="laptop">
+        <div class="scr"><div class="in"><div class="mini"><div class="t"><i style="width:80%"></i><i style="width:62%"></i><i class="s" style="width:76%"></i><i class="s" style="width:66%"></i><u></u></div><img src="assets/alex-zurique.jpg" alt=""></div></div></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone"><div class="in"><img src="assets/post3.jpg" alt=""></div></div>
+    </div>
+    <div class="price rv d1">
+      <h2>E quanto custa?</h2>
+      <p>Escolha o formato ideal para você. Valores e horários pelo WhatsApp.</p>
       <div class="plans">
-        <div class="plan">
-          <h3>Aulas particulares</h3><div class="for">Atenção 100% em você</div>
-          <ul><li>Plano sob medida</li><li>Horários flexíveis</li><li>Foco no seu objetivo</li></ul>
-          <a class="btn btn-ghost" href="https://wa.me/5571999293789?text=Hello%21%20Tenho%20interesse%20em%20aulas%20particulares" target="_blank" rel="noopener">Quero saber mais</a>
-        </div>
-        <div class="plan hot">
-          <h3>Conversação</h3><div class="for">Perca o medo de falar</div>
-          <ul><li>Prática ao vivo</li><li>Correção de pronúncia</li><li>Vocabulário do dia a dia</li></ul>
-          <a class="btn btn-red" href="https://wa.me/5571999293789?text=Hello%21%20Tenho%20interesse%20nas%20aulas%20de%20conversa%C3%A7%C3%A3o" target="_blank" rel="noopener">Quero saber mais</a>
-        </div>
-        <div class="plan">
-          <h3>Em grupo</h3><div class="for">Aprenda com a turma</div>
-          <ul><li>Turmas por nível</li><li>Mais acessível</li><li>Troca entre alunos</li></ul>
-          <a class="btn btn-ghost" href="https://wa.me/5571999293789?text=Hello%21%20Tenho%20interesse%20nas%20turmas%20em%20grupo" target="_blank" rel="noopener">Quero saber mais</a>
-        </div>
+        <a class="plan wa-link" data-msg="Tenho interesse em aulas particulares" href="#"><div><b>Aulas particulares</b><br><span>100% focadas em você</span></div><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a class="plan hot wa-link" data-msg="Tenho interesse nas aulas de conversação" href="#"><div><b>Conversação</b><br><span>Perca o medo de falar</span></div><span class="tag">Mais procurado</span></a>
+        <a class="plan wa-link" data-msg="Tenho interesse nas turmas em grupo" href="#"><div><b>Turmas em grupo</b><br><span>Aprenda junto, por nível</span></div><svg width="18" height="18"><use href="#i-arrow"/></svg></a>
       </div>
+      <a class="btn btn-red wa-link" href="#"><svg style="fill:#fff"><use href="#i-wa"/></svg> Consultar valores</a>
+      <p class="note">Sem compromisso</p>
     </div>
-  </section>
+  </div>
+  <svg class="tear bottom" style="--tf:#131313;--tb:#3a3a3f"><use href="#tear"/></svg>
+</section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="final">
-        <h2 class="title">Pronto para <span class="blue">entender</span> e <span class="red">falar</span> inglês?</h2>
-        <p>Mande um "Hello" no WhatsApp e conheça a twinEnglish.</p>
-        <a class="btn btn-red" href="https://wa.me/5571999293789?text=Hello%21%20Quero%20saber%20mais%20sobre%20as%20aulas%20da%20twinEnglish" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<!-- SOBRE -->
+<section class="dark" id="sobre">
+  <div class="wrap about">
+    <div class="about-pics rv">
+      <div class="p p1"><img src="assets/alex-paris.jpg" alt="Alex em Paris, em frente à Torre Eiffel" style="object-position:50% 88%"><span class="loc">📍 Paris, França</span></div>
+      <div class="p p2"><img src="assets/alex-londres.jpg" alt="Alex em Londres" style="object-position:50% 75%"><span class="loc">📍 Londres</span></div>
+      <div class="p p3"><img src="assets/alex-disney-castelo.jpg" alt="Alex na Disneyland Paris" style="object-position:50% 60%"><span class="loc">📍 Disneyland Paris</span></div>
+    </div>
+    <div class="rv d1">
+      <div class="sub-t">Quem são os</div>
+      <h2>Twins por trás da <span class="t-blue">twin</span><span class="t-red">English</span>?</h2>
+      <p>Somos irmãos gêmeos, professores de inglês licenciados pela Universidade Federal da Bahia, e ensinamos há mais de 7 anos.</p>
+      <p>A twinEnglish nasceu para mostrar que aprender inglês pode ser leve, prático e direto ao ponto. Sem decoreba: com o inglês que a gente usa de verdade, em sala de aula e viajando pelo mundo.</p>
+      <div class="twins-row">
+        <a class="tw" href="https://instagram.com/monteiralex_" target="_blank" rel="noopener"><span class="av">A</span><span>Alex<small>@monteiralex_</small></span></a>
+        <a class="tw" href="https://instagram.com/cristianstrondus" target="_blank" rel="noopener"><span class="av">C</span><span>Cristian<small>@cristianstrondus</small></span></a>
+      </div>
+      <div class="nums">
+        <div><b data-count="7" data-pre="+">+7</b><span>anos ensinando</span></div>
+        <div><b>UFBA</b><span>licenciatura</span></div>
+        <div><b data-count="373" data-suf="+">373+</b><span>seguidores</span></div>
       </div>
     </div>
-  </section>
+  </div>
+  <svg class="tear bottom" style="--tf:#fff;--tb:#D8DDE4"><use href="#tear"/></svg>
+</section>
+
+<!-- REDES -->
+<section class="pad center">
+  <div class="wrap">
+    <div class="eyebrow rv">@twenglish_</div>
+    <h2 class="h2 rv d1">Aprenda com a gente também no Instagram</h2>
+    <p class="lead rv d2">Dicas rápidas, com tradução e pronúncia na legenda.</p>
+    <div class="gal">
+      <a class="rv" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post2.jpg" alt="Post: várias formas de dizer a mesma coisa"></a>
+      <a class="rv d1" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post3.jpg" alt="Post: entenda o texto só ouvindo"></a>
+      <a class="rv d2" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post6.jpg" alt="Post: This e That"></a>
+      <a class="rv" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post8.jpg" alt="Post: 5 palavras que não significam o que parecem"></a>
+      <a class="rv d1" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post7.jpg" alt="Post: consegue entender sem tradução?"></a>
+      <a class="rv d2" href="https://instagram.com/twenglish_" target="_blank" rel="noopener"><img src="assets/post1.jpg" alt="Post: expressões para quem joga"></a>
+    </div>
+    <a class="btn btn-line rv" style="margin-top:40px" href="https://instagram.com/twenglish_" target="_blank" rel="noopener">Seguir @twenglish_</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad focus" id="faq">
+  <svg class="tear top" style="--tf:#fff"><use href="#tear"/></svg>
+  <div class="wrap center">
+    <div class="eyebrow rv">Dúvidas</div>
+    <h2 class="h2 rv d1">Perguntas frequentes</h2>
+    <div class="faq" style="text-align:left">
+      <details class="rv"><summary>Vou conseguir destravar minha fala?</summary><p>Esse é o foco. As aulas priorizam ouvir e falar desde o começo, com frases reais e correção de pronúncia, para você ganhar confiança aos poucos.</p></details>
+      <details class="rv"><summary>Não sei nada de inglês. É para mim?</summary><p>Sim. Trabalhamos do nível básico ao avançado. A gente entende o seu ponto de partida e monta o caminho a partir dele.</p></details>
+      <details class="rv"><summary>Para quais níveis vocês ensinam?</summary><p>Básico, intermediário e avançado. Fale com a gente no WhatsApp para descobrir o formato ideal para o seu nível.</p></details>
+      <details class="rv"><summary>Quem dá as aulas?</summary><p>Nós mesmos: os gêmeos Alex e Cristian, professores licenciados pela UFBA, com mais de 7 anos de experiência.</p></details>
+      <details class="rv"><summary>Quais são os valores e horários?</summary><p>Depende do formato (particular, conversação ou grupo). Mande uma mensagem no WhatsApp e enviamos todas as opções.</p></details>
+    </div>
+  </div>
+  <svg class="tear bottom" style="--tf:#fff"><use href="#tear"/></svg>
+</section>
+
+<!-- CTA FINAL -->
+<section class="pad" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="final rv">
+      <div class="eyebrow" style="color:var(--blue)">Comece hoje</div>
+      <h2>Pronto para <span class="t-blue">entender</span> e <span class="t-red">falar</span> inglês?</h2>
+      <p>Mande um "Hello" no WhatsApp e descubra o melhor caminho para você.</p>
+      <a class="btn btn-red wa-link" href="#"><svg style="fill:#fff"><use href="#i-wa"/></svg> Falar com a twinEnglish</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div class="logo" style="font-size:1.1rem"><div class="logo-ring" style="width:26px;height:26px"></div><div><span class="t">twin</span><span class="e">English</span></div></div>
-    <div>© 2026 twinEnglish. Todos os direitos reservados.</div>
-    <div><a href="https://instagram.com/twenglish_" target="_blank" rel="noopener">Instagram @twenglish_</a></div>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><span class="ring"></span><span><i style="color:var(--blue)">twin</i><b>English</b></span></a>
+        <p style="margin-top:16px;max-width:320px">Gêmeos professores de inglês. Licenciados UFBA, +7 anos ensinando.</p>
+      </div>
+      <div><h4>Navegação</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#conteudo">Conteúdo</a></li><li><a href="#sobre">Quem somos</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a class="wa-link" href="#">WhatsApp</a></li><li><a href="https://instagram.com/twenglish_" target="_blank" rel="noopener">Instagram @twenglish_</a></li><li><a href="https://www.threads.net/@twenglish_" target="_blank" rel="noopener">Threads @twenglish_</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> twinEnglish. Todos os direitos reservados.</span><span>Feito com 💙❤️ em Salvador</span></div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5571999293789?text=Hello%21%20Quero%20saber%20mais%20sobre%20as%20aulas%20da%20twinEnglish" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="wa wa-link" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+// WhatsApp: um único lugar para o número e a mensagem padrão
+const WA = '5571999293789';
+const DEFAULT_MSG = 'Hello! Vim pelo site e quero saber mais sobre as aulas da twinEnglish.';
+document.querySelectorAll('.wa-link').forEach(a=>{
+  const msg = a.dataset.msg ? 'Hello! Vim pelo site. ' + a.dataset.msg + '.' : DEFAULT_MSG;
+  a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+// header com sombra ao rolar
+const hdr = document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+// menu mobile
+const burger = document.getElementById('burger'), menu = document.getElementById('menu');
+burger.onclick = ()=>{menu.style.setProperty('--hb',hdr.getBoundingClientRect().bottom+'px');const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// revelar ao rolar + donut + contadores
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const el=e.target; el.classList.add('in'); io.unobserve(el);
+  el.querySelectorAll('[data-count]').forEach(b=>{
+    const n=+b.dataset.count, pre=b.dataset.pre||'', suf=b.dataset.suf||''; let t0;
+    const step=t=>{t0??=t;const p=Math.min((t-t0)/1400,1);b.textContent=pre+Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
