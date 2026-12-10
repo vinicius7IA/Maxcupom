@@ -596,8 +596,8 @@ body.dark .card{border-color:var(--line)}
 .bump{animation:avb .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes avb{0%{transform:scale(.92)}100%{transform:none}}
 .av-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:96px;padding:4px 0 8px}
-.sw{width:42px;height:42px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line),0 3px 0 rgba(0,0,0,.12);transition:transform .15s}
-.sw.on{box-shadow:0 0 0 3px #1CB0F6,0 3px 0 rgba(0,0,0,.12);transform:scale(1.08)}
+.swc{width:42px;height:42px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line),0 3px 0 rgba(0,0,0,.12);transition:transform .15s}
+.swc.on{box-shadow:0 0 0 3px #1CB0F6,0 3px 0 rgba(0,0,0,.12);transform:scale(1.08)}
 .it{width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;font-weight:800;color:var(--muted)}
 .it .ith,.itm .ith{width:68px;height:68px;border-radius:18px;overflow:hidden;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--surface);display:grid;place-items:center}
 .it.on .ith,.itm.on .ith{border-color:#1CB0F6;box-shadow:0 3px 0 #1287C4}
@@ -626,7 +626,7 @@ body.dark .card{border-color:var(--line)}
 .shslots{margin:14px 0 10px;overflow-x:auto;scrollbar-width:none}
 .swrow{display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
 .swrow small{width:40px;font-weight:800;color:var(--muted);font-size:.76rem}
-.swrow .sw{width:32px;height:32px}
+.swrow .swc{width:32px;height:32px}
 .itgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-bottom:16px}
 .itm{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:18px;background:var(--surface);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .itm .ith{width:72px;height:72px;border:0;box-shadow:none;border-radius:50%}
@@ -909,6 +909,10 @@ button.mkc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .tl li{display:flex;align-items:center;gap:12px;padding:9px 0;position:relative;animation:fup .35s both}
 .tl li .i3{background:var(--surface);border-radius:50%}
 .mkc{padding:10px 12px}.mkc .i3{width:28px;height:28px}
+/* ===== correções iPad ===== */
+.hmain>.upath{order:3}
+.mic.sent{background:#3BC45A!important;color:#fff;box-shadow:0 6px 0 #2A9A45!important;animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
+@media (min-width:960px){.ubar{top:12px}.side-foot{gap:6px}}
 </style>
 </head>
 <body>
@@ -1490,8 +1494,8 @@ function renderOnb(dir=1){applyTheme();const st=OB_STEPS[OB.i];const anim=dir>0?
      <div class="ob-actions"><button class="b b-red" id="obc">Criar conta e começar</button><button class="link" data-login>Já tenho conta</button></div></div>`}
   app.innerHTML=`<div class="ob-wrap ${anim}">${h}</div>`;window.scrollTo(0,0);bindOnb(st)}
 function avOpts(){const a=OB.av,t=OB.avTab;
-  if(t==='skin')return AV_SKIN.map(c=>`<button class="sw ${a.skin===c?'on':''}" data-k="skin" data-v="${c}" style="--c:${c}" aria-label="Tom de pele"></button>`).join('');
-  if(t==='hc')return AV_HC.map(c=>`<button class="sw ${a.hc===c?'on':''}" data-k="hc" data-v="${c}" style="--c:${c}" aria-label="Cor do cabelo"></button>`).join('');
+  if(t==='skin')return AV_SKIN.map(c=>`<button class="swc ${a.skin===c?'on':''}" data-k="skin" data-v="${c}" style="--c:${c}" aria-label="Tom de pele"></button>`).join('');
+  if(t==='hc')return AV_HC.map(c=>`<button class="swc ${a.hc===c?'on':''}" data-k="hc" data-v="${c}" style="--c:${c}" aria-label="Cor do cabelo"></button>`).join('');
   return ITEMS.filter(i=>i.slot===t).map(i=>{const free=i.cost===0;return `<button class="it ${a[t]===i.id?'on':''} ${free?'':'lk'}" data-k="${t}" data-v="${i.id}" ${free?'':'disabled'}><span class="ith">${avThumb(a,i.id)}</span><small>${free?esc(i.name):ic('lock',12,2.4)+' Loja'}</small></button>`}).join('')}
 function firstFor(aim){const id={Trabalho:'e1',Prova:'g1','Filmes e músicas':'m1'}[aim]||'f1';return findLesson(id)}
 function bindOnb(st){
@@ -1569,7 +1573,7 @@ function nav(){const on=['ativ','indique','config'].includes(tab)?'perfil':tab;
   return `<nav class="nav">${TABS.map(([k,i,t])=>`<button data-tab="${k}" class="${on===k?'on':''}"><span class="i">${ic3(i,30)}</span>${t}${k==='perfil'?'<span class="dot" hidden></span>':''}</button>`).join('')}</nav>
   <aside class="side"><div class="side-logo">${LOGO(30)}</div>
    <div class="side-nav">${SIDE.map(([k,i,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${ic3(i,26)}<span>${t}</span>${k==='ativ'?'<span class="dot" hidden></span>':''}</button>`).join('')}</div>
-   <div class="side-foot"><button class="side-w" data-tab="loja"><small>Carteira</small><b>${money(S.coins)}</b><span>${ic3('flame',18)} ${S.streak} ${S.streak===1?'dia':'dias'}</span></button>
+   <div class="side-foot">
     <div class="side-me">${avatar(36)}<span><b>${esc(S.user)}</b><small>${esc(S.account||'')}</small></span>${themeBtn()}</div></div></aside>`}
 async function navDot(){const r=(await recAll()).filter(x=>x.student===S.user&&x.status==='ok'&&!S.seen[x.id]);document.querySelectorAll('.dot').forEach(d=>d.hidden=!r.length)}
 function topbar(title){return `<header class="top"><button class="ib" data-drawer aria-label="Abrir menu">${ic('menu',22)}</button>${LOGO(26)}<div class="sp"></div>
@@ -1800,11 +1804,9 @@ function stSpeak(st,root){root.innerHTML=`<span class="k">Fala</span><h3>${esc(s
       const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
       if(SR&&!st.free&&!IS_IOS){try{const sr=new SR();sr.lang='en-US';sr.interimResults=false;sr.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join(' ')};sr.onerror=()=>{};sr.start();REC.sr=sr}catch(e){}}
     }catch(e){REC=null;SND.bad();const m=micErr(e);toast(m,'mic');mt.textContent=m}};
-  function showAfter(blob,dur){mt.textContent='Gravação: '+fmt(dur);const sc=heard&&!st.free?Math.round(sim(heard,st.text)*100):null;
-    $('#after').innerHTML=`<audio controls src="${URL.createObjectURL(blob)}" style="width:100%;margin:6px 0 10px"></audio>
-      ${sc!==null?`<div class="heard">Entendemos: <b>“${esc(heard)}”</b><br>Pronúncia estimada: <b>${sc}%</b></div>`:''}
-      <p style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px">Ao enviar, a gravação vai para a correção dos professores. Toque no microfone para regravar.</p>`;
-    mic.innerHTML=ic('refresh',36,1.8);P.blob=blob;P.dur=dur;P.heard=heard;P.score=sc;ready(true);$('#chk').textContent='Enviar gravação'}
+  function showAfter(blob,dur){P.blob=blob;P.dur=dur;P.heard=heard;P.score=heard&&!st.free?Math.round(sim(heard,st.text)*100):null;
+    mic.disabled=true;mic.classList.add('sent');mic.innerHTML=ic('check',44,2.6);mt.textContent='Gravação enviada!';ready(true);
+    const pos=P.pos;check().then(()=>setTimeout(()=>{if(P&&P.pos===pos)advance()},1300))}
   P.check=()=>true;P.correct=''}
 
 async function check(){if(!P.ready&&P.ok===null)return;const st=stepNow();const ok=!!P.check();P.ok=ok;
@@ -2017,7 +2019,7 @@ function renderLoja(){if(!S.av)S.av=avDefault('nb');if(!S.owned)S.owned=[];const
     <div class="av-side"><small>Seus mini dólares</small><b class="bal">${money(S.coins)}</b><span class="sub">${tryIt?`Provando: <b>${esc(tryIt.name)}</b>`:esc(S.user||'')}</span></div></div>
    ${tryIt&&!owns(shopTry)?`<div class="buybar"><span>${esc(tryIt.name)}<small>${S.coins>=tryIt.cost?'Fica no seu avatar para sempre':'Faltam '+money(tryIt.cost-S.coins)}</small></span><button class="b ${S.coins>=tryIt.cost?'b-green':'b-ghost'} sm" id="buy" ${S.coins>=tryIt.cost?'':'disabled'}>Comprar · ${money(tryIt.cost)}</button><button class="ib" id="untry" aria-label="Cancelar">${ic('x',18)}</button></div>`:''}
    <div class="segc shslots" id="shslots">${SLOTS.map(([k,t])=>`<button data-s="${k}" class="${shopSlot===k?'on':''}">${t}</button>`).join('')}</div>
-   ${shopSlot==='hair'?`<div class="swrow"><small>Pele</small>${AV_SKIN.map(c=>`<button class="sw ${a.skin===c?'on':''}" data-sk="skin" data-v="${c}" style="--c:${c}" aria-label="Tom de pele"></button>`).join('')}</div><div class="swrow"><small>Cor</small>${AV_HC.map(c=>`<button class="sw ${a.hc===c?'on':''}" data-sk="hc" data-v="${c}" style="--c:${c}" aria-label="Cor do cabelo"></button>`).join('')}</div>`:''}
+   ${shopSlot==='hair'?`<div class="swrow"><small>Pele</small>${AV_SKIN.map(c=>`<button class="swc ${a.skin===c?'on':''}" data-sk="skin" data-v="${c}" style="--c:${c}" aria-label="Tom de pele"></button>`).join('')}</div><div class="swrow"><small>Cor</small>${AV_HC.map(c=>`<button class="swc ${a.hc===c?'on':''}" data-sk="hc" data-v="${c}" style="--c:${c}" aria-label="Cor do cabelo"></button>`).join('')}</div>`:''}
    <div class="itgrid" id="itgrid">${(shopSlot==='head'||shopSlot==='face')?`<button class="itm ${!a[shopSlot]?'on':''}" data-none="${shopSlot}"><span class="ith none">${ic('x',26,2)}</span><b>Nenhum</b><small class="own">${!a[shopSlot]?'Usando':'Tirar'}</small></button>`:''}${grid}</div>
    <div class="howearn">${[['book','Parada nova','+$10'],['check','Sem erros','+$5'],['gift','Baús','+$20 a $50'],['users','Indicação','+$500']].map(([k,t,v])=>`<div>${ic(k,20)}<b>${v}</b><small>${t}</small></div>`).join('')}</div>
    </div><div>
