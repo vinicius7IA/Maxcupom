@@ -874,6 +874,41 @@ body.dark .ubar-ic{background:rgba(20,25,34,.75)!important}
 .pn.chest.lock .i3{filter:grayscale(1) opacity(.55)}
 .pn.open button .i3,.pn.cur button .i3{filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .pn button .svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+
+/* ===== professor: acompanhar alunos ===== */
+.mkpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin-bottom:14px}
+.mkc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:18px;background:var(--surface);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);text-align:left;animation:fup .4s both}
+.mkc b{font-family:Nunito,system-ui;font-weight:900;font-size:1.45rem;line-height:1.1}.mkc small{color:var(--muted);font-weight:700;font-size:.78rem}
+.mkc.warn{border-color:#FFB3AE;background:color-mix(in srgb,#FF5A52 7%,var(--surface))}
+button.mkc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.stsort{margin:4px 0 12px}
+.stsort button{padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--surface);font-weight:800;font-size:.85rem;box-shadow:0 3px 0 var(--line)}
+.stsort button.on{border-color:#1CB0F6;color:#1288C4;background:color-mix(in srgb,#1CB0F6 10%,var(--surface));box-shadow:0 3px 0 #9ED9F6}
+.card.stu{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.stu-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stu-tx b{font-size:1.02rem}.stu-tx>small{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu-m{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-weight:800;font-size:.86rem}
+.stu-m span{display:inline-flex;align-items:center;gap:4px}
+.stu-tx .mini,.prow .mini{display:block;height:7px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.stu-tx .mini i{display:block;height:100%;border-radius:9px;background:#3BC45A}
+.prow .mini i{display:block;height:100%;border-radius:9px}
+.stu-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.pill.bad{background:color-mix(in srgb,#FF5A52 12%,transparent);color:#D63F38}
+.b14{display:flex;align-items:flex-end;gap:3px;height:30px;width:96px}
+.b14 i{flex:1;border-radius:3px;background:var(--line);min-height:3px}
+.b14 i.on{background:#FF9600}.b14 i.td{outline:2px solid color-mix(in srgb,#FF9600 35%,transparent);outline-offset:1px}
+.b14.big{width:100%;height:90px;gap:6px;margin-top:12px}.b14.big i{border-radius:6px}
+.b14l{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;font-weight:700;margin-top:6px}
+@media(max-width:420px){.card.stu{flex-wrap:wrap}.stu-r{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
+.stu-h{display:flex;align-items:center;gap:16px}.stu-h h2{margin:0;font-family:Nunito,system-ui;font-weight:900}.stu-h small{color:var(--muted)}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}.prow:last-child{border:0}.prow small{font-weight:800;color:var(--muted)}
+.arow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--hair)}.arow:last-child{border:0}
+.arow .tx,.tl .tx{flex:1;min-width:0;display:flex;flex-direction:column}.arow small,.tl small{color:var(--muted);font-size:.8rem}
+.tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.tl:before{content:'';position:absolute;left:12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--line)}
+.tl li{display:flex;align-items:center;gap:12px;padding:9px 0;position:relative;animation:fup .35s both}
+.tl li .i3{background:var(--surface);border-radius:50%}
+.mkc{padding:10px 12px}.mkc .i3{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -884,7 +919,7 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 const LS='tw_app_v1';
 const WA='5571999293789';
-const blank={user:null,onb:false,coins:0,av:null,owned:[],chests:{},tx:[],redeemed:[],refs:[],ref:null,usedRef:null,ms:{},cfg:{goal:20,sound:true,vib:true,rate:'normal',autoplay:true,theme:'auto',photo:null,level:'A1',aim:'Conversação',phone:''},rewards:null,streak:0,last:null,done:{},custom:[],seen:{},log:{},classes:[],plan:{days:[1,3,5],min:15,time:'19:00'},avail:{days:[1,2,3,4,5,6],hours:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00']}};
+const blank={hist:[],user:null,onb:false,coins:0,av:null,owned:[],chests:{},tx:[],redeemed:[],refs:[],ref:null,usedRef:null,ms:{},cfg:{goal:20,sound:true,vib:true,rate:'normal',autoplay:true,theme:'auto',photo:null,level:'A1',aim:'Conversação',phone:''},rewards:null,streak:0,last:null,done:{},custom:[],seen:{},log:{},classes:[],plan:{days:[1,3,5],min:15,time:'19:00'},avail:{days:[1,2,3,4,5,6],hours:['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00']}};
 let S=Object.assign({},blank,JSON.parse(localStorage.getItem(LS)||'{}'));
 S.cfg=Object.assign({},blank.cfg,S.cfg||{});if(S.xp&&!S.coins){S.coins=S.xp;delete S.xp}
 if(S.user&&!S.onb)S.onb=true;
@@ -1376,6 +1411,7 @@ function demoState(){const d=JSON.parse(JSON.stringify(blank));const t=new Date(
   Object.assign(d,{user:TEST.name,onb:true,coins:385,av:{...avDefault('nb'),hair:'h_curly',hc:'#4E2F1E',skin:'#E2A86E',shirt:'s_twin',face:'a_glasses'},owned:['s_twin','a_glasses'],streak:4,last:k(-1),done:{f1:1,f2:1,e1:1,r1:1,v1:1,g1:1,g2:1},chests:{'fala-1':1},ms:{l1:1,l5:1,s3:1},
     log:{[k(-3)]:15,[k(-2)]:30,[k(-1)]:20},plan:{days:[1,2,3,4,5],min:15,time:'19:00'},
     tx:[{n:15,why:'Lição: Presente simples',at:+addDays(t,-1)},{n:50,why:'Marco: 5 lições',at:+addDays(t,-2)},{n:25,why:'Baú · Fala',at:+addDays(t,-2)},{n:30,why:'Marco: 3 dias seguidos',at:+addDays(t,-3)}],
+    hist:[{k:'lesson',t:'Presente simples',at:+addDays(t,-1),acc:88,secs:192,errors:1,xp:15},{k:'rec',t:"I'd like an aisle seat, please.",at:+addDays(t,-1)-36e5},{k:'buy',t:'Óculos · $140',at:+addDays(t,-2)},{k:'lesson',t:'Vocabulário do dia a dia',at:+addDays(t,-2)-72e5,acc:100,secs:150,errors:0,xp:15},{k:'lesson',t:'Apresente-se',at:+addDays(t,-3),acc:75,secs:240,errors:2,xp:10}],
     classes:[{id:'ademo',student:TEST.name,date:k(2),time:'19:00',prof:'Alex',topic:'Conversação',note:'',status:'solicitada',at:Date.now()}]});
   d.cfg=Object.assign({},blank.cfg,{aim:'Conversação',level:'A2',goal:20});return d}
 function stash(){if(!S.account)return;const a=accs();if(a[S.account]){a[S.account].data=S;accSave(a)}}
@@ -1384,7 +1420,7 @@ async function signIn(email,pw){email=email.trim().toLowerCase();
   const a=accs();
   if(email===TEST.email&&!a[email]){a[email]={hash:await hashPw(email,TEST.pw),data:demoState()};accSave(a)}
   const u=a[email];if(!u||u.hash!==await hashPw(email,pw))return null;
-  stash();S=Object.assign({},blank,u.data||{},{account:email});S.cfg=Object.assign({},blank.cfg,S.cfg||{});save();return 'ok'}
+  stash();S=Object.assign({},blank,u.data||{},{account:email});S.cfg=Object.assign({},blank.cfg,S.cfg||{});save();logAct('login','Entrou no app');return 'ok'}
 async function signUp(email,pw,state){email=email.trim().toLowerCase();const a=accs();if(a[email])return false;
   a[email]={hash:await hashPw(email,pw),data:null};accSave(a);S=Object.assign({},blank,state,{account:email});save();stash();return true}
 function signOut(){stash();sessionStorage.removeItem('tw_prof');S=Object.assign({},blank);S.cfg=Object.assign({},blank.cfg);save()}
@@ -1519,7 +1555,7 @@ function renderLogin(){applyTheme();scrollTo(0,0);app.innerHTML=`<div class="ob-
 function profLogin(){closeDrawer();renderLogin();setTimeout(()=>{$('#le').value=PROF.email;$('#lp').focus()},50)}
 
 /* ============ navegação ============ */
-let tab='trilha',profTab='corr',skillF='tudo';
+let tab='trilha',profTab='alunos',skillF='tudo';
 function go(fn,dir='f'){closeDrawer();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!app.firstElementChild){window.scrollTo(0,0);return fn()}
   const y=scrollY,g=app.cloneNode(true);g.removeAttribute('id');g.className='app ghost-out g'+dir;g.setAttribute('aria-hidden','true');g.inert=true;g.style.top=(-y)+'px';
@@ -1773,8 +1809,8 @@ function stSpeak(st,root){root.innerHTML=`<span class="k">Fala</span><h3>${esc(s
 
 async function check(){if(!P.ready&&P.ok===null)return;const st=stepNow();const ok=!!P.check();P.ok=ok;
   const base={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),student:S.user,lesson:P.l.title,at:Date.now(),status:'wait',fb:null};
-  if(st.t==='speak'&&P.blob){await recPut({...base,kind:'audio',prompt:st.text,blob:P.blob,dur:P.dur,heard:P.heard||'',score:P.score});P.blob=null}
-  if(st.t==='write'){await recPut({...base,kind:'text',prompt:st.q,text:P.writeText()})}
+  if(st.t==='speak'&&P.blob){logAct('rec',st.text);await recPut({...base,kind:'audio',prompt:st.text,blob:P.blob,dur:P.dur,heard:P.heard||'',score:P.score});P.blob=null}
+  if(st.t==='write'){logAct('text',st.q);await recPut({...base,kind:'text',prompt:st.q,text:P.writeText()})}
   if(st.opts)document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.o;b.classList.remove('sel');if(i===st.a)b.classList.add('right');if(!ok&&i===P.sel)b.classList.add('wrong')});
   const lf=$('#lf');lf.className='lf '+(ok?'good':'bad');
   const msg=st.t==='speak'?['mic','Enviado para correção!','O Alex e o Cristian vão comentar sua pronúncia.']:st.t==='write'?['pen','Texto enviado!','Os professores vão corrigir e comentar.']:
@@ -1787,7 +1823,7 @@ function advance(){stopAll();P.pos++;if(P.pos>=P.queue.length)return finish();re
 function finish(){const l=Object.assign({},P.l,{unit:findLesson(P.l.id)?.unit}),first=!S.done[l.id];const acc=Math.round(P.total/(P.total+P.errors)*100);
   const xp=(first?10:4)+(P.errors===0?5:0);S.done[l.id]=true;logDay(xp);earn(xp,(first?'Lição: ':'Revisão: ')+l.title);
   const d=today(),y=dkey(addDays(new Date(),-1)),sk0=S.streak;if(S.last!==d){S.streak=S.last===y?S.streak+1:1;S.last=d}save();const STK={prev:sk0,now:S.streak};
-  const secs=(Date.now()-P.t0)/1000;P=null;
+  const secs=(Date.now()-P.t0)/1000;logAct('lesson',l.title,{acc,secs:Math.round(secs),errors:P.errors,xp,city:l.unit?l.unit.city:''});P=null;
   app.innerHTML=`<div class="res"><div class="res-in"><div class="medal ${acc===100?'gold':''}">${ic3(acc===100?'trophy':'star',72)}</div>
    <small class="cap">${esc(l.unit?l.unit.city:'')}${first?'':' · revisão'}</small><h2>Parada <span class="serif">concluída</span></h2><p>${esc(l.title)}</p>
    <div class="kpis"><div class="kpi"><small>Dólares</small><b class="g" id="kx">+$0</b></div><div class="kpi"><small>Precisão</small><b>${acc}%</b></div><div class="kpi"><small>Tempo</small><b>${fmt(secs)}</b></div></div>
@@ -1845,7 +1881,7 @@ function renderBooking(){const days=[...Array(21)].map((_,i)=>dkey(addDays(new D
     if(BK.edit){msg=`Hello! Sou ${S.user}, aluno(a) da twinEnglish. Preciso remarcar minha aula de ${dLabel(BK.edit.date)} às ${BK.edit.time} para ${when}${who}. Tema: ${BK.topic}.`;
       Object.assign(BK.edit,{date:BK.date,time:BK.time,prof:BK.prof,topic:BK.topic,note:BK.note,status:'solicitada'})}
     else{msg=`Hello! Sou ${S.user}, aluno(a) da twinEnglish. Quero marcar uma aula em ${when}${who}. Tema: ${BK.topic}.`;
-      S.classes.push({id:'a'+Date.now(),student:S.user,date:BK.date,time:BK.time,prof:BK.prof,topic:BK.topic,note:BK.note,status:'solicitada',at:Date.now()})}
+      S.classes.push({id:'a'+Date.now(),student:S.user,date:BK.date,time:BK.time,prof:BK.prof,topic:BK.topic,note:BK.note,status:'solicitada',at:Date.now()});logAct('class',BK.topic+' · '+BK.date.split('-').reverse().slice(0,2).join('/')+' '+BK.time)}
     if(BK.note)msg+=' Obs.: '+BK.note;
     save();waOpen(msg);toast(BK.edit?'Remarcação enviada':'Aula solicitada');BK=null;tab='aulas';go(render)}}
 const i0=d=>d===today();
@@ -1956,7 +1992,7 @@ function msList(){const d=Object.keys(S.done).length;return [...MILESTONES.map(m
 function milestoneHit(){return msList().find(m=>m.have>=m.n&&!S.ms[m.id]&&!S.ms['seen'+m.id]&&(S.ms['seen'+m.id]=1))}
 function redeem(id){const r=S.rewards.find(x=>x.id===id);if(!r)return;if(S.coins<r.cost)return (SND.bad(),toast('Faltam '+money(r.cost-S.coins)+' para esta recompensa','loja'));
   if(!confirm(`Trocar ${money(r.cost)} por “${r.name}”?`))return;const code='TW-'+Math.random().toString(36).slice(2,7).toUpperCase();
-  earn(-r.cost,'Resgate: '+r.name);S.redeemed.unshift({...r,code,at:Date.now()});save();SND.fanfare();vib([20,60,20]);
+  earn(-r.cost,'Resgate: '+r.name);logAct('redeem',r.name);S.redeemed.unshift({...r,code,at:Date.now()});save();SND.fanfare();vib([20,60,20]);
   waOpen(`Hello! Sou ${S.user}, aluno(a) da twinEnglish. Quero resgatar a recompensa “${r.name}” (${money(r.cost)}) no app. Código: ${code}.`);toast('Resgate solicitado');renderLoja()}
 function claimMs(id){const m=msList().find(x=>x.id===id);if(!m||m.have<m.n||S.ms[id])return;S.ms[id]=1;earn(m.v,'Marco: '+m.name);SND.coins(5);vib([20,40,20]);toast('+'+money(m.v)+' na carteira','flag');const y=scrollY;renderLoja();scrollTo(0,y)}
 
@@ -1999,7 +2035,7 @@ function bindLoja(){const rr=()=>{const y=scrollY;renderLoja();scrollTo(0,y)};
     const id=b.dataset.it,it=item(id);if(owns(id)){S.av[it.slot]=id;shopTry=null;save();SND.pop();vib(8);return rr()}
     shopTry=shopTry===id?null:id;SND.tap();rr()};
   if($('#untry'))$('#untry').onclick=()=>{shopTry=null;SND.back();rr()};
-  if($('#buy'))$('#buy').onclick=()=>{const it=item(shopTry);if(!it||S.coins<it.cost)return;earn(-it.cost,'Loja: '+it.name);S.owned.push(it.id);S.av[it.slot]=it.id;shopTry=null;save();
+  if($('#buy'))$('#buy').onclick=()=>{const it=item(shopTry);if(!it||S.coins<it.cost)return;earn(-it.cost,'Loja: '+it.name);logAct('buy',it.name+' · '+money(it.cost));S.owned.push(it.id);S.av[it.slot]=it.id;shopTry=null;save();
     SND.fanfare();vib([20,60,20]);confetti();toast(it.name+' é seu!','check');rr();const g=$('#avbig');if(g)g.classList.add('bump')}}
 
 /* ============ indique e ganhe ============ */
@@ -2084,11 +2120,13 @@ function renderConfig(){const c=S.cfg;const seg=(k,opts)=>`<div class="segc" dat
 document.addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;S.av=S.av||avDefault(b.dataset.who);S.av.who=b.dataset.who;save();SND.pop();const y=scrollY;renderPerfil();scrollTo(0,y)});
 /* ============ professor ============ */
 function profTop(){return `<header class="top">${LOGO(26)}<div class="sp"></div>${themeBtn()}<span class="prof-badge">Professor</span></header>`}
-async function renderProf(){applyTheme();$('#app').onclick=null;app.innerHTML=profTop()+`<main class="page" style="padding-bottom:40px"><h2 class="h">Painel dos <span class="serif" style="color:var(--red)">professores</span></h2>
-  <div class="seg">${[['corr','Correções'],['agenda','Agenda'],['cont','Conteúdo']].map(([k,t])=>`<button data-pt="${k}" class="${profTab===k?'on':''}">${t}</button>`).join('')}</div><div id="pb"></div>
+async function renderProf(){applyTheme();$('#app').onclick=null;app.innerHTML=profTop()+`<main class="page" style="padding-bottom:40px"><h2 class="h">Painel dos <span class="serif" style="color:var(--red)">professores</span></h2><p class="sub" style="margin:-6px 0 14px">Acompanhe o que cada aluno está fazendo no app.</p>
+  <div class="seg">${[['alunos','Alunos'],['corr','Correções'],['agenda','Agenda'],['cont','Conteúdo']].map(([k,t])=>`<button data-pt="${k}" class="${profTab===k?'on':''}">${t}</button>`).join('')}</div><div id="pb"></div>
   <button class="link" id="leave">Sair do modo professor</button></main>`;
   $('#leave').onclick=()=>{sessionStorage.removeItem('tw_prof');if(S.user==='Professor'){S.user=null;save()}OB.i=0;go(render)};
   const note=`<div class="note">Versão de demonstração: os dados ficam salvos <b>neste aparelho</b>. Para professor e alunos usarem cada um no seu celular, é preciso ligar o banco de dados online.</div>`;
+  if(profTab==='alunos'){$('#pb').innerHTML=note+await alunosHTML();bindAlunos();return}
+  $('#pb').onclick=null;
   if(profTab==='corr'){const rs=await recAll();const w=rs.filter(r=>r.status!=='ok'),k=rs.filter(r=>r.status==='ok');
     $('#pb').innerHTML=note+`<p class="sub" style="margin-bottom:10px"><b style="color:var(--ink)">${w.length}</b> aguardando correção</p>
      ${[...w,...k].map(r=>`<button class="card rec" data-prec="${r.id}">${r.status==='ok'?tile('check','#3BC45A',18):r.kind==='text'?tile('pen','#E8762C',18):tile('mic','#D6407A',18)}<span class="tx"><b>${esc(r.student)} · ${esc(r.prompt)}</b><small>${r.kind==='text'?'Texto':'Áudio'} · ${esc(r.lesson)} · ${new Date(r.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="pill ${r.status==='ok'?'ok':'wait'}">${r.status==='ok'?'Corrigido':'Corrigir'}</span></button>`).join('')||'<div class="empty">Nenhum envio ainda.</div>'}`}
@@ -2125,6 +2163,63 @@ async function renderProf(){applyTheme();$('#app').onclick=null;app.innerHTML=pr
       steps.push(SP(full,false,'Agora repita a fala:'));
       S.custom.push({id:'x'+Date.now(),kind,title:$('#ft').value.trim(),icon:kind==='music'?'music':'film',steps});save();toast('Atividade adicionada ao mapa');renderProf()}}}
 
+
+/* ============ registro do que o aluno faz ============ */
+function logAct(k,t,x={}){if(!S.user||isProf())return;S.hist=[{k,t,at:Date.now(),...x},...(S.hist||[])].slice(0,250);save()}
+
+/* ============ professor: acompanhar alunos ============ */
+let stuSort='ativos';
+function ago(ts){if(!ts)return 'nunca';const m=(Date.now()-ts)/6e4;if(m<2)return 'agora';if(m<60)return 'há '+Math.round(m)+' min';const h=m/60;if(h<24)return 'há '+Math.round(h)+' h';const d=Math.floor(h/24);return d===1?'ontem':'há '+d+' dias'}
+function students(){try{stash()}catch(e){}const a=accs();return Object.entries(a).filter(([e,u])=>u&&u.data&&u.data.user&&e!==PROF.email).map(([email,u])=>{const d=Object.assign({},blank,u.data);d.cfg=Object.assign({},blank.cfg,d.cfg||{});return {email,d,st:stStats(d)}})}
+function stStats(d){const hist=d.hist||[],les=hist.filter(h=>h.k==='lesson');const tot=allLessons().length,done=Object.keys(d.done||{}).length;
+  const days=Object.keys(d.log||{}).filter(k=>d.log[k]>0).sort();const lastDay=days[days.length-1];
+  const lastAt=Math.max(hist[0]?.at||0,lastDay?new Date(lastDay+'T20:00').getTime():0)||null;
+  const accs=les.map(h=>h.acc).filter(x=>x!=null);const acc=accs.length?Math.round(accs.reduce((a,b)=>a+b,0)/accs.length):null;
+  const y=dkey(addDays(new Date(),-1));const streak=(d.last===today()||d.last===y)?d.streak:0;
+  const w14=[...Array(14)].map((_,i)=>d.log?.[dkey(addDays(new Date(),i-13))]||0);
+  const week=les.filter(h=>h.at>Date.now()-7*864e5).length;const mins=Math.round(les.reduce((a,h)=>a+(h.secs||0),0)/60);
+  const idle=lastAt?Math.floor((Date.now()-lastAt)/864e5):null;
+  return {tot,done,pc:tot?Math.round(done/tot*100):0,lastAt,acc,streak,w14,week,mins,idle,activeToday:d.log?.[today()]>0}}
+function stuAv(d,sz=48){const st=`width:${sz}px;height:${sz}px;font-size:${sz/2.5}px`;
+  if(d.cfg.photo)return `<span class="av" style="${st}"><img src="${d.cfg.photo}" alt=""></span>`;
+  if(d.av)return `<span class="av avx" style="${st}">${avSVG(d.av)}</span>`;return `<span class="av" style="${st}">${esc((d.user||'?')[0].toUpperCase())}</span>`}
+function stuPill(s){if(s.activeToday)return '<span class="pill ok">Estudou hoje</span>';if(s.idle===null)return '<span class="pill">Ainda não começou</span>';
+  if(s.idle>=3)return `<span class="pill bad">Sumido ${ago(s.lastAt)}</span>`;return `<span class="pill wait">Ativo ${ago(s.lastAt)}</span>`}
+function bars14(w){const mx=Math.max(10,...w);return `<span class="b14">${w.map((v,i)=>`<i style="height:${v?Math.max(14,v/mx*100):6}%" class="${v?'on':''}${i===13?' td':''}"></i>`).join('')}</span>`}
+async function alunosHTML(){const all=students();const rs=await recAll();const pend=rs.filter(r=>r.status!=='ok');
+  const act=all.filter(x=>x.st.activeToday).length,wk=all.filter(x=>x.st.idle!==null&&x.st.idle<7).length,sum=all.filter(x=>x.st.idle!==null&&x.st.idle>=3).length;
+  const srt={ativos:(a,b)=>(b.st.lastAt||0)-(a.st.lastAt||0),sumidos:(a,b)=>(b.st.idle??999)-(a.st.idle??999),nome:(a,b)=>a.d.user.localeCompare(b.d.user),progresso:(a,b)=>b.st.done-a.st.done}[stuSort];
+  return `<div class="mkpis"><div class="mkc">${ic3('perfil',34)}<b>${all.length}</b><small>Alunos</small></div><div class="mkc">${ic3('flame',34)}<b>${act}</b><small>Estudaram hoje</small></div>
+    <div class="mkc">${ic3('check',34)}<b>${wk}</b><small>Ativos na semana</small></div><div class="mkc ${sum?'warn':''}">${ic3('bell',34)}<b>${sum}</b><small>Sumidos 3+ dias</small></div>
+    <button class="mkc" data-pt="corr">${ic3('mic',34)}<b>${pend.length}</b><small>Para corrigir</small></button></div>
+   <div class="chips stsort">${[['ativos','Mais recentes'],['sumidos','Sumidos'],['progresso','Progresso'],['nome','Nome']].map(([k,t])=>`<button data-ss="${k}" class="${stuSort===k?'on':''}">${t}</button>`).join('')}</div>
+   ${all.sort(srt).map(({email,d,st})=>`<button class="card stu" data-stu="${esc(email)}">${stuAv(d,52)}<span class="stu-tx"><b>${esc(d.user)}</b><small>${esc(email)}</small>
+     <span class="stu-m"><span>${ic3('flame',18)} ${st.streak}</span><span>${ic3('book',18)} ${st.done}/${st.tot}</span><span>${ic3('target',18)} ${st.acc===null?'–':st.acc+'%'}</span><span>${ic3('coin',18)} ${d.coins}</span></span>
+     <span class="mini"><i style="width:${st.pc}%"></i></span></span><span class="stu-r">${stuPill(st)}${bars14(st.w14)}</span></button>`).join('')||`<div class="empty">Nenhum aluno com conta neste aparelho ainda.</div>`}`}
+function bindAlunos(){$('#pb').onclick=e=>{const s=e.target.closest('[data-ss]');if(s){SND.tap();stuSort=s.dataset.ss;renderProf();return}
+  const b=e.target.closest('[data-stu]');if(b){SND.next();go(()=>renderAluno(b.dataset.stu))}}}
+const ACT_IC={lesson:'book',rec:'mic',text:'pen',buy:'loja',class:'plano',login:'home',redeem:'gift'};
+async function renderAluno(email){applyTheme();scrollTo(0,0);const u=accs()[email];if(!u||!u.data)return renderProf();
+  const d=Object.assign({},blank,u.data);d.cfg=Object.assign({},blank.cfg,d.cfg||{});const st=stStats(d);
+  const rs=(await recAll()).filter(r=>r.student===d.user);const hist=(d.hist||[]);
+  const units=skills().filter(s=>s.lessons.length).map(s=>{const k=s.lessons.filter(l=>d.done[l.id]).length;return `<div class="prow">${ic3(s.icon,24)}<span style="flex:1"><b>${esc(s.city)} · ${esc(s.name)}</b><span class="mini"><i style="width:${k/s.lessons.length*100}%;background:${s.color}"></i></span></span><small>${k}/${s.lessons.length}</small></div>`}).join('');
+  const nc=(d.classes||[]).filter(c=>c.status!=='cancelada'&&classAt(c)>new Date()).sort((a,b)=>classAt(a)-classAt(b));
+  const wa=(d.cfg.phone||'').replace(/\D/g,'');
+  app.innerHTML=profTop()+`<main class="page" style="padding-bottom:40px">
+   <button class="link" id="stb" style="display:flex;align-items:center;gap:6px;margin:0 0 12px">${ic('left',18,2.2)} Todos os alunos</button>
+   <div class="stu-h">${stuAv(d,84)}<div><h2>${esc(d.user)}</h2><small>${esc(email)}</small><div style="margin-top:8px">${stuPill(st)}</div></div></div>
+   ${wa?`<a class="b b-ghost" style="margin:14px 0 4px" target="_blank" rel="noopener" href="https://wa.me/${wa}">${ic('wa',18,2)} Mandar mensagem no WhatsApp</a>`:''}
+   <div class="mkpis" style="margin-top:14px"><div class="mkc">${ic3('flame',32)}<b>${st.streak}</b><small>Ofensiva</small></div><div class="mkc">${ic3('book',32)}<b>${st.done}/${st.tot}</b><small>Lições feitas</small></div>
+    <div class="mkc">${ic3('target',32)}<b>${st.acc===null?'–':st.acc+'%'}</b><small>Precisão média</small></div><div class="mkc">${ic3('clock',32)}<b>${st.mins} min</b><small>Tempo nas lições</small></div>
+    <div class="mkc">${ic3('coin',32)}<b>${d.coins}</b><small>Mini dólares</small></div></div>
+   <div class="card"><small class="cap">Últimos 14 dias</small><div class="b14 big">${st.w14.map((v,i)=>`<i style="height:${v?Math.max(12,v/Math.max(10,...st.w14)*100):5}%" class="${v?'on':''}${i===13?' td':''}" title="${v} pontos"></i>`).join('')}</div>
+    <div class="b14l"><span>${new Date(+addDays(new Date(),-13)).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><span>hoje</span></div></div>
+   <div class="card"><small class="cap">Progresso por unidade</small>${units}</div>
+   ${rs.length?`<div class="card"><small class="cap">Gravações e textos (${rs.filter(r=>r.status!=='ok').length} para corrigir)</small>${rs.map(r=>`<button class="arow" data-prec="${r.id}">${ic3(r.kind==='text'?'pen':'mic',26)}<span class="tx"><b>${esc(r.prompt)}</b><small>${esc(r.lesson)} · ${ago(r.at)}</small></span><span class="pill ${r.status==='ok'?'ok':'wait'}">${r.status==='ok'?'Corrigido':'Corrigir'}</span></button>`).join('')}</div>`:''}
+   ${nc.length?`<div class="card"><small class="cap">Próximas aulas</small>${nc.map(c=>`<div class="arow">${ic3('plano',26)}<span class="tx"><b>${c.date.split('-').reverse().slice(0,2).join('/')} · ${c.time}</b><small>${esc(c.topic)} · ${esc(c.prof)} · ${esc(c.status)}</small></span></div>`).join('')}</div>`:''}
+   <div class="card"><small class="cap">Atividade recente</small>${hist.length?`<ol class="tl">${hist.slice(0,40).map(h=>`<li>${ic3(ACT_IC[h.k]||'spark',26)}<span class="tx"><b>${esc(h.t)}</b><small>${h.k==='lesson'?`Lição · ${h.acc}% de acerto · ${fmt(h.secs||0)}${h.errors?` · ${h.errors} erro${h.errors>1?'s':''}`:''}`:({rec:'Enviou gravação',text:'Enviou texto',buy:'Comprou na loja',class:'Pediu aula',login:'Acesso',redeem:'Resgatou recompensa'})[h.k]||''} · ${ago(h.at)}</small></span></li>`).join('')}</ol>`:'<div class="empty">Nenhuma atividade registrada ainda.</div>'}</div>
+  </main>`;
+  $('#stb').onclick=()=>{SND.back();go(renderProf,'b')}}
 /* ============ eventos globais ============ */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-les],[data-rec],[data-prec],[data-pt],[data-delc],[data-drawer],[data-close],[data-book],[data-resched],[data-cancel],[data-ics],[data-skill],[data-f],[data-profin],[data-login],[data-chest],[data-redeem],[data-ms],[data-theme]');if(!t)return;
   const d=t.dataset;
