@@ -10,16 +10,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F6F8;--surface:#fff;--surface2:#F1F3F6;--ink:#0B1220;--muted:#667085;--hair:rgba(16,24,40,.08);--line:#E4E7EC;
- --red:#D9534F;--red-dk:#C0433F;--blue:#7CC4EC;--blue-dk:#2C7DB0;--green:#22A35C;--green-dk:#18804A;--gold:#E8A317;
+ --red:#D9534F;--red-dk:#C0433F;--blue:#7CC4EC;--blue-dk:#2C7DB0;--green:#1CB0F6;--green-dk:#1287C4;--gold:#FFB21A;--ok:#3BC45A;--ok-dk:#279A42;--coin:#E58A00;
  --sh:0 1px 2px rgba(16,24,40,.04),0 2px 8px -2px rgba(16,24,40,.06);--sh2:0 12px 32px -12px rgba(16,24,40,.22);
  --ease:cubic-bezier(.2,.8,.2,1);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top);--r:18px}
 body.dark{--bg:#0B0E14;--surface:#141922;--surface2:#1B212C;--ink:#EEF1F6;--muted:#98A2B3;--hair:rgba(255,255,255,.07);--line:#262D3A;--sh:none;--sh2:0 16px 40px -14px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:15px}
+body{font-family:"Nunito","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;line-height:1.5;font-size:15px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input,textarea,select{font:inherit;font-size:16px;color:inherit}
 a{color:inherit}
@@ -51,12 +51,12 @@ body.dark .lw i{color:var(--blue)}
 @keyframes spz{0%{transform:scale(.92)}60%{transform:scale(1)}100%{transform:scale(1.02)}}
 
 /* botões */
-.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 20px;border-radius:14px;font-weight:700;font-size:1rem;transition:transform .15s var(--ease),background .2s,opacity .2s;text-decoration:none}
-.b:active{transform:scale(.98)}
-.b-red{background:var(--red);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 16px -8px rgba(217,83,79,.8)}
-.b-green{background:var(--green);color:#fff;box-shadow:0 6px 16px -8px rgba(34,163,92,.8)}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 20px;border-radius:16px;font-weight:800;letter-spacing:.02em;font-size:1rem;transition:transform .15s var(--ease),background .2s,opacity .2s;text-decoration:none}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.b-red{background:#FF5A52;color:#fff;box-shadow:0 4px 0 #D63F38}
+.b-green{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-dk)}
 .b-ink{background:var(--ink);color:var(--bg)}
-.b-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.b-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
 .b.sm{width:auto;padding:9px 14px;font-size:.88rem;border-radius:11px}
 .b:disabled{background:var(--surface2);color:var(--muted);box-shadow:none;cursor:default}
 .b:disabled:active{transform:none}
@@ -114,7 +114,7 @@ body.dw .drawer{transform:none}body.dw .drawer-bg{opacity:1;visibility:visible}b
 .dw-menu span{margin-left:auto;color:var(--muted);font-size:.8rem}
 
 /* blocos */
-.card{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
 .h{font-size:1.55rem;letter-spacing:-.03em;margin:8px 0 4px;line-height:1.2}
 .h3{font-size:1rem;letter-spacing:-.01em;margin:22px 2px 10px}
 .sub{color:var(--muted);margin-bottom:16px;font-size:.94rem}
@@ -124,7 +124,7 @@ body.dw .drawer{transform:none}body.dw .drawer-bg{opacity:1;visibility:visible}b
 .note{font-size:.84rem;color:var(--ink);background:rgba(232,163,23,.1);border:1px solid rgba(232,163,23,.25);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .note.ok{background:rgba(34,163,92,.1);border-color:rgba(34,163,92,.25)}
 .pill{font-size:.7rem;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;background:var(--surface2);color:var(--muted)}
-.pill.wait{background:rgba(232,163,23,.14);color:#A86A00}.pill.ok{background:rgba(34,163,92,.13);color:var(--green-dk)}
+.pill.wait{background:rgba(232,163,23,.14);color:#A86A00}.pill.ok{background:rgba(59,196,90,.15);color:var(--ok-dk)}
 body.dark .pill.wait{color:#F2C14E}body.dark .pill.ok{color:#4CD488}
 .tile{--c:#2C7DB0;width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
 body.dark .tile{background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 70%,#fff)}
@@ -174,7 +174,7 @@ body.dark .thm .tk::before{transform:translateX(26px);background:#3A4354}
 .goal .gr svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .goal .gr circle{fill:none;stroke-width:5}.goal .gr .t{stroke:var(--surface2)}.goal .gr .p{stroke:var(--gold);stroke-linecap:round;transition:stroke-dasharray .8s var(--ease)}
 .goal b{display:block;font-size:1rem}.goal small:last-child{color:var(--muted);font-size:.82rem}
-.cashcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:var(--r);padding:14px 16px;color:#fff;background:linear-gradient(135deg,#22A35C,#157544)}
+.cashcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:var(--r);padding:14px 16px;color:#fff;background:linear-gradient(135deg,#FFB21A,#FF7A1A);box-shadow:0 4px 0 #D9620A}
 .cashcard small{font-size:.72rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
 .cashcard b{font-size:1.6rem;letter-spacing:-.03em;line-height:1.2}
 .cashcard span{display:flex;align-items:center;gap:2px;font-size:.78rem;opacity:.9;margin-top:auto}
@@ -242,7 +242,7 @@ body.dark .city-h{background:linear-gradient(180deg,color-mix(in srgb,var(--uc) 
 .chest-pop.out{opacity:0}
 @keyframes fade{from{opacity:0}}
 .cp{text-align:center;padding:28px 44px;border-radius:26px;background:var(--surface);box-shadow:var(--sh2);animation:pop .45s var(--ease)}
-.cp .big{color:var(--gold);display:grid;place-items:center;animation:wig .9s 2}.cp b{display:block;font-size:2.1rem;color:var(--green);letter-spacing:-.03em}.cp small{color:var(--muted);font-weight:600}
+.cp .big{color:var(--gold);display:grid;place-items:center;animation:wig .9s 2}.cp b{display:block;font-size:2.1rem;color:var(--coin);letter-spacing:-.03em}.cp small{color:var(--muted);font-weight:600}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 
 /* lição */
@@ -256,9 +256,9 @@ body.dark .city-h{background:linear-gradient(180deg,color-mix(in srgb,var(--uc) 
 .lb .k{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
 .lb h3{font-size:1.4rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px}
 .opts{display:grid;gap:10px;margin-top:auto}
-.opt{width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;font-size:1rem;background:var(--surface);transition:border-color .15s,background .15s}
+.opt{width:100%;text-align:left;padding:15px 16px;border-radius:16px;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:600;font-size:1rem;background:var(--surface);transition:border-color .15s,background .15s}
 .opt.sel{border-color:var(--blue-dk);background:color-mix(in srgb,var(--blue-dk) 9%,var(--surface));color:var(--blue-dk)}
-.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--surface));color:var(--green-dk)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--green-dk)}
 .opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--surface));color:var(--red-dk)}
 body.dark .opt.sel{color:var(--blue)}body.dark .opt.right{color:#4CD488}body.dark .opt.wrong{color:#FF8A86}
 .say{display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -277,7 +277,7 @@ textarea.ans:focus{border-color:var(--blue-dk)}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match .col{display:grid;gap:10px}
 .mt{padding:15px 10px;border-radius:14px;border:1.5px solid var(--line);font-weight:600;text-align:center;background:var(--surface);transition:.15s}
 .mt.sel{border-color:var(--blue-dk);color:var(--blue-dk);background:color-mix(in srgb,var(--blue-dk) 9%,var(--surface))}
-.mt.ok{opacity:.35;border-color:var(--green);color:var(--green-dk);pointer-events:none}
+.mt.ok{opacity:.35;border-color:var(--ok);color:var(--ok-dk);pointer-events:none}
 .mt.bad{animation:shake .35s;border-color:var(--red);color:var(--red)}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .yt{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-bottom:12px}
@@ -299,14 +299,14 @@ textarea.ans:focus{border-color:var(--blue-dk)}
 .heard{background:var(--surface2);border-radius:14px;padding:12px 14px;font-size:.9rem;width:100%}
 .heard b{color:var(--blue-dk)}
 .lf{padding:14px 20px calc(16px + var(--sb));border-top:1px solid var(--hair);background:var(--surface);transition:background .25s}
-.lf.good{background:color-mix(in srgb,var(--green) 12%,var(--surface));border-color:transparent}
+.lf.good{background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-color:transparent}
 .lf.bad{background:color-mix(in srgb,var(--red) 10%,var(--surface));border-color:transparent}
 .fb{display:flex;align-items:center;gap:12px;margin-bottom:12px;animation:up .3s var(--ease)}
 @keyframes up{from{transform:translateY(12px);opacity:0}}
 .fb .e{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:var(--green)}
 .bad .fb .e{background:var(--red)}
 .fb b{display:block;font-size:1.1rem}
-.good .fb b{color:var(--green-dk)}.bad .fb b{color:var(--red-dk)}
+.good .fb b{color:var(--ok-dk)}.bad .fb b{color:var(--red-dk)}
 body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 .fb small{font-size:.9rem}
 
@@ -320,7 +320,7 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:26px 0 18px}
 .kpi{border-radius:16px;background:var(--surface);border:1px solid var(--hair);padding:12px 6px;box-shadow:var(--sh)}
 .kpi small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
-.kpi b{display:block;font-size:1.35rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi b.g{color:var(--green)}
+.kpi b{display:block;font-size:1.35rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi b.g{color:var(--coin)}
 .streak{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#E8762C;margin-bottom:22px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
 .confetti i{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;animation:fall linear forwards}
@@ -388,7 +388,7 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 .wl-n{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:6px}
 .howearn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .howearn>div{border-radius:14px;padding:12px 4px;text-align:center;background:var(--surface);border:1px solid var(--hair);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted)}
-.howearn b{font-size:.86rem;color:var(--green)}.howearn small{font-size:.68rem;font-weight:600;line-height:1.2}
+.howearn b{font-size:.86rem;color:var(--coin)}.howearn small{font-size:.68rem;font-weight:600;line-height:1.2}
 .rw{display:flex;gap:12px;align-items:center;padding:12px 0}
 .rw .tx{flex:1;min-width:0}.rw b{display:block;font-size:.94rem;line-height:1.3}.rw small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
 .rw .falta{font-weight:600;margin-top:3px}
@@ -399,7 +399,7 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 .flag{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);flex:none;color:var(--muted)}
 .msrow.ok .flag{background:color-mix(in srgb,var(--gold) 18%,transparent);color:#C98A00}.msrow.got .flag{background:var(--green);color:#fff}
 .txrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;font-size:.9rem;font-weight:600}
-.txrow small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}.txrow b{color:var(--green);white-space:nowrap}.txrow b.neg{color:var(--red)}
+.txrow small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}.txrow b{color:var(--coin);white-space:nowrap}.txrow b.neg{color:var(--red)}
 
 /* indique, perfil */
 .refhero{text-align:center;padding:10px 10px 18px}
@@ -489,7 +489,7 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 .plan{width:100%;background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:6px 16px;text-align:left;animation:up .5s var(--ease)}
 .pr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:.9rem}.pr+.pr{border-top:1px solid var(--hair)}.pr span{color:var(--muted)}.pr b{text-align:right}
 .bonus{display:flex;align-items:center;gap:12px;margin:4px -6px 10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--green) 10%,var(--surface))}
-.bonus .coin{width:34px;height:34px;font-size:1rem}.bonus b{display:block;color:var(--green)}.bonus small{color:var(--muted);font-size:.8rem}
+.bonus .coin{width:34px;height:34px;font-size:1rem}.bonus b{display:block;color:var(--coin)}.bonus small{color:var(--muted);font-size:.8rem}
 .demo{margin-top:22px;border-radius:16px;padding:14px;background:color-mix(in srgb,var(--blue-dk) 8%,var(--surface));border:1px dashed color-mix(in srgb,var(--blue-dk) 40%,transparent);display:grid;gap:4px}
 .demo b{font-size:.88rem}.demo span{font-size:.84rem;color:var(--muted);word-break:break-all}.demo .b{justify-self:start;margin-top:6px}
 .pg-h{margin-bottom:4px}
@@ -518,7 +518,7 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
  .side-nav button.on{background:color-mix(in srgb,var(--red) 9%,transparent);color:var(--red)}
  .side-nav .dot{position:static;margin-left:auto;border:0}
  .side-foot{margin-top:auto;display:grid;gap:10px}
- .side-w{text-align:left;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(135deg,#22A35C,#157544)}
+ .side-w{text-align:left;border-radius:16px;padding:14px;color:#fff;background:linear-gradient(135deg,#FFB21A,#FF7A1A);box-shadow:0 4px 0 #D9620A}
  .side-w small{display:block;font-size:.7rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}.side-w b{display:block;font-size:1.5rem;letter-spacing:-.03em}
  .side-w span{display:flex;align-items:center;gap:4px;font-size:.8rem;opacity:.92}
  .side-me{display:flex;align-items:center;gap:10px;padding:6px 4px}.side-me>span:not(.av){flex:1;min-width:0}.side-me b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.side-me small{display:block;color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -542,6 +542,14 @@ body.dark .good .fb b{color:#4CD488}body.dark .bad .fb b{color:#FF8A86}
 }
 @media (min-width:1200px){.page{padding:40px 56px 60px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* placa com ícone do tema em cada prédio */
+.stop .sign{position:absolute;left:50%;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--uc);color:#fff;border:2.5px solid var(--surface);box-shadow:0 3px 0 color-mix(in srgb,var(--uc) 60%,#000);z-index:1}
+.stop.lock .sign{background:#AEB9C8;box-shadow:0 3px 0 #8F9AAA}
+.stop .pinm{top:-34px}
+h1,h2,h3,.kick,.stop .lab b{font-family:"Nunito","Plus Jakarta Sans",sans-serif;font-weight:900}
+h1{letter-spacing:-.02em}
+body.dark .card{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -604,6 +612,19 @@ function sfx(ok){ok?SND.ok():SND.bad()}
 
 /* ============ ícones (traço único, 24px) ============ */
 const ICONS={
+ hand:'<path d="M8 13V5.5a1.5 1.5 0 013 0V11M11 10V4a1.5 1.5 0 013 0v7M14 10.5V6a1.5 1.5 0 013 0v8a7 7 0 01-7 7h-.5a6 6 0 01-4.8-2.4L3 15.5a1.6 1.6 0 012.5-2L8 16"/>',
+ food:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>',
+ cup:'<path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 010 5H17M8 3v3M12 3v3"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/>',
+ news:'<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 01-2 2M7 8h7M7 12h7M7 16h4"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 008 0M9 9.5h.01M15 9.5h.01"/>',
+ abc:'<path d="M3 17l3.5-10L10 17M4.2 13.5h4.6M13 7v10h3.5a2.5 2.5 0 000-5H13h3a2.5 2.5 0 000-5z"/>',
+ repeat:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 01-4 4H4"/>',
+ rewind:'<path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/>',
+ piano:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v10M12 4v10M16 4v10M8 14v6M12 14v6M16 14v6"/>',
  map:'<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
  aulas:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
  loja:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
@@ -688,20 +709,42 @@ function isoBox(x,y,w,d,h,col,{lit=0,win=true,roof=null}={}){const P=(px,py,pz)=
       for(let i=0;i<Math.floor(d/5);i++){const on=r()<lit*.8;const py=y+2+i*5;s+=`<polygon points="${[P(x+w,py,z),P(x+w,py+2.6,z),P(x+w,py+2.6,z+3.4),P(x+w,py,z+3.4)].join(' ')}" fill="${on?'#FFD98A':shade(col,-.5)}" opacity="${on?1:.5}"/>`}}}
   return s}
 function isoPlate(x,y,w,d,col,h=4){return isoBox(x,y,w,d,h,col,{win:false})}
+/* paleta alegre das fachadas (estilo cartoon) */
+const FACADES=['#FFE3B8','#FFC9B0','#C4E6FF','#DCCFFF','#FFF09A','#FFCFE0','#BDEFF5'];
+const isoP=(px,py,pz)=>[((px-py)*ISO.c).toFixed(1),((px+py)*ISO.s-pz).toFixed(1)].join(',');
+const poly=(pts,fill,ex='')=>`<polygon points="${pts.map(p=>isoP(...p)).join(' ')}" fill="${fill}" ${ex}/>`;
+/* telhado de duas águas */
+function gable(x,y,w,d,h,col,roof){const r=7;
+  return poly([[x,y,h],[x+w,y,h],[x+w,y+d/2,h+r],[x,y+d/2,h+r]],shade(roof,-.15))+poly([[x+w,y,h],[x+w,y+d,h],[x+w,y+d/2,h+r]],shade(col,-.32))+poly([[x,y+d,h],[x+w,y+d,h],[x+w,y+d/2,h+r],[x,y+d/2,h+r]],roof)}
+/* toldo listrado na fachada da frente */
+function awning(x,y,w,d,z,col){let s='';const n=4,sw=w/n;for(let i=0;i<n;i++){const a=x+i*sw;s+=poly([[a,y+d,z],[a+sw,y+d,z],[a+sw,y+d+4,z-4],[a,y+d+4,z-4]],i%2?'#fff':col)}return s}
 /* skyline de uma cidade (procedural, estável por cidade) */
-function skyline(u,prog){const r=rnd(u.city);const col=u.color;const N=4;let s=isoPlate(-4,-4,N*16+8,N*16+8,'#CBD5E1',5);
+function skyline(u,prog){const r=rnd(u.city);const col=u.color;const N=4;let s=isoPlate(-4,-4,N*16+8,N*16+8,'#DCE6F2',5);
   const cells=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++)cells.push([i,j]);
   cells.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
-  cells.forEach(([i,j],k)=>{const park=r()<.14;const x=i*16+1,y=j*16+1;if(park){s+=isoBox(x,y,14,14,1.5,'#7FBF7F',{win:false});const t=x+7,tt=y+7;s+=isoBox(t-2,tt-2,4,4,7,'#4E9A5B',{win:false,roof:'#6CC07A'});return}
-    const tall=(i+j<=2)?1:0;const h=Math.round(14+r()*30+tall*r()*30);const tone=[col,shade(col,.18),shade(col,-.08),'#94A3B8','#CBD5E1'][Math.floor(r()*5)];
-    s+=isoBox(x+1,y+1,12,12,h,tone,{lit:prog});if(r()<.3)s+=isoBox(x+4,y+4,6,6,h+8,shade(tone,.1),{lit:prog*.6})});
+  cells.forEach(([i,j],k)=>{const park=r()<.14;const x=i*16+1,y=j*16+1;if(park){s+=isoBox(x,y,14,14,1.5,'#9EDC8A',{win:false});const t=x+7,tt=y+7;s+=isoBox(t-2,tt-2,4,4,7,'#5BBE5B',{win:false,roof:'#7ED36F'});return}
+    const tall=(i+j<=2)?1:0;const h=Math.round(14+r()*30+tall*r()*30);const tone=FACADES[Math.floor(r()*FACADES.length)];const roof=r()<.5?col:shade(col,.25);
+    if(h<24&&r()<.5){s+=isoBox(x+1,y+1,12,12,h,tone,{lit:prog,roof:shade(tone,.3)})+gable(x+1,y+1,12,12,h,tone,col);return}
+    s+=isoBox(x+1,y+1,12,12,h,tone,{lit:prog,roof});if(r()<.3)s+=isoBox(x+4,y+4,6,6,h+8,shade(tone,.15),{lit:prog*.6,roof:col})});
   const vb=`${(-(N*16+8)*ISO.c-6).toFixed(0)} -90 ${(2*(N*16+8)*ISO.c+12).toFixed(0)} ${(N*16+8)+100}`;
   return `<svg class="sky" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`}
-/* prédio de uma parada (lição) */
-function stopBuilding(col,i,state){const h=[22,30,26,38,34,44,40][i%7];const c=state==='lock'?'#B8C2D0':col;const lit=state==='done'?.85:state==='cur'?.45:0;
-  let s=isoPlate(-2,-2,24,24,state==='lock'?'#D5DCE5':'#CBD5E1',3)+isoBox(3,3,16,16,h,c,{lit});
-  if(state==='done')s+=`<g transform="translate(${((11-11)*ISO.c).toFixed(1)},${((11+11)*ISO.s-h-2).toFixed(1)})"><path d="M0 0v-16" stroke="${shade(col,-.4)}" stroke-width="1.6"/><path d="M0-16h11l-3 3.5 3 3.5H0z" fill="#F2B42C"/></g>`;
-  return `<svg class="bld" viewBox="-30 -70 60 96" aria-hidden="true">${s}</svg>`}
+/* tipo de prédio de cada parada, pelo tema da lição */
+const THEME={plane:'air',food:'shop',cup:'shop',home:'house',hand:'house',music:'stage',piano:'stage',news:'shop'};
+/* prédio de uma parada (lição); devolve {svg, top} onde top = % da altura onde fica o telhado */
+function stopBuilding(col,i,state,icon){const lock=state==='lock';const th=THEME[icon]||'tower';
+  const face=lock?'#C9D2DE':FACADES[i%FACADES.length];const roof=lock?'#AEB9C8':col;const lit=state==='done'?.85:state==='cur'?.45:0;
+  let s=isoPlate(-2,-2,24,24,lock?'#D5DCE5':'#DCE6F2',3),top;
+  if(th==='air'){
+    s=isoPlate(-2,-2,24,24,lock?'#C2CAD6':'#7D8BA0',3)+poly([[0,9,0.2],[22,9,0.2],[22,10.5,0.2],[0,10.5,0.2]],'#fff','opacity=".7"');
+    s+=isoBox(3,13,4,4,30,lock?face:'#F1F4F8',{win:false,roof:'#E2E8F0'})+isoBox(2,12,6,6,6,lock?face:'#5AA9E6',{win:false,roof:roof}).replace(/<polygon/g,'<polygon transform="translate(0,-30)"');
+    s+=isoBox(8,11,14,10,12,lock?face:'#C4E6FF',{lit,roof})+isoBox(1,19,7,3,6,lock?face:'#E2E8F0',{win:false,roof:shade(roof,.2)});top=38;
+    if(!lock)s+=`<g transform="translate(-28,-66) rotate(-12) scale(1.15)"><path d="M21 15l-8-4V5a1.5 1.5 0 00-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z" fill="#fff" stroke="${shade(col,-.35)}" stroke-width="1.2" stroke-linejoin="round" transform="rotate(90 12 12)"/></g>`}
+  else if(th==='shop'){const h=18;s+=isoBox(3,3,16,16,h,face,{lit,roof})+awning(3,3,16,16,h-5,lock?'#AEB9C8':col);top=(81-h-8)/96*100}
+  else if(th==='house'){const h=16;s+=isoBox(3,3,16,16,h,face,{lit,roof:shade(face,.3)})+gable(3,3,16,16,h,face,roof);top=(81-h-12)/96*100}
+  else if(th==='stage'){const h=20;s+=isoBox(3,3,16,16,h,face,{lit,roof})+poly([[3,19,h+1],[19,19,h+1],[19,19,h-9],[3,19,h-9]],lock?'#AEB9C8':shade(col,-.2))+poly([[5,19.2,h-1],[17,19.2,h-1],[17,19.2,h-8],[5,19.2,h-8]],'#FFD98A');top=(81-h-8)/96*100}
+  else{const h=[26,34,30,40,36,46,42][i%7];s+=isoBox(3,3,16,16,h,face,{lit,roof});if(i%3===1)s+=isoBox(7,7,8,8,h+7,shade(face,.12),{lit:lit*.6,roof});top=(81-h-(i%3===1?14:6))/96*100}
+  if(state==='done')s+=`<g transform="translate(14,-50)"><path d="M0 0v-14" stroke="${shade(col,-.4)}" stroke-width="1.6"/><path d="M0-14h10l-3 3.2 3 3.2H0z" fill="#FFC21A"/></g>`;
+  return {svg:`<svg class="bld" viewBox="-30 -70 60 96" aria-hidden="true">${s}</svg>`,top:Math.max(4,top)}}
 /* ============ gravações e textos (IndexedDB) ============ */
 const dbp=new Promise((res,rej)=>{const r=indexedDB.open('tw_rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('recs',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function tx(mode,fn){const d=await dbp;return new Promise((res,rej)=>{const t=d.transaction('recs',mode);const r=fn(t.objectStore('recs'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
@@ -727,43 +770,43 @@ const P3="Hi team, the client meeting has been moved from Tuesday to Thursday at
 const P4="A new study suggests that people who learn a second language may have a better memory as they get older. Researchers say that practicing for just fifteen minutes a day can already make a difference.";
 
 const SKILLS=[
- {id:'fala',name:'Fala',icon:'mic',color:'#22A35C',city:'New York',country:'Estados Unidos',desc:'Destrave a fala gravando e recebendo correção',lessons:[
-  lesson('f1','Apresente-se','👋','A1',[C('Como dizer “Eu moro em Salvador”?',['I live in Salvador.','I living in Salvador.','I am live in Salvador.']),SP('Hi! My name is Ana. Nice to meet you.'),SP('I live in Salvador, in Brazil.'),SP('I am a teacher. What do you do?'),SP('Tell us your name, where you live and what you do.',true)]),
-  lesson('f2','No restaurante','🍽️','A2',[C('Como pedir a conta?',['Could I have the check, please?','Give me the account.','I want to pay the count.']),SP('Can I see the menu, please?'),SP("I'd like the chicken with rice, please."),SP('Could we have some water, please?'),SP('Could I have the check, please?')]),
-  lesson('f3','No aeroporto','✈️','A2',[C('No check-in, “aisle seat” é…',['Assento do corredor','Assento da janela','Assento do meio']),SP("I'd like an aisle seat, please."),SP('Where is gate twelve?'),SP('How long is the flight?'),SP('I have one bag to check.')]),
-  lesson('f4','No café','☕','A2',[C('Como pedir um café educadamente?',["I'd like a coffee, please.",'Give me coffee.','I want coffee now.']),SP("Hi! I'd like a medium latte, please."),SP('How much is it?')]),
-  lesson('f5','Dando opinião','💬','B1',[C('Qual expressão serve para dar opinião?',['In my opinion,','In my opinion of,','For my opinion,']),SP('In my opinion, learning English opens many doors.'),SP('I totally agree with you.'),SP('I see your point, but I disagree.'),SP('What is your favorite movie and why?',true)]),
-  lesson('f6','Fale sobre você','🎤','B1',[SP('Why do you want to learn English?',true),SP('Describe your perfect weekend.',true)])]},
- {id:'escuta',name:'Escuta',icon:'head',color:'#2C7DB0',city:'London',country:'Inglaterra',desc:'Treine o ouvido sem depender de legenda',lessons:[
-  lesson('e1','Frases do dia a dia','🗨️','A1',[L('How are you today?'),L('See you tomorrow.'),L('What time is it?'),H("I'm running late.",['Estou atrasado.','Estou correndo.','Estou cansado.']),L('Thank you so much!')]),
-  lesson('e2','Números e horas','🕒','A1',[H('fifteen',['15','50','5'],'Ouça e escolha o número'),H('fifty',['50','15','55'],'Ouça e escolha o número'),L("It's half past seven."),H("It's a quarter to nine.",['8:45','9:15','9:45'],'Ouça e escolha o horário'),H('thirteen',['13','30','3'],'Ouça e escolha o número')]),
-  lesson('e3','Inglês falado de verdade','⚡','B1',[L('What do you want to do?'),H("I'm gonna call you later.",['Vou te ligar mais tarde.','Liguei pra você mais cedo.','Você vai me ligar agora?']),L("I don't know what you mean."),H('Wanna grab a coffee?',['Quer tomar um café?','Quer comprar um café?','Você pegou meu café?']),L('Let me think about it.')]),
-  lesson('e4','No trabalho','💼','B1',[L('Can we schedule a meeting for Monday?'),H("I'll send you the report by Friday.",['Vou te mandar o relatório até sexta.','Você manda o relatório na sexta?','Mandei o relatório na sexta.']),L('Sorry, could you repeat that?'),L("Let's keep in touch."),H('The deadline is tomorrow.',['O prazo é amanhã.','A reunião é amanhã.','O chefe chega amanhã.'])])]},
- {id:'leitura',name:'Leitura',icon:'book',color:'#7B61C9',city:'Dublin',country:'Irlanda',desc:'Textos reais com perguntas de interpretação',lessons:[
-  lesson('r1','Mensagem de um amigo','✉️','A1',[R(P1,'Onde Lucas está?',['Em Londres','Em Lisboa','Em Nova York']),R(P1,'Como está o tempo?',['Frio','Quente','Chuvoso e abafado']),R(P1,'O que ele vai fazer amanhã?',['Visitar um museu','Voltar para o Brasil','Ir a um show']),R(P1,'O que ele propõe ao Pedro?',['Uma videochamada no domingo','Um jantar no sábado','Uma viagem juntos']),R(P1,'“Beautiful” significa…',['Bonita','Barulhenta','Enorme'])]),
-  lesson('r2','Anúncio de aluguel','🏠','A2',[R(P2,'Quantos quartos tem o apartamento?',['Um','Dois','Três']),R(P2,'Pode ter animais de estimação?',['Sim','Não','Só gatos']),R(P2,'Pode fumar no apartamento?',['Não','Sim','Só na varanda']),R(P2,'As contas estão incluídas?',['Sim, nos $900','Não, são pagas à parte','Só o Wi-Fi']),R(P2,'“Fully furnished” significa…',['Totalmente mobiliado','Totalmente reformado','Recém-pintado'])]),
-  lesson('r3','E-mail de trabalho','📧','B1',[R(P3,'Para quando a reunião foi movida?',['Quinta, às 10h','Terça, às 10h','Quarta à tarde']),R(P3,'O que a equipe deve fazer?',['Revisar a apresentação','Ligar para o cliente','Cancelar a reunião']),R(P3,'Até quando enviar os comentários?',['Quarta à tarde','Quinta de manhã','Terça à noite']),R(P3,'“Has been moved” significa…',['Foi remarcada','Foi cancelada','Foi confirmada']),R(P3,'Quem escreveu o e-mail?',['Sarah','O cliente','A equipe'])]),
-  lesson('r4','Notícia curta','📰','B1',[R(P4,'O que o estudo sugere?',['Aprender outra língua pode ajudar a memória','Idiomas ficam difíceis depois dos 50','A tecnologia piora a memória']),R(P4,'Quanto tempo de prática por dia é citado?',['15 minutos','50 minutos','1 hora']),R(P4,'“As they get older” significa…',['À medida que envelhecem','Quando ficam mais fortes','Antes de crescer']),R(P4,'“May have” indica…',['Possibilidade','Certeza','Obrigação']),R(P4,'“Researchers” são…',['Pesquisadores','Leitores','Professores'])])]},
- {id:'escrita',name:'Escrita',icon:'pen',color:'#E8762C',city:'Toronto',country:'Canadá',desc:'Escreva em inglês e receba correção',lessons:[
-  lesson('w1','Primeiras frases','📝','A1',[T('Eu gosto de café.',['I like coffee']),T('Ela é minha irmã.',['She is my sister',"She's my sister"]),T('Nós moramos no Brasil.',['We live in Brazil']),B('Onde você trabalha?','Where do you work',['does','working']),W('Escreva 3 frases sobre você: nome, cidade e profissão.',12)]),
-  lesson('w2','Sua rotina','⏰','A2',[T('Eu acordo às sete.',['I wake up at seven','I get up at seven','I wake up at 7','I get up at 7']),T('Ele trabalha de segunda a sexta.',['He works from Monday to Friday','He works Monday to Friday','He works Monday through Friday']),B('Eu nunca bebo café à noite.','I never drink coffee at night',['drinks','in']),T('Você costuma cozinhar?',['Do you usually cook']),W('Descreva um dia normal da sua rotina (4 a 6 frases).',25)]),
-  lesson('w3','E-mails e mensagens','📨','B1',[C('Melhor forma de começar um e-mail formal:',['Dear Mr. Smith,','Hey Smith!','Yo Mr. Smith,']),T('Obrigado pela sua mensagem.',['Thank you for your message','Thanks for your message']),C('Como fechar um e-mail profissional?',['Best regards,','Big kisses,','See ya,']),B('Eu gostaria de marcar uma reunião.','I would like to schedule a meeting',['want','scheduling']),W('Escreva um e-mail curto pedindo para remarcar uma reunião.',25)]),
-  lesson('w4','Texto livre','🖋️','B1',[W('Conte sobre sua última viagem: onde, com quem e o que você fez.',30),W('Qual é o seu objetivo com o inglês? Escreva de 3 a 5 frases.',20),T('Eu estou aprendendo inglês há dois anos.',['I have been learning English for two years',"I've been learning English for two years"]),T('Se eu tivesse tempo, eu viajaria mais.',['If I had time, I would travel more',"If I had time, I'd travel more",'If I had more time, I would travel more']),C('Complete: “I’m looking forward to ___ you.”',['seeing','see','saw'])])]},
- {id:'vocab',name:'Vocabulário',icon:'cards',color:'#D9534F',city:'Sydney',country:'Austrália',desc:'Palavras e expressões que nativos usam',lessons:[
-  lesson('v1','Falsos cognatos','🪤','A2',[M([['actually','na verdade'],['pretend','fingir'],['push','empurrar'],['library','biblioteca']]),C('“I pretend to be sick” significa…',['Eu finjo estar doente','Eu pretendo ficar doente','Eu estou muito doente']),C('“Actually” quer dizer…',['Na verdade','Atualmente','Exatamente']),B('Na verdade, eu gosto de café.','Actually, I like coffee',['Currently,','love']),C('“Push” escrito na porta significa…',['Empurre','Puxe','Pare'])]),
-  lesson('v2','Comida','🍞','A1',[M([['bread','pão'],['cheese','queijo'],['chicken','frango'],['juice','suco']]),C('“Beef” é…',['Carne de boi','Frango','Peixe']),C('Como se diz “colher”?',['spoon','fork','knife']),L('Can you pass me the salt?'),C('“I’m starving” significa…',['Estou morrendo de fome','Estou com sede','Estou cheio'])]),
-  lesson('v3','Phrasal verbs','🔗','B1',[M([['give up','desistir'],['look for','procurar'],['find out','descobrir'],['turn off','desligar']]),C('“Hang out with friends” significa…',['Sair com os amigos','Ligar para os amigos','Ajudar os amigos']),C('“Figure out” significa…',['Entender, descobrir','Desenhar','Calcular o preço']),C('Complete: “Please, ___ your shoes before coming in.”',['take off','take on','take up']),C('“Run out of” significa…',['Ficar sem','Fugir de','Correr atrás de'])]),
-  lesson('v4','Expressões do dia a dia','😎','A2',[C('“It’s a piece of cake” significa…',['É moleza','É um pedaço de bolo','É uma festa']),C('“Break a leg!” se diz para…',['Desejar boa sorte','Avisar de um perigo','Xingar alguém']),C('“I’m on my way” significa…',['Estou a caminho','Estou do meu jeito','Estou no meu lugar']),C('“No worries” significa…',['Sem problemas','Sem chance','Não sei']),M([['hurry up','anda logo'],['never mind','deixa pra lá'],['so far','até agora'],['by the way','a propósito']])])]},
- {id:'gram',name:'Gramática',icon:'puzzle',color:'#475569',city:'Boston',country:'Estados Unidos',desc:'Só o essencial, com muita prática',lessons:[
-  lesson('g1','Verbo to be','🔤','A1',[C('She ___ a doctor.',['is','are','am']),C('We ___ from Brazil.',['are','is','am']),C('I ___ not tired.',['am','is','are']),B('Eles estão em casa.','They are at home',['is','in']),C('___ you ready?',['Are','Is','Am'])]),
-  lesson('g2','Presente simples','🔁','A2',[C('He ___ coffee every morning.',['drinks','drink','drinking']),C('___ she work on Saturdays?',['Does','Do','Is']),C('I ___ like horror movies.',["don't","doesn't",'not']),B('Ela não mora aqui.',"She doesn't live here",["don't",'lives']),C('They ___ to the gym twice a week.',['go','goes','going'])]),
-  lesson('g3','Passado simples','⏪','A2',[C('Yesterday I ___ to the beach.',['went','go','goed']),C('___ you see the game last night?',['Did','Do','Were']),C('She ___ finish her homework.',["didn't","don't","wasn't"]),C('We ___ at home all day.',['were','was','did']),B('Eu comprei um livro novo.','I bought a new book',['buyed','buy'])]),
-  lesson('g4','Present perfect','✅','B1',[C('I ___ never been to Japan.',['have','has','had']),C('She ___ just arrived.',['has','have','is']),C('Have you ever ___ sushi?',['eaten','ate','eat']),C('I have lived here ___ 2019.',['since','for','from']),C('We have known each other ___ ten years.',['for','since','during'])])]},
- {id:'musica',name:'Música',icon:'music',color:'#D6407A',city:'Nashville',country:'Estados Unidos',desc:'Ouça o trecho e complete a letra',lessons:[
-  lesson('m1','Never Gonna Give You Up','🎵','A2',[{t:'clip',kind:'music',yt:'dQw4w9WgXcQ',s:42,e:53,q:'Ouça o refrão e complete',line:'Never gonna give you up, never gonna let you ___',opts:['down','go','up'],a:0},C('“Let you down” significa…',['Te decepcionar','Te colocar no chão','Te deixar ir embora']),SP('Never gonna give you up, never gonna let you down',false,'Cante (ou fale) o trecho:')]),
-  lesson('m2','Bohemian Rhapsody','🎹','B1',[{t:'clip',kind:'music',yt:'fJ9rUzIMcZQ',s:0,e:16,q:'Ouça o começo e complete',line:'Is this the real life? Is this just ___?',opts:['fantasy','a dream','a game'],a:0},C('“Is this just fantasy?” significa…',['Isso é só fantasia?','Isso é uma festa?','Isso é muito fácil?'])]),
-  lesson('m3','Shape of You','🎶','A2',[{t:'clip',kind:'music',yt:'JGwWNGJdvx8',s:8,e:20,q:'Ouça e complete',line:"The club isn't the best place to find a ___",opts:['lover','friend','job'],a:0},C('“The best place to find” significa…',['O melhor lugar para encontrar','O último lugar para procurar','O lugar mais bonito para ver'])])]},
- {id:'filmes',name:'Filmes e séries',icon:'film',color:'#0E7490',city:'Los Angeles',country:'Estados Unidos',desc:'Cenas escolhidas pelos professores',lessons:[]}
+ {id:'fala',name:'Fala',icon:'mic',color:'#FF6B4A',city:'New York',country:'Estados Unidos',desc:'Destrave a fala gravando e recebendo correção',lessons:[
+  lesson('f1','Apresente-se','hand','A1',[C('Como dizer “Eu moro em Salvador”?',['I live in Salvador.','I living in Salvador.','I am live in Salvador.']),SP('Hi! My name is Ana. Nice to meet you.'),SP('I live in Salvador, in Brazil.'),SP('I am a teacher. What do you do?'),SP('Tell us your name, where you live and what you do.',true)]),
+  lesson('f2','No restaurante','food','A2',[C('Como pedir a conta?',['Could I have the check, please?','Give me the account.','I want to pay the count.']),SP('Can I see the menu, please?'),SP("I'd like the chicken with rice, please."),SP('Could we have some water, please?'),SP('Could I have the check, please?')]),
+  lesson('f3','No aeroporto','plane','A2',[C('No check-in, “aisle seat” é…',['Assento do corredor','Assento da janela','Assento do meio']),SP("I'd like an aisle seat, please."),SP('Where is gate twelve?'),SP('How long is the flight?'),SP('I have one bag to check.')]),
+  lesson('f4','No café','cup','A2',[C('Como pedir um café educadamente?',["I'd like a coffee, please.",'Give me coffee.','I want coffee now.']),SP("Hi! I'd like a medium latte, please."),SP('How much is it?')]),
+  lesson('f5','Dando opinião','chat','B1',[C('Qual expressão serve para dar opinião?',['In my opinion,','In my opinion of,','For my opinion,']),SP('In my opinion, learning English opens many doors.'),SP('I totally agree with you.'),SP('I see your point, but I disagree.'),SP('What is your favorite movie and why?',true)]),
+  lesson('f6','Fale sobre você','mic','B1',[SP('Why do you want to learn English?',true),SP('Describe your perfect weekend.',true)])]},
+ {id:'escuta',name:'Escuta',icon:'head',color:'#1CB0F6',city:'London',country:'Inglaterra',desc:'Treine o ouvido sem depender de legenda',lessons:[
+  lesson('e1','Frases do dia a dia','chat','A1',[L('How are you today?'),L('See you tomorrow.'),L('What time is it?'),H("I'm running late.",['Estou atrasado.','Estou correndo.','Estou cansado.']),L('Thank you so much!')]),
+  lesson('e2','Números e horas','clock','A1',[H('fifteen',['15','50','5'],'Ouça e escolha o número'),H('fifty',['50','15','55'],'Ouça e escolha o número'),L("It's half past seven."),H("It's a quarter to nine.",['8:45','9:15','9:45'],'Ouça e escolha o horário'),H('thirteen',['13','30','3'],'Ouça e escolha o número')]),
+  lesson('e3','Inglês falado de verdade','bolt','B1',[L('What do you want to do?'),H("I'm gonna call you later.",['Vou te ligar mais tarde.','Liguei pra você mais cedo.','Você vai me ligar agora?']),L("I don't know what you mean."),H('Wanna grab a coffee?',['Quer tomar um café?','Quer comprar um café?','Você pegou meu café?']),L('Let me think about it.')]),
+  lesson('e4','No trabalho','brief','B1',[L('Can we schedule a meeting for Monday?'),H("I'll send you the report by Friday.",['Vou te mandar o relatório até sexta.','Você manda o relatório na sexta?','Mandei o relatório na sexta.']),L('Sorry, could you repeat that?'),L("Let's keep in touch."),H('The deadline is tomorrow.',['O prazo é amanhã.','A reunião é amanhã.','O chefe chega amanhã.'])])]},
+ {id:'leitura',name:'Leitura',icon:'book',color:'#9B6BFF',city:'Dublin',country:'Irlanda',desc:'Textos reais com perguntas de interpretação',lessons:[
+  lesson('r1','Mensagem de um amigo','mail','A1',[R(P1,'Onde Lucas está?',['Em Londres','Em Lisboa','Em Nova York']),R(P1,'Como está o tempo?',['Frio','Quente','Chuvoso e abafado']),R(P1,'O que ele vai fazer amanhã?',['Visitar um museu','Voltar para o Brasil','Ir a um show']),R(P1,'O que ele propõe ao Pedro?',['Uma videochamada no domingo','Um jantar no sábado','Uma viagem juntos']),R(P1,'“Beautiful” significa…',['Bonita','Barulhenta','Enorme'])]),
+  lesson('r2','Anúncio de aluguel','home','A2',[R(P2,'Quantos quartos tem o apartamento?',['Um','Dois','Três']),R(P2,'Pode ter animais de estimação?',['Sim','Não','Só gatos']),R(P2,'Pode fumar no apartamento?',['Não','Sim','Só na varanda']),R(P2,'As contas estão incluídas?',['Sim, nos $900','Não, são pagas à parte','Só o Wi-Fi']),R(P2,'“Fully furnished” significa…',['Totalmente mobiliado','Totalmente reformado','Recém-pintado'])]),
+  lesson('r3','E-mail de trabalho','mail','B1',[R(P3,'Para quando a reunião foi movida?',['Quinta, às 10h','Terça, às 10h','Quarta à tarde']),R(P3,'O que a equipe deve fazer?',['Revisar a apresentação','Ligar para o cliente','Cancelar a reunião']),R(P3,'Até quando enviar os comentários?',['Quarta à tarde','Quinta de manhã','Terça à noite']),R(P3,'“Has been moved” significa…',['Foi remarcada','Foi cancelada','Foi confirmada']),R(P3,'Quem escreveu o e-mail?',['Sarah','O cliente','A equipe'])]),
+  lesson('r4','Notícia curta','news','B1',[R(P4,'O que o estudo sugere?',['Aprender outra língua pode ajudar a memória','Idiomas ficam difíceis depois dos 50','A tecnologia piora a memória']),R(P4,'Quanto tempo de prática por dia é citado?',['15 minutos','50 minutos','1 hora']),R(P4,'“As they get older” significa…',['À medida que envelhecem','Quando ficam mais fortes','Antes de crescer']),R(P4,'“May have” indica…',['Possibilidade','Certeza','Obrigação']),R(P4,'“Researchers” são…',['Pesquisadores','Leitores','Professores'])])]},
+ {id:'escrita',name:'Escrita',icon:'pen',color:'#FF9F1C',city:'Toronto',country:'Canadá',desc:'Escreva em inglês e receba correção',lessons:[
+  lesson('w1','Primeiras frases','pen','A1',[T('Eu gosto de café.',['I like coffee']),T('Ela é minha irmã.',['She is my sister',"She's my sister"]),T('Nós moramos no Brasil.',['We live in Brazil']),B('Onde você trabalha?','Where do you work',['does','working']),W('Escreva 3 frases sobre você: nome, cidade e profissão.',12)]),
+  lesson('w2','Sua rotina','clock','A2',[T('Eu acordo às sete.',['I wake up at seven','I get up at seven','I wake up at 7','I get up at 7']),T('Ele trabalha de segunda a sexta.',['He works from Monday to Friday','He works Monday to Friday','He works Monday through Friday']),B('Eu nunca bebo café à noite.','I never drink coffee at night',['drinks','in']),T('Você costuma cozinhar?',['Do you usually cook']),W('Descreva um dia normal da sua rotina (4 a 6 frases).',25)]),
+  lesson('w3','E-mails e mensagens','mail','B1',[C('Melhor forma de começar um e-mail formal:',['Dear Mr. Smith,','Hey Smith!','Yo Mr. Smith,']),T('Obrigado pela sua mensagem.',['Thank you for your message','Thanks for your message']),C('Como fechar um e-mail profissional?',['Best regards,','Big kisses,','See ya,']),B('Eu gostaria de marcar uma reunião.','I would like to schedule a meeting',['want','scheduling']),W('Escreva um e-mail curto pedindo para remarcar uma reunião.',25)]),
+  lesson('w4','Texto livre','pen','B1',[W('Conte sobre sua última viagem: onde, com quem e o que você fez.',30),W('Qual é o seu objetivo com o inglês? Escreva de 3 a 5 frases.',20),T('Eu estou aprendendo inglês há dois anos.',['I have been learning English for two years',"I've been learning English for two years"]),T('Se eu tivesse tempo, eu viajaria mais.',['If I had time, I would travel more',"If I had time, I'd travel more",'If I had more time, I would travel more']),C('Complete: “I’m looking forward to ___ you.”',['seeing','see','saw'])])]},
+ {id:'vocab',name:'Vocabulário',icon:'cards',color:'#FF4B8B',city:'Sydney',country:'Austrália',desc:'Palavras e expressões que nativos usam',lessons:[
+  lesson('v1','Falsos cognatos','puzzle','A2',[M([['actually','na verdade'],['pretend','fingir'],['push','empurrar'],['library','biblioteca']]),C('“I pretend to be sick” significa…',['Eu finjo estar doente','Eu pretendo ficar doente','Eu estou muito doente']),C('“Actually” quer dizer…',['Na verdade','Atualmente','Exatamente']),B('Na verdade, eu gosto de café.','Actually, I like coffee',['Currently,','love']),C('“Push” escrito na porta significa…',['Empurre','Puxe','Pare'])]),
+  lesson('v2','Comida','food','A1',[M([['bread','pão'],['cheese','queijo'],['chicken','frango'],['juice','suco']]),C('“Beef” é…',['Carne de boi','Frango','Peixe']),C('Como se diz “colher”?',['spoon','fork','knife']),L('Can you pass me the salt?'),C('“I’m starving” significa…',['Estou morrendo de fome','Estou com sede','Estou cheio'])]),
+  lesson('v3','Phrasal verbs','link','B1',[M([['give up','desistir'],['look for','procurar'],['find out','descobrir'],['turn off','desligar']]),C('“Hang out with friends” significa…',['Sair com os amigos','Ligar para os amigos','Ajudar os amigos']),C('“Figure out” significa…',['Entender, descobrir','Desenhar','Calcular o preço']),C('Complete: “Please, ___ your shoes before coming in.”',['take off','take on','take up']),C('“Run out of” significa…',['Ficar sem','Fugir de','Correr atrás de'])]),
+  lesson('v4','Expressões do dia a dia','smile','A2',[C('“It’s a piece of cake” significa…',['É moleza','É um pedaço de bolo','É uma festa']),C('“Break a leg!” se diz para…',['Desejar boa sorte','Avisar de um perigo','Xingar alguém']),C('“I’m on my way” significa…',['Estou a caminho','Estou do meu jeito','Estou no meu lugar']),C('“No worries” significa…',['Sem problemas','Sem chance','Não sei']),M([['hurry up','anda logo'],['never mind','deixa pra lá'],['so far','até agora'],['by the way','a propósito']])])]},
+ {id:'gram',name:'Gramática',icon:'puzzle',color:'#3D7BFF',city:'Boston',country:'Estados Unidos',desc:'Só o essencial, com muita prática',lessons:[
+  lesson('g1','Verbo to be','abc','A1',[C('She ___ a doctor.',['is','are','am']),C('We ___ from Brazil.',['are','is','am']),C('I ___ not tired.',['am','is','are']),B('Eles estão em casa.','They are at home',['is','in']),C('___ you ready?',['Are','Is','Am'])]),
+  lesson('g2','Presente simples','repeat','A2',[C('He ___ coffee every morning.',['drinks','drink','drinking']),C('___ she work on Saturdays?',['Does','Do','Is']),C('I ___ like horror movies.',["don't","doesn't",'not']),B('Ela não mora aqui.',"She doesn't live here",["don't",'lives']),C('They ___ to the gym twice a week.',['go','goes','going'])]),
+  lesson('g3','Passado simples','rewind','A2',[C('Yesterday I ___ to the beach.',['went','go','goed']),C('___ you see the game last night?',['Did','Do','Were']),C('She ___ finish her homework.',["didn't","don't","wasn't"]),C('We ___ at home all day.',['were','was','did']),B('Eu comprei um livro novo.','I bought a new book',['buyed','buy'])]),
+  lesson('g4','Present perfect','check','B1',[C('I ___ never been to Japan.',['have','has','had']),C('She ___ just arrived.',['has','have','is']),C('Have you ever ___ sushi?',['eaten','ate','eat']),C('I have lived here ___ 2019.',['since','for','from']),C('We have known each other ___ ten years.',['for','since','during'])])]},
+ {id:'musica',name:'Música',icon:'music',color:'#E040C8',city:'Nashville',country:'Estados Unidos',desc:'Ouça o trecho e complete a letra',lessons:[
+  lesson('m1','Never Gonna Give You Up','music','A2',[{t:'clip',kind:'music',yt:'dQw4w9WgXcQ',s:42,e:53,q:'Ouça o refrão e complete',line:'Never gonna give you up, never gonna let you ___',opts:['down','go','up'],a:0},C('“Let you down” significa…',['Te decepcionar','Te colocar no chão','Te deixar ir embora']),SP('Never gonna give you up, never gonna let you down',false,'Cante (ou fale) o trecho:')]),
+  lesson('m2','Bohemian Rhapsody','piano','B1',[{t:'clip',kind:'music',yt:'fJ9rUzIMcZQ',s:0,e:16,q:'Ouça o começo e complete',line:'Is this the real life? Is this just ___?',opts:['fantasy','a dream','a game'],a:0},C('“Is this just fantasy?” significa…',['Isso é só fantasia?','Isso é uma festa?','Isso é muito fácil?'])]),
+  lesson('m3','Shape of You','music','A2',[{t:'clip',kind:'music',yt:'JGwWNGJdvx8',s:8,e:20,q:'Ouça e complete',line:"The club isn't the best place to find a ___",opts:['lover','friend','job'],a:0},C('“The best place to find” significa…',['O melhor lugar para encontrar','O último lugar para procurar','O lugar mais bonito para ver'])])]},
+ {id:'filmes',name:'Filmes e séries',icon:'film',color:'#14B5C8',city:'Los Angeles',country:'Estados Unidos',desc:'Cenas escolhidas pelos professores',lessons:[]}
 ];
 function skills(){const u=SKILLS.map(x=>({...x,lessons:[...x.lessons]}));
   S.custom.forEach(c=>{const k=u.find(x=>x.id===(c.kind==='music'?'musica':'filmes'));k&&k.lessons.push({lvl:'',...c})});return u}
@@ -884,10 +927,10 @@ function bindOnb(st){
       tab='trilha';render();setTimeout(()=>toast('Conta criada. Boa viagem, '+S.user.split(' ')[0]+'!'),400)};
     return}
   if(c&&!c.onclick)c.onclick=()=>obGo(1)}
-function tourMap(){const pins=[[18,62],[38,40],[58,58],[78,34],[66,78],[30,84]];return `<svg viewBox="0 0 100 100" class="tmap"><path d="M18 62C28 48 30 42 38 40S52 60 58 58 70 30 78 34 74 74 66 78 40 90 30 84" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" opacity=".5"/>${pins.map(([x,y],i)=>`<g class="tp" style="--d:${i*.12}s" transform="translate(${x} ${y})"><circle r="5.5" fill="${['#22A35C','#2C7DB0','#7B61C9','#E8762C','#D9534F','#D6407A'][i]}"/><circle r="2" fill="#fff"/></g>`).join('')}</svg>`}
+function tourMap(){const pins=[[18,62],[38,40],[58,58],[78,34],[66,78],[30,84]];return `<svg viewBox="0 0 100 100" class="tmap"><path d="M18 62C28 48 30 42 38 40S52 60 58 58 70 30 78 34 74 74 66 78 40 90 30 84" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" opacity=".5"/>${pins.map(([x,y],i)=>`<g class="tp" style="--d:${i*.12}s" transform="translate(${x} ${y})"><circle r="5.5" fill="${['#FF9F1C','#2C7DB0','#7B61C9','#E8762C','#D9534F','#D6407A'][i]}"/><circle r="2" fill="#fff"/></g>`).join('')}</svg>`}
 function tourWave(){const b=Array.from({length:34},(_,i)=>.25+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*.75);return `<div class="twave">${b.map((v,i)=>`<i style="height:${v*100}%;--d:${i*.02}s" class="${i<20?'p':''}"></i>`).join('')}<span class="tm1" style="left:28%">1</span><span class="tm1" style="left:64%">2</span></div><div class="tcmt"><b>0:04</b> Ótimo! Só cuidado com o som do “th”.</div>`}
 function tourWallet(){return `<div class="twal"><div class="wl-top">${LOGO(18)}<span class="chip-ic"></span></div><small>Saldo</small><b>$385</b></div>`}
-function confetti(){const c=document.createElement('div');c.className='confetti';for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(['#D9534F','#7CC4EC','#F2B42C','#22A35C','#2C7DB0']);e.style.animationDuration=(1.5+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),3800)}
+function confetti(){const c=document.createElement('div');c.className='confetti';for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=pick(['#D9534F','#7CC4EC','#F2B42C','#FF9F1C','#2C7DB0']);e.style.animationDuration=(1.5+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.4+'s';c.append(e)}document.body.append(c);setTimeout(()=>c.remove(),3800)}
 
 /* ============ entrar ============ */
 function renderLogin(){applyTheme();app.innerHTML=`<div class="ob-wrap ob-fw"><div class="ob">
@@ -934,7 +977,7 @@ async function openDrawer(){SND.tap();const rs=(await recAll()).filter(r=>r.stud
    <div class="dw-theme"><span>${ic('moon',17)} Modo escuro</span>${themeBtn()}</div>
    <div class="dw-h">Suas atividades</div>
    ${nx?act(`data-les="${nx.id}"`,nx.unit.icon,nx.unit.color,esc(nx.title),'Próxima parada · '+nx.unit.city):''}
-   ${nova?act('data-tab="ativ"','check','#22A35C',nova+(nova>1?' correções novas':' correção nova'),'Veja o que os professores comentaram'):''}
+   ${nova?act('data-tab="ativ"','check','#FF9F1C',nova+(nova>1?' correções novas':' correção nova'),'Veja o que os professores comentaram'):''}
    ${esp?act('data-tab="ativ"','hourglass','#E8A317',esp+' aguardando correção','Gravações e textos enviados'):''}
    ${nc?act('data-tab="aulas"','aulas','#2C7DB0','Aula '+dLabel(nc.date).split(',')[0]+' às '+nc.time,esc(nc.topic)):act('data-book','plano','#2C7DB0','Marcar uma aula','Escolha dia e horário')}
    ${act('data-tab="plano"','target','#D9534F','Meta de hoje: '+money(dx)+' de '+money(S.cfg.goal),'Ver cronograma')}
@@ -955,7 +998,7 @@ function renderHome(){const nx=nextLesson();const dx=S.log[today()]||0,goal=S.cf
     ${nc?`<button class="card cls" data-tab="aulas"><div class="cal"><small>${WD[new Date(nc.date+'T12:00').getDay()]}</small><b>${nc.date.slice(8)}</b></div><div class="tx"><small class="cap">Próxima aula</small><b>${nc.time} · ${esc(nc.topic)}</b><small>${nc.prof!=='Qualquer um'?'com '+esc(nc.prof):'Confirmação no WhatsApp'}</small></div></button>`
        :`<button class="card cls" data-book><span class="cal ghost">${ic('plus',20)}</span><div class="tx"><b>Marcar uma aula</b><small>Ao vivo com o Alex ou o Cristian</small></div></button>`}
     <button class="card promo" data-tab="indique">${tile('gift','#7B61C9')}<div class="tx"><b>Indique e ganhe $500</b><small>Por amigo que começar as aulas</small></div>${ic('chev',16)}</button>`;
-  const main=`${nx?`<button class="next" data-les="${nx.id}" style="--uc:${nx.unit.color}"><div class="nx-art">${stopBuilding(nx.unit.color,nx.unit.lessons.findIndex(l=>l.id===nx.id),'cur')}</div><div class="nx-tx"><small>Próxima parada · ${nx.unit.city}</small><h3>${esc(nx.title)}</h3><span class="go">Começar ${ic('arrow',16,2.2)}</span></div></button>`:''}
+  const main=`${nx?`<button class="next" data-les="${nx.id}" style="--uc:${nx.unit.color}"><div class="nx-art">${stopBuilding(nx.unit.color,nx.unit.lessons.findIndex(l=>l.id===nx.id),'cur',nx.icon).svg}</div><div class="nx-tx"><small>Próxima parada · ${nx.unit.city}</small><h3>${esc(nx.title)}</h3><span class="go">Começar ${ic('arrow',16,2.2)}</span></div></button>`:''}
     <div class="chips" id="chips"><button data-f="tudo" class="${skillF==='tudo'?'on':''}">Todas as cidades</button>${sk.map(s=>`<button data-f="${s.id}" class="${skillF===s.id?'on':''}">${ic(s.icon,15,2)} ${s.city}</button>`).join('')}</div>
     ${sk.filter(s=>skillF==='tudo'||s.id===skillF).map(u=>cityBlock(u,nx)).join('')}`;
   app.innerHTML=shell('',`<div class="hello"><small>${greet()}, ${esc(S.user.split(' ')[0])}</small><h2>Para onde vamos <span class="serif">hoje?</span></h2></div>
@@ -965,7 +1008,7 @@ function cityBlock(u,nx){const n=u.lessons.length,dn=u.lessons.filter(l=>S.done[
   if(!n)return `<section class="city" style="--uc:${u.color}">${head}<div class="empty">Os professores vão adicionar cenas de filmes e séries aqui.</div></section>`;
   let rows='',k=0,last=-1;
   u.lessons.forEach((l,i)=>{const lk=!unlocked(l.id),dn=S.done[l.id],cur=nx&&nx.id===l.id;const st=dn?'done':cur?'cur':lk?'lock':'open';if(dn)last=k;
-    rows+=`<li class="stop ${st} ${k%2?'r':'l'}"><button data-les="${l.id}" aria-label="${esc(l.title)}"><span class="bw">${stopBuilding(u.color,i,st==='open'?'cur':st)}${cur?`<span class="pinm">${ic('pin',22,2)}</span>`:''}</span>
+    rows+=`<li class="stop ${st} ${k%2?'r':'l'}"><button data-les="${l.id}" aria-label="${esc(l.title)}"><span class="bw">${(b=>b.svg+`<span class="sign" style="top:${b.top}%">${ic(ICONS[l.icon]?l.icon:u.icon,15,2.2)}</span>`)(stopBuilding(u.color,i,st==='open'?'cur':st,l.icon))}</span>
       <span class="nd">${dn?ic('check',15,2.6):lk?ic('lock',13,2.2):i+1}</span><span class="lab"><small>Parada ${i+1}${l.lvl?' · '+l.lvl:''}</small><b>${esc(l.title)}</b>${cur?'<em>Você está aqui</em>':''}</span></button></li>`;k++;
     const isCh=i%2===1||i===n-1;if(isCh){const cid=u.id+'-'+i,cs=chestState(u,i);if(cs==='open')last=k;
       rows+=`<li class="stop ms ${cs} ${k%2?'r':'l'}"><button data-chest="${cid}"><span class="bw"></span><span class="nd">${ic(cs==='open'?'check':'gift',15,2.2)}</span><span class="lab"><small>Marco</small><b>${cs==='open'?'Baú aberto':cs==='ready'?'Abrir baú · +'+money(chestVal(i)):'Baú · +'+money(chestVal(i))}</b></span></button></li>`;k++}});
@@ -1182,7 +1225,7 @@ async function player(el,blob,marks,fallbackDur){const {p,dur:d0}=await peaks(bl
 /* ============ atividades enviadas (aluno) ============ */
 async function renderAtiv(){app.innerHTML=topbar()+`<main class="page"><h2 class="h">Gravações e textos</h2><p class="sub">Tudo que você enviou e as correções dos professores.</p><div id="lst"><div class="card">Carregando…</div></div></main>`+nav();
   const rs=(await recAll()).filter(r=>r.student===S.user);navDot();
-  $('#lst').innerHTML=rs.length?rs.map(r=>`<button class="card rec" data-rec="${r.id}">${r.status==='ok'?tile('check','#22A35C',18):r.kind==='text'?tile('pen','#E8762C',18):tile('mic','#D6407A',18)}<span class="tx"><b>${esc(r.prompt)}</b><small>${esc(r.lesson)} · ${new Date(r.at).toLocaleDateString('pt-BR')}</small></span>
+  $('#lst').innerHTML=rs.length?rs.map(r=>`<button class="card rec" data-rec="${r.id}">${r.status==='ok'?tile('check','#3BC45A',18):r.kind==='text'?tile('pen','#E8762C',18):tile('mic','#D6407A',18)}<span class="tx"><b>${esc(r.prompt)}</b><small>${esc(r.lesson)} · ${new Date(r.at).toLocaleDateString('pt-BR')}</small></span>
    <span class="pill ${r.status==='ok'?'ok':'wait'}">${r.status==='ok'?(S.seen[r.id]?'Corrigido':'Nova correção'):'Aguardando'}</span></button>`).join('')
    :`<div class="empty">Nada enviado ainda.<br>As atividades de fala e de escrita livre vão para a correção dos professores.</div>`}
 async function openRec(id,asProf){const r=await recGet(id);if(!r)return;if(!asProf&&r.status==='ok'){S.seen[id]=1;save()}
@@ -1255,7 +1298,7 @@ function renderLoja(){const rw=S.rewards,ms=msList();
    <div class="card list0">${ms.map(m=>{const ok=m.have>=m.n,got=S.ms[m.id];return `<div class="msrow ${got?'got':ok?'ok':''}"><span class="flag">${ic(got?'check':ok?'flag':'lock',16,2.2)}</span><span class="tx"><b>${esc(m.name)}</b><small>${got?'Resgatado':ok?'Liberado':Math.min(m.have,m.n)+' de '+m.n}</small>${!ok?`<span class="mini"><i style="width:${m.have/m.n*100}%"></i></span>`:''}</span>${got?`<span class="pill ok">+${money(m.v)}</span>`:ok?`<button class="price on" data-ms="${m.id}">Pegar +${money(m.v)}</button>`:`<span class="pill">+${money(m.v)}</span>`}</div>`}).join('')}</div>
    </div><div>
    <h3 class="h3 first">Recompensas</h3>
-   <div class="card list0">${rw.map(r=>{const can=S.coins>=r.cost;const pc=Math.min(100,S.coins/r.cost*100);return `<div class="rw">${tile(r.icon,'#22A35C')}<div class="tx"><b>${esc(r.name)}</b><small>${esc(r.desc)}</small>${can?'':`<span class="mini"><i style="width:${pc}%"></i></span><small class="falta">Faltam ${money(r.cost-S.coins)}</small>`}</div><button class="price ${can?'on':''}" data-redeem="${r.id}">${money(r.cost)}</button></div>`}).join('')}</div>
+   <div class="card list0">${rw.map(r=>{const can=S.coins>=r.cost;const pc=Math.min(100,S.coins/r.cost*100);return `<div class="rw">${tile(r.icon,'#FF9F1C')}<div class="tx"><b>${esc(r.name)}</b><small>${esc(r.desc)}</small>${can?'':`<span class="mini"><i style="width:${pc}%"></i></span><small class="falta">Faltam ${money(r.cost-S.coins)}</small>`}</div><button class="price ${can?'on':''}" data-redeem="${r.id}">${money(r.cost)}</button></div>`}).join('')}</div>
    ${S.redeemed.length?`<h3 class="h3">Seus resgates</h3><div class="card list0">${S.redeemed.map(r=>`<div class="rw">${tile(r.icon,'#2C7DB0')}<span class="tx"><b>${esc(r.name)}</b><small>Código ${r.code} · ${new Date(r.at).toLocaleDateString('pt-BR')}</small></span><span class="pill wait">Com os professores</span></div>`).join('')}</div>`:''}
    <h3 class="h3">Extrato</h3><div class="card list0">${S.tx.slice(0,15).map(t=>`<div class="txrow"><span>${esc(t.why)}<small>${new Date(t.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span><b class="${t.n<0?'neg':''}">${t.n<0?'−':'+'}${money(Math.abs(t.n))}</b></div>`).join('')||'<p class="sub" style="margin:8px 0">Faça sua primeira parada para ganhar dólares.</p>'}</div>
    </div></div>
@@ -1288,7 +1331,7 @@ function renderPerfil(){const d=Object.keys(S.done).length,tot=allLessons().leng
   app.innerHTML=shell('Perfil',`<div class="two"><div>
    <div class="card hero-me">${avatar(84)}<h2>${esc(S.user)}</h2><small>${esc(S.account||'Aluno twinEnglish')}</small><div class="tags"><span>Nível ${esc(S.cfg.level)}</span><span>${esc(S.cfg.aim)}</span></div></div>
    <div class="kgrid"><div class="card"><small>Sequência</small><b>${ic('flame',18,2)} ${S.streak}</b></div><div class="card"><small>Carteira</small><b>${money(S.coins)}</b></div><div class="card"><small>Paradas</small><b>${d}/${tot}</b></div></div>
-   <div class="card list0">${li('ativ','mic','#D6407A','Gravações e textos','Correções dos professores')}${li('loja','loja','#22A35C','Loja de recompensas','Saldo '+money(S.coins))}${li('indique','gift','#7B61C9','Indique e ganhe','Ganhe $500 por amigo')}${li('plano','plano','#2C7DB0','Cronograma','Plano e lembretes')}${li('config','cfg','#64748B','Configurações','Conta, aparência, sons e dados')}
+   <div class="card list0">${li('ativ','mic','#D6407A','Gravações e textos','Correções dos professores')}${li('loja','loja','#FF9F1C','Loja de recompensas','Saldo '+money(S.coins))}${li('indique','gift','#7B61C9','Indique e ganhe','Ganhe $500 por amigo')}${li('plano','plano','#2C7DB0','Cronograma','Plano e lembretes')}${li('config','cfg','#64748B','Configurações','Conta, aparência, sons e dados')}
     <div class="li">${tile('moon','#334155',18)}<span class="tx"><b>Modo escuro</b><small>Toque para alternar</small></span>${themeBtn()}</div></div>
    </div><div>
    <div class="card"><small class="cap">Progresso por cidade</small>${skills().filter(s=>s.lessons.length).map(s=>{const k=s.lessons.filter(l=>S.done[l.id]).length;return `<div class="prow"><span style="color:${s.color}">${ic(s.icon,18,2)}</span><span class="tx"><b>${s.city}</b><small>${s.name}</small></span><span class="pv"><span class="mini"><i style="width:${k/s.lessons.length*100}%;background:${s.color}"></i></span><small>${k}/${s.lessons.length}</small></span></div>`}).join('')}</div>
@@ -1316,10 +1359,10 @@ function renderConfig(){const c=S.cfg;const seg=(k,opts)=>`<div class="segc" dat
    <div class="grp">Aparência</div><div class="card form">${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro']])}</div>
    <div class="grp">Sons e toque</div><div class="card list0">${tg('sound','vol','Efeitos sonoros','Sons de acerto, erro, moedas e conquistas')}${tg('vib','bolt','Vibração','Em aparelhos Android')}${tg('autoplay','play','Tocar áudio automaticamente','Nos exercícios de escuta')}</div>
    <div class="grp">Seus dados</div><div class="card list0">
-    ${row('id="exp"','down','#22A35C','Exportar backup','Baixa seu progresso em um arquivo')}${row('id="imp"','up','#2C7DB0','Restaurar backup','De outro aparelho')}<input type="file" accept=".json,application/json" id="impf" hidden>
+    ${row('id="exp"','down','#3BC45A','Exportar backup','Baixa seu progresso em um arquivo')}${row('id="imp"','up','#2C7DB0','Restaurar backup','De outro aparelho')}<input type="file" accept=".json,application/json" id="impf" hidden>
     ${row('id="delrec"','trash','#E8762C','Apagar gravações','Remove áudios e textos deste aparelho')}${row('id="rst"','refresh','#64748B','Recomeçar progresso','Zera paradas, sequência e dólares')}</div>
    <div class="grp">Ajuda</div><div class="card list0">
-    <a class="li" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello! Preciso de ajuda com o app da twinEnglish.')}" target="_blank" rel="noopener">${tile('wa','#22A35C',18)}<span class="tx"><b>Suporte pelo WhatsApp</b><small>Fale com o Alex e o Cristian</small></span></a>
+    <a class="li" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello! Preciso de ajuda com o app da twinEnglish.')}" target="_blank" rel="noopener">${tile('wa','#25D366',18)}<span class="tx"><b>Suporte pelo WhatsApp</b><small>Fale com o Alex e o Cristian</small></span></a>
     <a class="li" href="/" target="_blank">${tile('globe','#2C7DB0',18)}<span class="tx"><b>Site da twinEnglish</b><small>twinenglish.vercel.app</small></span></a></div>
    <button class="b b-ghost" id="out" style="margin-top:18px">${ic('out',18)} Sair da conta</button>
    <button class="link danger" id="del">Excluir conta e todos os dados</button>
@@ -1348,7 +1391,7 @@ async function renderProf(){applyTheme();$('#app').onclick=null;app.innerHTML=pr
   const note=`<div class="note">Versão de demonstração: os dados ficam salvos <b>neste aparelho</b>. Para professor e alunos usarem cada um no seu celular, é preciso ligar o banco de dados online.</div>`;
   if(profTab==='corr'){const rs=await recAll();const w=rs.filter(r=>r.status!=='ok'),k=rs.filter(r=>r.status==='ok');
     $('#pb').innerHTML=note+`<p class="sub" style="margin-bottom:10px"><b style="color:var(--ink)">${w.length}</b> aguardando correção</p>
-     ${[...w,...k].map(r=>`<button class="card rec" data-prec="${r.id}">${r.status==='ok'?tile('check','#22A35C',18):r.kind==='text'?tile('pen','#E8762C',18):tile('mic','#D6407A',18)}<span class="tx"><b>${esc(r.student)} · ${esc(r.prompt)}</b><small>${r.kind==='text'?'Texto':'Áudio'} · ${esc(r.lesson)} · ${new Date(r.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="pill ${r.status==='ok'?'ok':'wait'}">${r.status==='ok'?'Corrigido':'Corrigir'}</span></button>`).join('')||'<div class="empty">Nenhum envio ainda.</div>'}`}
+     ${[...w,...k].map(r=>`<button class="card rec" data-prec="${r.id}">${r.status==='ok'?tile('check','#3BC45A',18):r.kind==='text'?tile('pen','#E8762C',18):tile('mic','#D6407A',18)}<span class="tx"><b>${esc(r.student)} · ${esc(r.prompt)}</b><small>${r.kind==='text'?'Texto':'Áudio'} · ${esc(r.lesson)} · ${new Date(r.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</small></span><span class="pill ${r.status==='ok'?'ok':'wait'}">${r.status==='ok'?'Corrigido':'Corrigir'}</span></button>`).join('')||'<div class="empty">Nenhum envio ainda.</div>'}`}
   else if(profTab==='agenda'){const cs=S.classes.filter(c=>c.status!=='cancelada').sort((a,b)=>classAt(a)-classAt(b));
     $('#pb').innerHTML=note+`<div class="card"><b>Dias de atendimento</b><div class="days" style="margin:10px 0 0;padding:0" id="ad">${[1,2,3,4,5,6,0].map(i=>`<button class="day ${S.avail.days.includes(i)?'on':''}" data-v="${i}" style="width:auto;flex:1;padding:10px 0"><b style="font-size:.85rem">${WD[i]}</b></button>`).join('')}</div>
      <label class="l">Horários disponíveis</label><div class="slots" id="ah">${[...Array(16)].map((_,i)=>String(i+6).padStart(2,'0')+':00').map(h=>`<button class="slot ${S.avail.hours.includes(h)?'on':''}" data-v="${h}">${h}</button>`).join('')}</div></div>
