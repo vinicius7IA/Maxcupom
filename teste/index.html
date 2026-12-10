@@ -1069,7 +1069,7 @@ function obGo(d){const n=OB.i+d;if(n<0)return;OB.i=n;d>0?SND.next():SND.back();r
 function obTop(){const p=OB.i-1,t=OB_STEPS.length-2;return `<div class="ob-top"><button class="ib" data-ob="-1" aria-label="Voltar">${ic('left',22)}</button><div class="ob-bar"><i style="width:${Math.max(4,p/t*100)}%"></i></div><span class="ob-n">${p}/${t}</span></div>`}
 function renderOnb(dir=1){applyTheme();const st=OB_STEPS[OB.i];const anim=dir>0?'ob-fw':'ob-bk';let h='';
   if(st==='welcome'){h=`<div class="ob ob-welcome"><div class="ob-thm">${themeBtn()}</div>
-    <div class="wl-art wl-photo"><img src="gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="bub b1">Hello!</span><span class="bub b2">Nice to meet you</span><span class="bub b3">Let’s go!</span></div>
+    <div class="wl-art wl-photo"><img src="/teste/gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="bub b1">Hello!</span><span class="bub b2">Nice to meet you</span><span class="bub b3">Let’s go!</span></div>
     <div class="wl-copy">${LOGO(34)}<h1>Seu inglês, <span class="serif">todo dia.</span></h1><p>Lições curtas, aulas ao vivo e correção de verdade com o Alex e o Cristian.</p></div>
     <div class="ob-actions"><button class="b b-red" data-ob="1">Começar agora</button><button class="b b-ghost" data-login>Já tenho conta</button><button class="link" data-profin>Sou professor</button></div></div>`}
   else if(st==='tour'){const sl=[['map','Viaje por 8 cidades','Cada cidade treina uma habilidade: fala, escuta, leitura, escrita, vocabulário, gramática, música e filmes.',tourMap()],
@@ -1158,7 +1158,7 @@ function confetti(){const c=document.createElement('div');c.className='confetti'
 
 /* ============ entrar ============ */
 function renderLogin(){applyTheme();scrollTo(0,0);app.innerHTML=`<div class="ob-wrap ob-fw"><div class="ob lgn">
-  <div class="lg-hero"><img src="gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="lg-bub b1">Hello again!</span><span class="lg-bub b2">Let's study?</span></div>
+  <div class="lg-hero"><img src="/teste/gemeos.webp" alt="Alex e Cristian, professores da twinEnglish" fetchpriority="high"><span class="lg-bub b1">Hello again!</span><span class="lg-bub b2">Let's study?</span></div>
   <div class="ob-top"><button class="ib" id="lb" aria-label="Voltar">${ic('left',22)}</button><span style="flex:1"></span>${themeBtn()}</div>
   <div class="ob-q"><div class="lg-logo">${LOGO(30)}</div><h2>Que bom te ver de novo!</h2><p>Entre com o e-mail e a senha da sua conta.</p>
    <label class="l">E-mail</label><input class="field" id="le" type="email" inputmode="email" autocomplete="email" placeholder="voce@gmail.com">
@@ -1347,7 +1347,7 @@ const EXLINE={choice:['Qual você acha?','Vai na intuição!','Essa é tranquila
   speak:['Agora é sua vez de falar!','Fale sem medo!'],trans:['Escreva em inglês!','Você consegue!'],write:['Capricha no texto!','A gente corrige depois.'],clip:['Ouça o trecho!']};
 function exArt(st){const n=P.pos%2?'Cristian':'Alex';const u=P.l.unit||skills().find(s=>s.lessons.includes(P.l))||{color:'#1CB0F6',icon:'book'};const icn=ICONS[P.l.icon]?P.l.icon:u.icon;
   const lines=EXLINE[st.t]||['Vamos lá!'];const line=lines[(P.pos+P.total)%lines.length];
-  return `<div class="exart" style="--uc:${u.color}"><div class="exav"><img src="gemeos-rosto.webp" alt="Alex e Cristian"><span>Alex e Cristian</span></div><div class="exb"><span class="exi">${ic(icn,26,2)}</span><b>${line}</b><small>${esc(P.l.title)}</small></div></div>`}
+  return `<div class="exart" style="--uc:${u.color}"><div class="exav"><img src="/teste/gemeos-rosto.webp" alt="Alex e Cristian"><span>Alex e Cristian</span></div><div class="exb"><span class="exi">${ic(icn,26,2)}</span><b>${line}</b><small>${esc(P.l.title)}</small></div></div>`}
 /* ============ aulas: marcar, remarcar, cancelar ============ */
 const TOPICS=['Conversação','Gramática','Viagem','Trabalho','Prova / certificado','Outro'];
 const PROFS=['Alex','Cristian','Qualquer um'];
