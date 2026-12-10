@@ -295,6 +295,33 @@ header.scrolled{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(10,15,
 .thumbs .loc{left:8px;bottom:8px;font-size:.68rem;padding:4px 9px}
 .dark .nums{max-width:760px;margin:56px auto 0;text-align:center}
 @media(max-width:900px){.duo{grid-template-columns:1fr}.person .ph{height:440px}.thumbs div{height:110px}}
+/* alunos */
+.calls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.call{background:var(--black);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.win{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1E1E22}
+.win i{width:10px;height:10px;border-radius:50%;background:#FF5F57}.win i:nth-child(2){background:#FEBC2E}.win i:nth-child(3){background:#28C840}
+.win span{margin-left:auto;font-size:.7rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+.win span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:live 1.6s infinite}
+@keyframes live{50%{opacity:.25}}
+.call img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.call figcaption{color:#E6E9EF;padding:16px 18px 20px;font-size:.95rem;font-weight:500;line-height:1.5}
+.grp-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin:90px 0 30px}
+.grp-head h3{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.02em}
+.grp-head p{color:var(--muted)}
+.grps{columns:3;column-gap:16px}
+.grp{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:16px;overflow:hidden}
+.grp img{width:100%;height:auto;transition:transform .7s var(--ease,ease)}
+.grp:hover img{transform:scale(1.04)}
+.grp figcaption{position:absolute;left:12px;bottom:12px;background:rgba(10,15,28,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px}
+@media(max-width:900px){.calls{grid-template-columns:1fr 1fr}.grp-head{grid-template-columns:1fr;gap:10px}.grps{columns:2}}
+@media(max-width:760px){
+  .calls{margin-top:30px}.call figcaption{font-size:.9rem}
+  .grp-head{margin:60px 0 20px}
+  .grps{columns:auto}
+  .grps>.grp{flex:0 0 78%;margin:0;height:300px}
+  .grps>.grp img{height:100%;object-fit:cover}
+}
+
 /* redes */
 .gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:46px}
 .gal a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;display:block}
@@ -504,6 +531,7 @@ body.lock .mbar{transform:translateY(160%)!important}
       <li><a href="#metodo">Método</a></li>
       <li><a href="#conteudo">Conteúdo</a></li>
       <li><a href="#sobre">Quem somos</a></li>
+      <li><a href="#alunos">Alunos</a></li>
       <li><a href="#planos">Planos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
@@ -516,8 +544,9 @@ body.lock .mbar{transform:translateY(160%)!important}
   <a class="l" style="--i:0" href="#metodo">Método</a>
   <a class="l" style="--i:1" href="#conteudo">Conteúdo</a>
   <a class="l" style="--i:2" href="#sobre">Quem somos</a>
-  <a class="l" style="--i:3" href="#planos">Planos</a>
-  <a class="l" style="--i:4" href="#faq">Dúvidas</a>
+  <a class="l" style="--i:3" href="#alunos">Alunos</a>
+  <a class="l" style="--i:4" href="#planos">Planos</a>
+  <a class="l" style="--i:5" href="#faq">Dúvidas</a>
   <a class="btn btn-red wa-link" href="#">Eu quero falar inglês</a>
 </nav>
 <div class="mbar" id="mbar"><div><b>Fale com a gente</b>Valores no WhatsApp</div><a class="btn wa-link" href="#"><svg><use href="#i-wa"/></svg> Conversar</a></div>
@@ -744,6 +773,42 @@ body.lock .mbar{transform:translateY(160%)!important}
     </div>
   </div>
   <svg class="tear bottom" style="--tf:#fff;--tb:#D8DDE4"><use href="#tear"/></svg>
+</section>
+
+<!-- ALUNOS -->
+<section class="pad" id="alunos">
+  <div class="wrap">
+    <div class="center narrow" style="margin:0 auto">
+      <div class="eyebrow rv">Nossos alunos</div>
+      <h2 class="h2 rv d1">Gente de verdade, <span class="t-red">aprendendo de verdade.</span></h2>
+      <p class="lead rv d2">Aulas ao vivo, olho no olho, cada uma com a energia de quem ama ensinar. Online, de onde você estiver.</p>
+    </div>
+    <div class="calls snap">
+      <figure class="call rv"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-roberto.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“Loved our class today, guys. You're the best!”</figcaption></figure>
+      <figure class="call rv d1"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-carol.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“Just a beautiful day in the best company. 🧡”</figcaption></figure>
+      <figure class="call rv d2"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-anna.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“Digam, guys, se não sou privilegiado com as companhias mais lindas?!”</figcaption></figure>
+      <figure class="call rv"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-carol2.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“As pessoas mais lindas estão nesse Instagram.”</figcaption></figure>
+      <figure class="call rv d1"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-ju.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“You're the best, dear!”</figcaption></figure>
+      <figure class="call rv d2"><div class="win"><i></i><i></i><i></i><span>Aula ao vivo</span></div><img src="assets/alunos/aula-arthur.jpg" alt="Aula online da twinEnglish com aluno"><figcaption>“Muita gente incrível passa por aqui. É um privilégio incomensurável.”</figcaption></figure>
+    </div>
+
+    <div class="grp-head rv">
+      <div>
+        <div class="eyebrow">Também em sala de aula</div>
+        <h3>Anos de turmas presenciais na UFBA</h3>
+      </div>
+      <p>Antes das telas, muitas turmas, muitos cafés e muita gente linda nos tempos do PROFICI, na UFBA.</p>
+    </div>
+    <div class="grps snap">
+      <figure class="grp rv"><img src="assets/alunos/turma-profici1.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Turma do PROFICI · UFBA</figcaption></figure>
+      <figure class="grp rv d1"><img src="assets/alunos/turma-ondina.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>UFBA · Campus Ondina</figcaption></figure>
+      <figure class="grp rv d2"><img src="assets/alunos/turma-ufba1.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Turma presencial</figcaption></figure>
+      <figure class="grp rv"><img src="assets/alunos/turma-ufba3.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Confraternização da turma</figcaption></figure>
+      <figure class="grp rv d1"><img src="assets/alunos/turma-profici2.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Turma do PROFICI · UFBA</figcaption></figure>
+      <figure class="grp rv d2"><img src="assets/alunos/turma-ufba2.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Turma presencial</figcaption></figure>
+      <figure class="grp rv"><img src="assets/alunos/turma-ufba4.jpg" alt="Turma presencial de inglês na UFBA"><figcaption>Back in the day</figcaption></figure>
+    </div>
+  </div>
 </section>
 
 <!-- REDES -->
