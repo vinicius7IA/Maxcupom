@@ -893,8 +893,11 @@ body.lock .mbar{transform:translateY(160%)!important}
 // WhatsApp: um único lugar para o número e a mensagem padrão
 const WA = '5571999293789';
 const DEFAULT_MSG = 'Hello! Vim pelo site e quero saber mais sobre as aulas da twinEnglish.';
+// indicação: ?ref=CODIGO vem do app do aluno e segue na mensagem
+const REF = (()=>{try{const r=(new URLSearchParams(location.search).get('ref')||'').replace(/[^A-Z0-9]/gi,'').toUpperCase().slice(0,12);if(r)localStorage.setItem('tw_ref',r);return r||localStorage.getItem('tw_ref')||''}catch(e){return ''}})();
 document.querySelectorAll('.wa-link').forEach(a=>{
-  const msg = a.dataset.msg ? 'Hello! Vim pelo site. ' + a.dataset.msg + '.' : DEFAULT_MSG;
+  let msg = a.dataset.msg ? 'Hello! Vim pelo site. ' + a.dataset.msg + '.' : DEFAULT_MSG;
+  if (REF) msg += ' Fui indicado(a) pelo código ' + REF + '.';
   a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   a.target = '_blank'; a.rel = 'noopener';
 });
