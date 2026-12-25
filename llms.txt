@@ -1,0 +1,44 @@
+# twinEnglish
+
+> Aulas de inglês online e ao vivo, por videochamada, com Alex e Cristian: irmãos gêmeos, professores licenciados pela Universidade Federal da Bahia (UFBA), com mais de 7 anos de sala de aula e mais de 1000 pessoas impactadas pelas aulas.
+
+A twinEnglish é uma escola de inglês online brasileira. As aulas são ao vivo, com professor de verdade do outro lado da tela, sem plataforma gravada. O foco é o inglês que a pessoa escuta e usa de verdade: frases reais do dia a dia, muito ouvir e muito falar, entender pelo contexto e errar sem medo, com correção na hora.
+
+## Para quem é
+
+- Quem já fez vários cursos e ainda não consegue entender quando escuta inglês falado.
+- Quem trava na hora de falar, mesmo sabendo as palavras.
+- Quem quer aprender no próprio ritmo, sem pressão e sem medo de errar.
+- Quem quer viajar, crescer na carreira ou curtir séries e jogos sem legenda.
+- Alunos de qualquer cidade do Brasil, porque as aulas são online, e de qualquer nível: o nível é avaliado na conversa inicial pelo WhatsApp.
+
+## Como funciona
+
+1. A pessoa chama no WhatsApp e conta o objetivo e em que ponto está com o inglês, sem compromisso.
+2. Formato, horários e valores são combinados direto com os professores, sem intermediário.
+3. As aulas acontecem ao vivo, online, por videochamada, de onde o aluno estiver.
+
+## O que é trabalhado nas aulas
+
+- Listening: treinar o ouvido para entender o inglês falado, sem depender de legenda.
+- Conversação: falar desde cedo, perder o medo e ganhar confiança na pronúncia.
+- Vocabulário útil: expressões, sinônimos e falsos cognatos que aparecem no dia a dia.
+- Inglês do mundo real: para viajar, trabalhar e se comunicar com gente de qualquer lugar.
+
+## Sobre os professores
+
+Alex e Cristian são irmãos gêmeos, professores de inglês licenciados pela Universidade Federal da Bahia (UFBA), com mais de 7 anos ensinando inglês, incluindo turmas presenciais do PROFICI, o programa de idiomas da UFBA. Os dois têm experiência internacional: Alex em Londres e Cristian na Suíça, usando o inglês na vida real fora do Brasil.
+
+## Perguntas frequentes
+
+- Como são as aulas? Ao vivo e online, por videochamada. Formato, frequência e horários são combinados pelo WhatsApp.
+- Quem dá as aulas? Os próprios gêmeos Alex e Cristian, licenciados pela UFBA, com mais de 7 anos de experiência.
+- Serve para o meu nível? Sim. A pessoa conta no WhatsApp em que ponto está e o que quer alcançar, e os professores respondem com sinceridade se as aulas fazem sentido para ela.
+- Preciso morar em Salvador? Não. As aulas são online e dá para estudar de qualquer cidade.
+- Quais são os valores e horários? Dependem do formato e da frequência das aulas e são passados pelo WhatsApp, junto com os horários disponíveis.
+
+## Contato e links
+
+- Site: https://twinenglish.vercel.app/
+- WhatsApp: https://wa.me/5571999293789
+- Instagram: https://www.instagram.com/twenglish_/
